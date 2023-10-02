@@ -30,9 +30,9 @@
 |Unfollow User|User|GET|`/user/{user_id}/unfollow`|
 |Search User|User|GET|`/user/{user_name}`|
 |Delete User|User|DELETE|`/user`|
-|Write Post|Post|POST|``|
-|Modify Post|Post|PUT|``|
-|Delete Post|Post|DELETE|``|
+|Write Post|Post|POST|`/post`|
+|Modify Post|Post|PUT|`/post/{post_id}`|
+|Delete Post|Post|DELETE|`/post/{post_id}`|
 |Write Post Comment|Post|POST|`/post/{post_id}/comment`|
 |Modify Post Comment|Post|PUT|`/post/{post_id}/comment/{comment_id}`|
 |Delete Post Comment|Post|DELETE|`/post/{post_id}/comment/{comment_id}`|
