@@ -3,6 +3,7 @@
 # System Design
 ## 1. System Architecture
 ### 1.1 High-Level Architecture
+<img src="https://i.ibb.co/bNSv77M/Group-4.png">
 
 ### 1.2 Workflow
 <img width="3118" alt="Spire - wireframe" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/14998076/bf9faf68-2fa2-4923-acf9-5bb25a270061">
