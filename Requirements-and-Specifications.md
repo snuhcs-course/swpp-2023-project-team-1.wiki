@@ -4,17 +4,16 @@
 
 ### Table of Contents
 - [1. Document Revision History](#1-document-revision-history)
-- [2. System Design](#2-system-design)
-  - [2.1 System Architecture](#21-system-architecture)
-    - [2.1.1 High-Level Architecture](#211-high-level-architecture)
-    - [2.1.2 MVC Diagram](#212-mvc-diagram)
-  - [2.2 Class Diagrams and Data Models](#22-class-diagrams-and-data-models)
-    - [2.2.1 DB Model](#221-db-model)
-  - [2.3 Implementation Details](#23-implementation-details)
-    - [2.3.1 Frontend](#231-frontend)
-    - [2.3.2 Backend](#232-backend)
-- [3. Testing Plan](#3-testing-plan-starting-from-iteration-3)
-
+- [2. Project Abstract](#2-project-abstract)
+- [3. Customer](#3-customer)
+- [4. Competitive Landscape](#3-competitive-landscape)
+- [5. Functional Requirements](#5-functional-requirements)
+  - [5.1 Use Cases](#51-use-cases)
+  - [5.2 User Stories](#52-user-stories)
+- [6. Non-functional Requirements](#6-non-functional-requirements)
+- [7. User Interface Requirements](#7-user-interface-requirements)
+  - [7.1 Workflow](#71-workflow)
+  - [7.2 Views](#72-views)
 
 # 1. Documentation Revision History
 
@@ -27,19 +26,19 @@
 # 4. Competitive Landscape
 
 # 5. Functional Requirements
-### Use Cases
+# 5.1 Use Cases
 
-### User Stories
+# 5.2 User Stories
 
 
 # 6. Non-functional Requirements
 
 # 7. User Interface Requirements
-### Workflow
+# 7.1 Workflow
 
 <img width="3118" alt="Spire - wireframe" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/14998076/2c1a0cc0-1619-4212-bec5-aeeab2dd3bc0">
 
-### Views
+# 7.2 Views
 
 <img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/7b6a3420-3bb9-461d-a113-5875f9c0237c">
 
