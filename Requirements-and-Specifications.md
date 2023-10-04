@@ -46,28 +46,45 @@
 ### 7.2.2 Login
 * User can log in with e-mail and password
 * Social login including Google is also available
+* Login will be automatic until manual logout
 
 ### 7.2.3 Register
 * User can register a new account
-* Requires e-mail, password, and username only. No full name required
+* Requires e-mail, password, and username only. No full name is required
+* If the register is successfully completed, the user will log in automatically
 * User can update bio later
 
 <img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/b793ce69-0d49-4df5-8e20-e8835fcc352b">
 ### 7.2.4 Feed
+* List of posts
+* If the user wants to see details or comments, we will show [Post page](#725-post) instead
 
 ### 7.2.5 Post
+* Includes writer's profile image, username, last updated time, text, image, likes and comments
+* User can like a post and leave a comment
 
 <img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/b0a56841-f214-43ad-ab9d-3d6417fcf13d">
 
 ### 7.2.6 Notifications
+* Include recent notifications
+* We will only send notifications about likes, comments, and friend-requests
 
 ### 7.2.7 Search
+* Can search users
+* Initially, shows recent search results
+* Displays the users that contain the text in username when the user enters the text
 
 <img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/a08103eb-c9d5-49a0-a2ef-adc56335e660">
 
 ### 7.2.8 Select Image
+* Image-creating process
+* User may select only one image
 
 ### 7.2.9 Mask & Edit
+* User can edit only part of selected image via prompt
+* We will recommend some prompt, or the user can also type his own prompt
+* User must draw a mask on the part of the image they want to edit
+* Drawing-mask task may be deleted
 
 ### 7.2.10 Write Text
 
