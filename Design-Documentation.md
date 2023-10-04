@@ -23,6 +23,7 @@ Our project consists of a front-end and a back-end, and some functions depend on
 ### 2.1.2 MVC Diagram
 <img width="800" alt="MVC" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/14998076/f9bae56f-1f89-4bb7-b45d-a3c79dba4fd8"><br/>
 * * *
+The above diagram is the MVC diagram. Our project follows MVC design pattern and we will request or respond JSON data from Android views to server models via API endpoints.
 
 ## 2.2. Class Diagrams and Data Models
 ### 2.2.1 DB Model
