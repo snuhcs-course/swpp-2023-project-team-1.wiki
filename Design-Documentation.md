@@ -1,20 +1,26 @@
-# Document Revision History
+### Table of Contents
+- [1. Document Revision History](#1-document-revision-history)
+- [2. System Design](#2-system-design)
+- [3. Testing Plan](#3-testing-plan)
 
-# System Design
-## 1. System Architecture
-### 1.1 High-Level Architecture
+
+# 1. Document Revision History
+
+# 2. System Design
+## 2.1 System Architecture
+### 2.1.1 High-Level Architecture
 <img src="https://i.ibb.co/bNSv77M/Group-4.png"><br/>
 Our project consists of a front-end and a back-end, and some functions depend on external services (Firebase, Stable Diffusion, Notifee, etc.). Page views are implemented in Java or Kotlin with Retrofit for HTTP communication with the API server. The backend is built using FastAPI and the model is PostgreSQL. Firebase and Stable Diffusion services are used to provide and support some of our services.
 * * *
-### 1.2 Workflow
+### 2.1.2 Workflow
 <img width="3000" alt="Spire - wireframe" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/14998076/bf9faf68-2fa2-4923-acf9-5bb25a270061"><br/>
 * * *
-### 1.3 MVC Diagram
+### 2.1.3 MVC Diagram
 <img width="800" alt="MVC" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/14998076/f9bae56f-1f89-4bb7-b45d-a3c79dba4fd8"><br/>
 * * *
 
-## 2. Class Diagrams and Data Models
-### 2.1 DB Model
+## 2.2. Class Diagrams and Data Models
+### 2.2.1 DB Model
 #### E-R Diagram
 The E-R diagram depicts the database model comprising various entities such as users, posts, comments, likes, follows, blocks, notifications, and images. These entities have associated attributes representing user details, post content, like and comment counts, timestamps, and more. Relationships exist between these entities, defining connections like a post belonging to a user, a comment related to a post, a like associated with a post or comment, and follow/block actions involving users.
 <img src="https://i.ibb.co/3Wx7WrY/spire-3.png" width="873.75px" height="709.5px" title="E-R Diagram" alt="E-R Diagram"></img><br/>
@@ -31,11 +37,11 @@ Below is the description for each model.
 |Follow|A user following another user|
 
 * * *
-## 3. Implementation Details
-### 3.1 Frontend
+## 2.3. Implementation Details
+### 2.3.1 Frontend
 
 
-### 3.2 Backend
+### 2.3.2 Backend
 #### API
 |Name|Domain|Method|URL|
 |:---|:---|:---|:---|
@@ -64,5 +70,5 @@ Below is the description for each model.
 |Image Generation|Image|POST|``|
 
 
-### Testing Plan (starting from Iteration 3)
+### 3. Testing Plan (starting from Iteration 3)
 ***
