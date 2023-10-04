@@ -5,6 +5,11 @@
     - [2.1.1 High-Level Architecture](#211-high-level-architecture)
     - [2.1.2 Workflow](#212-workflow)
     - [2.1.3 MVC Diagram](#213-mvc-diagram)
+  - [2.2 Class Diagrams and Data Models](#22-class-diagrams-and-data-models)
+    - [2.2.1 DB Model](#221-db-model)
+  - [2.3 Implementation Details](#23-implementation-details)
+    - [2.3.1 Frontend](#231-frontend)
+    - [2.3.2 Backend](#232-backend)
 - [3. Testing Plan](#3-testing-plan-starting-from-iteration-3)
 
 
