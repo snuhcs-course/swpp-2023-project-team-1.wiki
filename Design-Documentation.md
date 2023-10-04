@@ -1,12 +1,10 @@
-# Spire Design Documentation
+# Document Revision History
 
-## 1. Document Revision History
+# System Design
+## 1. System Architecture
 
-## 2. System Design
-### 2.1 System Architecture
-
-### 2.2 Class Diagrams and Data Models
-### 2.2.1 Model
+## 2. Class Diagrams and Data Models
+### 2.1 Model
 #### E-R Diagram
 The E-R diagram depicts the database model comprising various entities such as users, posts, comments, likes, follows, blocks, notifications, and images. These entities have associated attributes representing user details, post content, like and comment counts, timestamps, and more. Relationships exist between these entities, defining connections like a post belonging to a user, a comment related to a post, a like associated with a post or comment, and follow/block actions involving users.
 <img src="https://i.ibb.co/3Wx7WrY/spire-3.png" width="873.75px" height="709.5px" title="E-R Diagram" alt="E-R Diagram"></img><br/>
@@ -23,11 +21,11 @@ Below is the description for each model.
 |Follow|A user following another user|
 
 * * *
-### Implementation Details
-### Frontend
+## 3. Implementation Details
+### 3.1 Frontend
 
 
-### Backend
+### 3.2 Backend
 #### API
 |Name|Domain|Method|URL|
 |:---|:---|:---|:---|
