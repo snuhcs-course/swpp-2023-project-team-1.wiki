@@ -3,8 +3,7 @@
 - [2. System Design](#2-system-design)
   - [2.1 System Architecture](#21-system-architecture)
     - [2.1.1 High-Level Architecture](#211-high-level-architecture)
-    - [2.1.2 Workflow](#212-workflow)
-    - [2.1.3 MVC Diagram](#213-mvc-diagram)
+    - [2.1.2 MVC Diagram](#212-mvc-diagram)
   - [2.2 Class Diagrams and Data Models](#22-class-diagrams-and-data-models)
     - [2.2.1 DB Model](#221-db-model)
   - [2.3 Implementation Details](#23-implementation-details)
@@ -21,10 +20,7 @@
 <img src="https://i.ibb.co/bNSv77M/Group-4.png"><br/>
 Our project consists of a front-end and a back-end, and some functions depend on external services (Firebase, Stable Diffusion, Notifee, etc.). Page views are implemented in Java or Kotlin with Retrofit for HTTP communication with the API server. The backend is built using FastAPI and the model is PostgreSQL. Firebase and Stable Diffusion services are used to provide and support some of our services.
 * * *
-### 2.1.2 Workflow
-<img width="3000" alt="Spire - wireframe" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/14998076/bf9faf68-2fa2-4923-acf9-5bb25a270061"><br/>
-* * *
-### 2.1.3 MVC Diagram
+### 2.1.2 MVC Diagram
 <img width="800" alt="MVC" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/14998076/f9bae56f-1f89-4bb7-b45d-a3c79dba4fd8"><br/>
 * * *
 
