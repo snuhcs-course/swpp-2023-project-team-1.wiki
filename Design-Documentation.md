@@ -4,6 +4,9 @@
 
 ## System Design
 ### System Architecture
+#### 1.1 Model
+
+***
 
 ### Class Diagrams and Data Models
 
@@ -41,3 +44,4 @@
 
 
 ### Testing Plan (starting from Iteration 3)
+***
