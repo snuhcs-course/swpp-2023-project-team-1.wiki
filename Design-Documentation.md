@@ -5,7 +5,7 @@
 ### 2.1 High-Level Architecture
 
 ### 2.2 Workflow
-![Uploading Spire - wireframe.png…]()
+<img width="3118" alt="Spire - wireframe" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/14998076/bf9faf68-2fa2-4923-acf9-5bb25a270061">
 
 ### 2.3 MVC Diagram
 <img width="1752" alt="MVC" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/14998076/f9bae56f-1f89-4bb7-b45d-a3c79dba4fd8">
