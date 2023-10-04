@@ -2,9 +2,16 @@
 
 # System Design
 ## 1. System Architecture
+### 2.1 High-Level Architecture
+
+### 2.2 Workflow
+
+### 2.3 MVC Diagram
+<img width="1752" alt="MVC" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/14998076/f9bae56f-1f89-4bb7-b45d-a3c79dba4fd8">
+
 
 ## 2. Class Diagrams and Data Models
-### 2.1 Model
+### 2.1 DB Model
 #### E-R Diagram
 The E-R diagram depicts the database model comprising various entities such as users, posts, comments, likes, follows, blocks, notifications, and images. These entities have associated attributes representing user details, post content, like and comment counts, timestamps, and more. Relationships exist between these entities, defining connections like a post belonging to a user, a comment related to a post, a like associated with a post or comment, and follow/block actions involving users.
 <img src="https://i.ibb.co/3Wx7WrY/spire-3.png" width="873.75px" height="709.5px" title="E-R Diagram" alt="E-R Diagram"></img><br/>
