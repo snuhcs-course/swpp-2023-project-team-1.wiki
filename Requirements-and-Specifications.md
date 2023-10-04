@@ -25,7 +25,6 @@
 
 <img width="3118" alt="Spire - wireframe" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/14998076/2c1a0cc0-1619-4212-bec5-aeeab2dd3bc0">
 
-
 ### Views
 
 <img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/7b6a3420-3bb9-461d-a113-5875f9c0237c">
