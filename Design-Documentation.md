@@ -1,3 +1,7 @@
+# Project: Spire
+
+<img width="360" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/54fd698d-529b-4b8c-9463-895a77cf92fa">
+
 ### Table of Contents
 - [1. Document Revision History](#1-document-revision-history)
 - [2. System Design](#2-system-design)
