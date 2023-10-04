@@ -7,10 +7,10 @@
 Our project consists of a front-end and a back-end, and some functions depend on external services (Firebase, Stable Diffusion, Notifee, etc.). Page views are implemented in Java or Kotlin with Retrofit for HTTP communication with the API server. The backend is built using FastAPI and the model is PostgreSQL. Firebase and Stable Diffusion services are used to provide and support some of our services.
 * * *
 ### 1.2 Workflow
-<img width="3118" alt="Spire - wireframe" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/14998076/bf9faf68-2fa2-4923-acf9-5bb25a270061">
+<img width="3000" alt="Spire - wireframe" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/14998076/bf9faf68-2fa2-4923-acf9-5bb25a270061"><br/>
 * * *
 ### 1.3 MVC Diagram
-<img width="1752" alt="MVC" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/14998076/f9bae56f-1f89-4bb7-b45d-a3c79dba4fd8">
+<img width="800" alt="MVC" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/14998076/f9bae56f-1f89-4bb7-b45d-a3c79dba4fd8"><br/>
 * * *
 
 ## 2. Class Diagrams and Data Models
