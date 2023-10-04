@@ -1,7 +1,11 @@
 ### Table of Contents
 - [1. Document Revision History](#1-document-revision-history)
 - [2. System Design](#2-system-design)
-- [3. Testing Plan](#3-testing-plan)
+  - [2.1 System Architecture](#21-system-architecture)
+    - [2.1.1 High-Level Architecture](#211-high-level-architecture)
+    - [2.1.2 Workflow](#212-workflow)
+    - [2.1.3 MVC Diagram](#213-mvc-diagram)
+- [3. Testing Plan](#3-testing-plan-starting-from-iteration-3)
 
 
 # 1. Document Revision History
