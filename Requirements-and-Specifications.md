@@ -26,9 +26,9 @@
 # 4. Competitive Landscape
 
 # 5. Functional Requirements
-# 5.1 Use Cases
+## 5.1 Use Cases
 
-# 5.2 User Stories
+## 5.2 User Stories
 
 
 # 6. Non-functional Requirements
