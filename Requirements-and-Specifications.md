@@ -16,13 +16,13 @@
   - [7.2 Views](#72-views)
 
 # 2. Project Abstract
- In May 2023, the camera app SNOW introduced an AI-driven profile photo feature and it surpassed 1.5 million users in just a month. Also, the rise of influencers who are uploading AI-generated contents highlights the potential of this emerging trend. The method of self-expression has been constantly changing. Now, the digital age has encountered the new era of self-expression, the new trend with the use of AI-generated imagery on social platforms. These images, transcending the confines of reality, allow users to visualize any imagined environment or situation. 
+ In May 2023, the camera app SNOW introduced an AI-driven profile photo feature and it surpassed 1.5 million users in just a month. Also, the rise of influencers who are uploading AI-generated content highlights the potential of this emerging trend. The method of self-expression has been constantly changing. Now, the digital age has encountered a new era of self-expression, the new trend with the use of AI-generated imagery on social platforms. These images, transcending the confines of reality, allow users to visualize any imagined environment or situation. 
 
  Recognizing this shift in digital self-expression, Spire is designed to be a dedicated hub where users can easily integrate and share AI-generated images. Also, users can effortlessly regenerate their images in any way they desire by using our user-friendly interface, which provides recommendations for prompts and enables image mask drawing. This will lower the threshold of utilizing AI and will foster creativity by offering a unique platform where individuals can share their enhanced imaginative expressions, enriched by generative AI.
 
 
 # 3. Customer
-Spire targets the customers who want to create and share their inspiration with people. To be specific, our main customers will be,
+Spire targets customers who want to create and share their inspiration with people. To be specific, our main customers will be,
 
 Those who are looking for the SNS, where they can express their unique identity and creativity with no physical limits.
 
@@ -35,7 +35,7 @@ Those who are looking for an easy AI image generation tool, which helps to recre
 <img width="771" alt="Screenshot 2023-10-05 at 1 36 55 PM" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/78595247/70041958-8cd5-40f5-b779-e60e061b5120">
 
 
- Compared to other similar services, this service will be the unique social platform where users can share their prompt-based AI-recreated images through a user-friendly generation interface.
+ Compared to other similar services, this service will be a unique social platform where users can share their prompt-based AI-recreated images through a user-friendly generation interface.
 
 # 5. Functional Requirements
 ## 5.1 Use Stories
@@ -54,8 +54,6 @@ Those who are looking for an easy AI image generation tool, which helps to recre
 
 # 6. Non-functional Requirements
 ## 6.1 Image generation latency
-## 6.2 Infinite Scroll
-## 6.3 Security
 
 # 7. User Interface Requirements
 ## 7.1 Workflow
@@ -114,8 +112,16 @@ Those who are looking for an easy AI image generation tool, which helps to recre
 
 ### 7.2.10 Write Text
 
+* Display the loading icon until image editing has been done on the server
+* Display edited image if done
+* User can write text even image is still editing
+* User can download or set as a profile image without writing a post
+
 <img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/cd2c517b-bf7f-4928-b89a-6e692e294744">
 
 ### 7.2.11 Profile
+
+
+
 
 ### 7.2.12 Edit Profile
