@@ -65,6 +65,7 @@ Those who are looking for an easy AI image generation tool, which helps to recre
 <img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/7b6a3420-3bb9-461d-a113-5875f9c0237c">
 
 ### 7.2.1 Initialize
+* Starting page
 
 ### 7.2.2 Login
 * User can log in with e-mail and password
