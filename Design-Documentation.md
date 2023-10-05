@@ -80,7 +80,7 @@ Below is the description for each model.
 |Image Generation|Image|POST|``|
 
 ### 2.3.3 AI
-![](file:///Users/jihunlee/Downloads/Spire%20-%20wireframe.png)
+
 
 ### 3. Testing Plan (starting from Iteration 3)
 ***
