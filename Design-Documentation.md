@@ -87,6 +87,7 @@ Above diagram demonstrates image generation framework using in our project. Give
 
 
 Grounded-SAM is a panoptic segmentation model that generates masks for each instance in input image which user can further modify this to specify the region to edit.
+
 https://github.com/IDEA-Research/Grounded-Segment-Anything
 
 
