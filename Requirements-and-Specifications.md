@@ -121,7 +121,11 @@ Those who are looking for an easy AI image generation tool, which helps to recre
 
 ### 7.2.11 Profile
 
-
-
+* Show username, profile image, posts
+* Show the number of friends and [edit profile](#7212-edit-profile) menu if the profile is mine
+* Show add friend button if the profile is not mine, this button may be disabled if the user is already a friend
 
 ### 7.2.12 Edit Profile
+
+* User may upload a new profile image, edited image is of course possible
+* User can change the password, set a new username, or write a bio
