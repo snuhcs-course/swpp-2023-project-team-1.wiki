@@ -53,7 +53,7 @@ Below is the description for each model.
 
 
 ### 2.3.2 Backend
-#### API
+#### 2.3.2.1 API
 |Name|Domain|Method|URL|
 |:---|:---|:---|:---|
 |Register|Auth|POST|`/auth/register`|
@@ -80,7 +80,7 @@ Below is the description for each model.
 |Like Post|Post|POST|`/post/{post_id}/like`|
 |Image Generation|Image|POST|``|
 
-### 1. Auth
+**1. Auth**
 
 **1-1. Register**
 
@@ -236,7 +236,7 @@ Below is the description for each model.
         
     
 
-### 2. Feed
+**2. Feed**
 
 **2-1. Get All Feeds**
 
@@ -304,7 +304,7 @@ Below is the description for each model.
         ```
         
 
-### 3. Alert
+**3. Alert**
 
 **3-1. Get Alerts**
 
@@ -336,7 +336,7 @@ Below is the description for each model.
         
     
 
-### 4. User
+**4. User**
 
 **4-1. Get User Profile**
 
@@ -446,9 +446,9 @@ Below is the description for each model.
         ```
         
 
-### 5. Post
+**5. Post**
 
-5**-1. View Post**
+**5-1. View Post**
 
 - Endpoint: **`/post/{post_id}`**
 - Request (`GET`)
@@ -728,7 +728,7 @@ Below is the description for each model.
         
     
 
-### 6. Image Generation
+**6. Image Generation**
 
 **6-1. Upload Image**
 
