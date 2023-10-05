@@ -62,7 +62,6 @@ Below is the description for each model.
 |Logout|Auth|GET|`/auth/logout`|
 |Find Password|Auth|POST|`/auth/findpw`|
 |Get All Feeds|Feed|GET|`/feed`|
-|Get User Feeds|Feed|GET|`/feed/{user_id}`|
 |Get Alerts|Alert|GET|`/alert`|
 |Get User Profile|User|GET|`/user/{user_id}/profile`|
 |Edit User Profile|User|GET|`/user/{user_id}/profile`|
@@ -71,6 +70,7 @@ Below is the description for each model.
 |Unfollow User|User|GET|`/user/{user_id}/unfollow`|
 |Search User|User|GET|`/user/{user_name}`|
 |Delete User|User|DELETE|`/user`|
+|View Post|Post|POST|`/post/{post_id}`|
 |Write Post|Post|POST|`/post`|
 |Modify Post|Post|PUT|`/post/{post_id}`|
 |Delete Post|Post|DELETE|`/post/{post_id}`|
