@@ -80,6 +80,701 @@ Below is the description for each model.
 |Like Post|Post|POST|`/post/{post_id}/like`|
 |Image Generation|Image|POST|``|
 
+### 1. Auth
+
+**1-1. Register**
+
+- Endpoint: **`/auth/register`**
+- Request (`POST`)
+    
+    ```json
+    {
+      "email": <user email: String>,
+      "password": <user email: String>,
+      "userName": <user username: String>
+    }
+    ```
+    
+- Response
+    - Status: `201 Created`
+        
+        ```json
+        {}
+        ```
+        
+    - Status: `400 Bad Request`
+        
+        ```json
+        {
+            "errorCode": 400,
+            "errorMessage": "WRONG_EMAIL_FORMAT",
+            "detail": "Wrong email format"
+        }
+        ```
+        
+        ```json
+        {
+            "errorCode": 400,
+            "errorMessage": "WRONG_PW_FORMAT",
+            "detail": "Wrong password format"
+        }
+        ```
+        
+        ```json
+        {
+            "errorCode": 400,
+            "errorMessage": "DUPLICATED_USERNAME",
+            "detail": "Username already exists"
+        }
+        ```
+        
+
+**1-2. Login**
+
+- Endpoint: **`/auth/login`**
+- Request (`POST`)
+    
+    ```json
+    {
+    		"email": <user email: String>,,
+    		"password": <user password: String>,
+    }
+    ```
+    
+- Response
+    - Status: `200 OK`
+        
+        ```json
+        {
+            "accessToken": <JWT>,
+        		"refreshToken": <JWT>
+        }
+        ```
+        
+    - Status: `401 Unauthorized`
+        
+        ```json
+        {
+            "errorCode": 401,
+            "errorMessage": "INVALID_AUTHORIZATION",
+            "detail": "Invalid email or password"
+        }
+        ```
+        
+
+**1-3. Token Verification**
+
+- Endpoint: **`/auth/verify`**
+- Request (`POST`)
+    
+    ```json
+    {
+        "refreshToken": <JWT>
+    }
+    ```
+    
+- Response
+    - Status: `200 OK`
+        
+        ```json
+        {
+            "accessToken": <JWT>
+        }
+        ```
+        
+    - Status: `401 Unauthorized`
+        
+        ```json
+        {
+            "errorCode": 401,
+            "errorMessage": "INVALID_AUTHORIZATION",
+            "detail": "Invalid email or password"
+        }
+        ```
+        
+
+**1-4. Logout**
+
+- Endpoint: **`/auth/logout`**
+- Request (`GET`)
+    
+    ```
+    {}
+    ```
+    
+- Response
+    - Status: `200 OK`
+        
+        ```
+        {}
+        ```
+        
+
+**1-5. Find Password**
+
+- Endpoint: **`/auth/findpw`**
+- Request (`GET`)
+    
+    ```json
+    {
+    		"email": <user email: String>
+    }
+    ```
+    
+- Response
+    - Status: `200 OK`
+        
+        ```
+        {}
+        ```
+        
+    - Status: `404 Not Found`
+        
+        ```json
+        
+        ```
+        
+    
+
+### 2. Feed
+
+**2-1. Get All Feeds**
+
+- Endpoint: **`/feed`**
+- Request (`GET`)
+    
+    ```
+    {}
+    ```
+    
+- Response
+    - Status: `200 OK`
+        
+        ```json
+        {
+        	"content": [
+        		{
+        			"id": <post UID: Long>,
+        			"user":{
+        					"userId": <user UID: Long>,
+        					"userName": <user id: String>,
+        					"profileImage": <user image file url: String>			
+        			},
+        			"image": <user image file url: String>,
+        			*"createdAt": <created datetime: TimeStamp>
+        			"likes": <post likes: Int>,
+        			"comments": <post comments count: Int>
+        		},*
+        		...
+        	]
+        }
+        ```
+        
+
+**2-2. Get User Feeds**
+
+- Endpoint: **`/feed/{user_id}`**
+- Request (`GET`)
+    
+    ```
+    {}
+    ```
+    
+- Response
+    - Status: `200 OK`
+        
+        ```json
+        {
+        	"content": [
+        		{
+        			"id": <post UID: Long>,
+        			"user":{
+        					"userId": <user UID: Long>,
+        					"userName": <user id: String>,
+        					"profileImage": <user image file url: String>			
+        			},
+        			"image": <user image file url: String>,
+        			*"createdAt": <created datetime: TimeStamp>
+        			"likes": <post likes: Int>,
+        			"comments": <post comments count: Int>
+        		},*
+        		...
+        	]
+        }
+        ```
+        
+
+### 3. Alert
+
+**3-1. Get Alerts**
+
+- Endpoint: **`/alert`**
+- Request (GET)
+    
+    ```json
+    {}
+    ```
+    
+- Response
+    - Status: `200 OK`
+        
+        ```json
+        {
+        	"content": [
+        		{
+        			"id": <alert UID: Long>,
+        			"title": <alert title: String>,
+        			*"summary": <alert summary: String>,
+        			"thumbnail":* <alert thumbnail file url: String>
+        			*"createdAt": <alert datetime: TimeStamp>,
+        			"new": <alert seen: Boolean>
+        		},*
+        		...
+        	]
+        }
+        ```
+        
+    
+
+### 4. User
+
+**4-1. Get User Profile**
+
+- Endpoint: **`/user/{user_id}/profile`**
+- Request (`GET`)
+    
+    ```
+    {}
+    ```
+    
+- Response
+    - Status: `200 OK`
+        
+        ```json
+        {
+        		"id": <user UID: Long>,
+        		"userName": <user username: String>,
+        		"bio": <user bio: String>,
+        		*"profileImage":* <user profile image file url: String>,
+        		*"posts":[
+        				{
+        						"thumbnail": <post image url file>
+        				}	
+        		]
+        }*
+        ```
+        
+
+**4-2. Follow User**
+
+- Endpoint: **`/user/{user_id}/follow`**
+- Request (`POST`)
+    
+    ```
+    {}
+    ```
+    
+- Response
+    - Status: `200 OK`
+    
+    ```json
+    {}
+    ```
+    
+
+**4-3. Unfollow User**
+
+- Endpoint: **`/user/{user_id}/unfollow`**
+- Request (`POST`)
+    
+    ```json
+    {}
+    ```
+    
+- Response
+    - Status: `200 OK`
+        
+        ```json
+        {}
+        ```
+        
+
+**4-4. Search User**
+
+- Endpoint: **`/user/{user_name}`**
+- Request (`GET`)
+    
+    ```json
+    {
+    		"searchName": <user username: String>
+    }
+    ```
+    
+- Response
+    - Status: `200 OK`
+        
+        ```json
+        {
+        	"content": [
+        		{
+        			"id": <user UID: Long>,
+        			"userName": <user username: String>,
+        			*"profleImage":* <user profile image file url: String>
+        			*"isFriend": <is friend: Boolean>
+        		},*
+        		...
+        	]
+        }
+        ```
+        
+    
+
+**4-5. Delete User**
+
+- Endpoint: **`/user`**
+- Request (`DELETE`)
+    
+    ```json
+    {}
+    ```
+    
+- Response
+    - Status: `200 OK`
+        
+        ```
+        {}
+        ```
+        
+
+### 5. Post
+
+5**-1. View Post**
+
+- Endpoint: **`/post/{post_id}`**
+- Request (`GET`)
+    
+    ```
+    {}
+    ```
+    
+
+**5-2. Write Post**
+
+- Endpoint: **`/post`**
+- Request (`POST`)
+    
+    ```json
+    {
+    		"image": <post image file url: String>
+    		"content": <post content: String>
+    }
+    ```
+    
+- Response
+    - Status: `201 Created`
+    
+    ```json
+    {}
+    ```
+    
+
+**5-3. Modify Post**
+
+- Endpoint: **`/post/{post_id}`**
+- Request (`PUT`)
+    
+    ```json
+    {
+    		"image": <post image file url: String>
+    		"content": <post content: String>
+    }
+    ```
+    
+- Response
+    - Status: `200 OK`
+    
+    ```json
+    
+    ```
+    
+
+**5-4. Delete Post**
+
+- Endpoint: **`/post/{post_id}`**
+- Request (`DELETE`)
+    
+    ```json
+    {}
+    ```
+    
+- Response
+    - Status: `200 OK`
+    
+    ```json
+    {}
+    ```
+    
+
+**5-5. Write comment**
+
+- Endpoint: **`/post/{post_id}/comment`**
+- Request (`POST`)
+    
+    ```json
+    {
+    		"comment": <user email: String>
+    }
+    ```
+    
+- Response
+    - Status: `201 Created`
+        
+        ```json
+        {}
+        ```
+        
+    - Status: `400 Bad Request`
+        
+        ```json
+        {
+            "errorCode": 400,
+            "errorMessage": "BAD_REQUEST",
+            "detail": "Bad request format"
+        }
+        ```
+        
+    - Status: `401 Unauthorized`
+        
+        ```json
+        {
+            "errorCode": 401,
+            "errorMessage": "INVALID_TOKEN",
+            "detail": "Missing or invalid authentication token"
+        }
+        ```
+        
+    - Status: `404 Not Found`
+        
+        ```json
+        {
+            "errorCode": 404,
+            "errorMessage": "POST_NOT_FOUND",
+            "detail": "Post with id <postId> does not exist"
+        }
+        ```
+        
+
+**5-6.Modify Comment**
+
+- Endpoint: **`/post/{post_id}/comment/{comment_id}`**
+- Request (`PUT`)
+    
+    ```json
+    {
+    		"comment": <user email: String>
+    }
+    ```
+    
+- Response
+    - Status: `200 OK`
+        
+        ```json
+        {}
+        ```
+        
+    - Status: `400 Bad Request`
+        
+        ```json
+        {
+            "errorCode": 400,
+            "errorMessage": "BAD_REQUEST",
+            "detail": "Bad request format"
+        }
+        ```
+        
+    - Status: `401 Unauthorized`
+        
+        ```json
+        {
+            "errorCode": 401,
+            "errorMessage": "INVALID_TOKEN",
+            "detail": "Missing or invalid authentication token"
+        }
+        ```
+        
+    - Status: `403 Forbidden`
+        
+        ```json
+        {
+            "errorCode": 403,
+            "errorMessage": "COMMENT_NOT_WRITTEN_BY_USER",
+            "detail": "You did not write this comment"
+        }
+        ```
+        
+    - Status: `404 Not Found`
+        
+        ```json
+        {
+            "errorCode": 404,
+            "errorMessage": "POST_NOT_FOUND",
+            "detail": "Post with id <postId> does not exist"
+        }
+        ```
+        
+        ```json
+        {
+            "errorCode": 404,
+            "errorMessage": "COMMENT_NOT_FOUND",
+            "detail": "Comment with id <commentId> does not exist"
+        }
+        ```
+        
+
+**5-7. Delete Comment**
+
+- Endpoint: **`/post/{post_id}/comment/{comment_id}`**
+- Request (`DELETE`)
+    
+    ```json
+    {}
+    ```
+    
+- Response
+    - Status: `200 OK`
+        
+        ```json
+        {}
+        ```
+        
+    - Status: `400 Bad Request`
+        
+        ```json
+        {
+            "errorCode": 400,
+            "errorMessage": "BAD_REQUEST",
+            "detail": "Bad request format"
+        }
+        ```
+        
+    - Status: `401 Unauthorized`
+        
+        ```json
+        {
+            "errorCode": 401,
+            "errorMessage": "INVALID_TOKEN",
+            "detail": "Missing or invalid authentication token"
+        }
+        ```
+        
+    - Status: `403 Forbidden`
+        
+        ```json
+        {
+            "errorCode": 403,
+            "errorMessage": "COMMENT_NOT_WRITTEN_BY_USER",
+            "detail": "You did not write this comment"
+        }
+        ```
+        
+    - Status: `404 Not Found`
+        
+        ```json
+        {
+            "errorCode": 404,
+            "errorMessage": "POST_NOT_FOUND",
+            "detail": "Post with id <postId> does not exist"
+        }
+        ```
+        
+        ```json
+        {
+            "errorCode": 404,
+            "errorMessage": "COMMENT_NOT_FOUND",
+            "detail": "Comment with id <commentId> does not exist"
+        }
+        ```
+        
+
+**5-8. Like Post**
+
+- Endpoint: **`/post/{post_id}/like`**
+- Request(POST)
+    
+    ```json
+    {}
+    ```
+    
+- Response
+    - Status: `401 Unauthorized`
+        
+        ```json
+        {
+            "errorCode": 401,
+            "errorMessage": "INVALID_TOKEN",
+            "detail": "Missing or invalid authentication token"
+        }
+        ```
+        
+    - Status: `404 Not Found`
+        
+        ```json
+        {
+            "errorCode": 404,
+            "errorMessage": "POST_NOT_FOUND",
+            "detail": "Post with id <postId> does not exist"
+        }
+        ```
+        
+    
+
+### 6. Image Generation
+
+**6-1. Upload Image**
+
+- Endpoint: **`/image/upload`**
+- Request (`POST`)
+    
+    ```json
+    {
+    		"originalImage": <user UID: Long>,
+    		"maskImage": <user UID: Long>,
+    		"prompt": <alert UID: Long>
+    *}*
+    ```
+    
+- Response
+    - Status: `200 OK`
+        
+        ```json
+        {
+        		"generatedImage": <>
+        }
+        ```
+        
+
+**6-2. Image Generation**
+
+- Endpoint: **`/image/generate`**
+- Request (`POST`)
+    
+    ```json
+    {
+    		"originalImage": <user UID: Long>,
+    		"maskImage": <user UID: Long>,
+    		"prompt": <alert UID: Long>
+    *}*
+    ```
+    
+- Response
+    - Status: `200 OK`
+        
+        ```json
+        {
+        		"generatedImage": <>
+        }
+        ```
+
 ### 2.3.3 AI
 <img width="2208" alt="Spire - wireframe" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/125340163/ae21b339-cb88-406c-b844-e23585cd226d">
 
