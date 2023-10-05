@@ -54,6 +54,8 @@ Those who are looking for an easy AI image generation tool, which helps to recre
 
 # 6. Non-functional Requirements
 ## 6.1 Image generation latency
+## 6.2 Infinite Scroll
+## 6.3 Security
 
 # 7. User Interface Requirements
 ## 7.1 Workflow
