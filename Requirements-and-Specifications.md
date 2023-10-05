@@ -26,9 +26,18 @@
 # 4. Competitive Landscape
 
 # 5. Functional Requirements
-## 5.1 Use Cases
+## 5.1 Use Stories
+### 5.1.1. 
 
-## 5.2 User Stories
+### 5.1.2. 
+
+### 5.1.3.
+
+### 5.1.4. 
+
+### 5.1.5. Generate an image
+
+## 5.2 User Cases
 
 
 # 6. Non-functional Requirements
