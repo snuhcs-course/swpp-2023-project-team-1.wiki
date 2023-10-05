@@ -80,7 +80,7 @@ Below is the description for each model.
 |Image Generation|Image|POST|``|
 
 ### 2.3.3 AI
-
+<img width="2208" alt="Spire - wireframe" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/125340163/ae21b339-cb88-406c-b844-e23585cd226d">
 
 ### 3. Testing Plan (starting from Iteration 3)
 ***
