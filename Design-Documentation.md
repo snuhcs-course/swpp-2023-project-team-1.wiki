@@ -81,6 +81,13 @@ Below is the description for each model.
 
 ### 2.3.3 AI
 <img width="2208" alt="Spire - wireframe" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/125340163/ae21b339-cb88-406c-b844-e23585cd226d">
+Above diagram demonstrates image generation framework using in our project. 
+
+
+https://github.com/ermongroup/SDEdit
+https://github.com/timothybrooks/instruct-pix2pix
+https://github.com/Stability-AI/generative-models
+https://github.com/IDEA-Research/Grounded-Segment-Anything
 
 ### 3. Testing Plan (starting from Iteration 3)
 ***
