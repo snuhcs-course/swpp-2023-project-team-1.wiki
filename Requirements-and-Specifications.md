@@ -32,6 +32,7 @@
 
 
 # 6. Non-functional Requirements
+## 6.1 Image generation latency
 
 # 7. User Interface Requirements
 ## 7.1 Workflow
