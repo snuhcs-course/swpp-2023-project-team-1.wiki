@@ -96,7 +96,5 @@ https://github.com/timothybrooks/instruct-pix2pix
 
 https://github.com/ermongroup/SDEdit
 
-By instruct-pix2pix sampling method along with input image, text prompt, one can obtain desired edited image and by SDEdit sampling method along with input image, text prompt and mask, one can obtain desired edited image with edited region specified.
-
 ### 3. Testing Plan (starting from Iteration 3)
 * * *
