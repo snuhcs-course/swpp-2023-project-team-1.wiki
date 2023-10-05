@@ -79,6 +79,8 @@ Below is the description for each model.
 |Like Post|Post|POST|`/post/{post_id}/like`|
 |Image Generation|Image|POST|``|
 
+### 2.3.3 AI
+
 
 ### 3. Testing Plan (starting from Iteration 3)
 ***
