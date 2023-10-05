@@ -84,7 +84,7 @@ Below is the description for each model.
 
 Above diagram demonstrates image generation framework used in our project. Given input image, user can retrieve desired edited image with text prompt guidance. And user can further specify image region one would wish to change or to keep by drawing mask on top of the image.
 
-Grounded-SAM is a panoptic segmentation model that generates masks for each instance in input image which user can further modify this to specify the region to edit.
+Grounded-SAM is a panoptic segmentation model that generates masks for each instance in input image which user can further modify this to specify the desired region to edit.
 
 https://github.com/IDEA-Research/Grounded-Segment-Anything
 
