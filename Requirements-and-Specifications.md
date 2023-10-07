@@ -39,15 +39,41 @@ Those who are looking for an easy AI image generation tool, which helps to recre
 
 # 5. Functional Requirements
 ## 5.1 Use Stories
-### 5.1.1. 
+### 5.1.1 Authentication
 
-### 5.1.2. 
+- As a first-time user, I can register and login through e-mail and password, so that I can now use Spire with my new account.
+- As a google user, I can register and login through google authentication, so that I can now use Spire with my existing google account.
+- As a convenience-loving user, I can login automatically, so that I don’t have to log in twice for a short period of time.
+- As a recovering user, I can utilize a user-friendly password recovery option, ensuring that I can regain access to my account even if I forget my login details.
 
-### 5.1.3.
+### 5.1.2 User
 
-### 5.1.4. 
+- As a personalized user, I can customize my profile and add a profile picture, so that I can personalize my presence on Spire.
+- As a social user who wants to make connection, I can search users by usernames, so that I can see their posts or follow them.
+- As a selective user, I can follow or unfollow other users, so that I can curate my feed and see contents from specific people.
+- As a privacy-valuing user, I can control who sees my profile and posts, so that I can ensure my online privacy.
+- As a sensitive user, I can easily navigate to and modify my user settings, so that I can customize app settings and maintain the security.
 
-### 5.1.5. Generate an image
+### 5.1.3 Post
+
+- As a sociable user, I can create a new post and share it with my friends, so that I can communicate and engage with others on Spire.
+- As a post-owning user, I can delete or edit my own posts, so that I can have control over the content I share.
+- As a interactive user, I can view and leave likes or comments on posts made by other users, so that I can interact with their content and show my appreciation or thoughts.
+
+### 5.1.4 Image Generation
+
+- As a creative user, I can use prompts to recreate my original image, so that I can create unique and personalized visuals.
+- As an explorative user, I can experiment with different recommendation prompting tags provided by the app, so that I can discover various styles and effects for my image.
+- As a learning user, I can get aid instructions on image recreation within the app, so that I can generate images easily even I am a beginner.
+
+### 5.1.5 Feed
+
+- As a real-time user, I can refresh my feed anytime, so that I can get the latest updates and posts from my connections.
+- As a connected user, I can effortlessly browse various posts through the feed function, so that I can stay informed on the latest posts, likes, and comments within my network.
+
+### 5.1.6 Notification
+
+- As an alert user, I can receive notifications for post interactions and new connections, so that I can stay updated and engaged with Spire.
 
 ## 5.2 User Cases
 
