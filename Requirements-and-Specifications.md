@@ -40,15 +40,18 @@ In the competitive landscape, our app, Spire, distinguishes itself both technica
 
 # 5. Functional Requirements
 ## 5.1 Use Cases
-|Goal|User wants to edit images as one desired|
+|Goal|User wants to edit an image as one desired and post|
 |:---|:---|
-|Actor|User who wants to edit images|
+|Actor|User who wants to edit  and image and post|
 |Pre-conditions|User is at image editing screen|
 |Main scenario|1. User select an image to edit from the album|
 ||2. User draw a mask on image to specify the region to edit|
-|Extensions (Failure)|blablabla|
-
-
+||3. User types a text prompt how to modify the image|
+||4. User waits for generating an image and types the content for the post|
+||5. User get the generate image and upload the post|
+|Extensions (Failure)|5a. User is unsatisfied with generated image result|
+|Variations|2. User select an auto-generated mask given by segmentation model and further modify the mask|
+||3. User select an recommended prompt|
 
 ## 5.2 User Stories
 ### 5.2.1 Authentication
