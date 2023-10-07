@@ -40,7 +40,7 @@ In the competitive landscape, our app, Spire, distinguishes itself both technica
 
 # 5. Functional Requirements
 ## 5.1 Use Cases
-| Goal | User wants to modify their profile information and settings |
+| Goal | User wants to modify their profile information  |
 |:---- |:----------------------------------------------------------- |
 | Actor | Registered User who wants to update profile                 |
 | Pre-conditions | User is logged in and is on their profile page     |
@@ -48,10 +48,10 @@ In the competitive landscape, our app, Spire, distinguishes itself both technica
 |               | 2. User is directed to the profile editing screen   |
 |               | 3. User updates their username, bio, profile picture, or other profile information |
 |               | 4. User reviews the changes                          |
-|               | 5. User clicks the "Save Changes" button            |
+|               | 5. User clicks the "Save" button            |
 |               | 6. User receives a confirmation message, and the updated information is reflected on their profile |
 | Extensions (Failure) | 5a. If the user tries to save with incomplete or invalid information, an error message is displayed prompting them to correct the entries |
-| Variations | 3. User can also change privacy settings, and control who can see their posts, follow them, or send them messages |
+| Variations | |
 
 
 |Goal|User wants to edit an image as one desired and post|
