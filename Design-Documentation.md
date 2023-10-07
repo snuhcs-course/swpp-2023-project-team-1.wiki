@@ -18,6 +18,8 @@
 
 # 1. Document Revision History
 
+2023.10.08 v1.0
+
 # 2. System Design
 ## 2.1 System Architecture
 ### 2.1.1 High-Level Architecture
