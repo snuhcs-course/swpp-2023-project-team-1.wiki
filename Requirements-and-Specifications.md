@@ -41,8 +41,11 @@ In the competitive landscape, our app, Spire, distinguishes itself both technica
 # 5. Functional Requirements
 ## 5.1 Use Cases
 |Goal|blablabla|
-|Primary actor|blablabla|
-|Scope|blablabla|
+|:---|:---|
+|Actor|blablabla|
+|Pre-conditions|blablabla|
+|Main scenario|blablabla|
+|Extensions (Failure)|blablabla|
 
 
 
