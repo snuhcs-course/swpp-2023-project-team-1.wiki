@@ -33,9 +33,9 @@ Those who are looking for an easy AI image generation tool, which helps to recre
 
 
 # 4. Competitive Landscape
-<img width="660" alt="Screenshot 2023-10-05 at 1 36 55 PM" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/78595247/70041958-8cd5-40f5-b779-e60e061b5120">
+<img width="660" alt="Screenshot 2023-10-05 at 1 36 55 PM" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/78595247/70041958-8cd5-40f5-b779-e60e061b5120"> <br/>
 
-
+In the competitive landscape, our app, Spire, distinguishes itself both technically and service-wise.While existing services like SNOW AI profile and Tweak are limited by the expensive computational cost of the backward pass and the restrictions in the manifold of generated images, Spire mitigates these issues, optimizing the diffusion model’s performance. Our application of the Langevin MCMC is enhanced, overcoming the limitations faced by apps like Draw Things: AI generation, where image generation is highly dependent on user inputs and text prompts. Spire employs a panoptic segmentation model, making image synthesis more user-friendly and less dependent on the technical expertise of the user. It intuitively creates recommendations, generating text prompt inputs based on user selection and ensuring desired image outputs. Moreover, Spire stands as a unique social platform, fostering a community where users can easily share and explore AI-recreated images, making it not only a tool for image generation but also a hub for social interaction and content discovery.<br/><br/>
  Compared to other similar services, this service will be a unique social platform where users can share their prompt-based AI-recreated images through a user-friendly generation interface.
 
 # 5. Functional Requirements
