@@ -40,6 +40,22 @@ In the competitive landscape, our app, Spire, distinguishes itself both technica
 
 # 5. Functional Requirements
 ## 5.1 Use Cases
+| Goal | User wants to register and log in to access Spire |
+|:---- |:------------------------------------------------- |
+| Actor | New user or returning user                        |
+| Pre-conditions | User is on the Spire login page          |
+| Main Scenario | 1. New user clicks on the "Sign up" button |
+|               | 2. User fills in the required information including email and password |
+|               | 3. User clicks the "Create Account" button |
+|               | 4. A verification email is sent to the user’s email address |
+|               | 5. User verifies their email address      |
+|               | 6. User is now registered and logged in, and is directed to the Spire homepage |
+| Extensions (Failure) | 3a. If the user enters incomplete or invalid information, an error message is displayed prompting them to correct the entries |
+|                       | 5a. If the user's email verification fails, an option to resend the verification email is provided |
+| Variations | 1. Returning user enters email and password and clicks on the "Log In" button |
+|            | 1a. User can also log in using Google authentication by clicking on "Log In with Google" |
+
+
 | Goal | User wants to modify their profile information  |
 |:---- |:----------------------------------------------------------- |
 | Actor | Registered User who wants to update profile                 |
