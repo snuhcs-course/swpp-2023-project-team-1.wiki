@@ -44,8 +44,8 @@ In the competitive landscape, our app, Spire, distinguishes itself both technica
 |:---|:---|
 |Actor|User who wants to edit images|
 |Pre-conditions|User is at image editing screen|
-|Main scenario|1. User select an image to edit from the album
-2. User draw a mask on image to specify the region to edit|
+|Main scenario|1. User select an image to edit from the album|
+||2. User draw a mask on image to specify the region to edit|
 |Extensions (Failure)|blablabla|
 
 
