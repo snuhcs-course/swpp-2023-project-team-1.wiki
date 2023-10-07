@@ -246,7 +246,7 @@ Then all recent interactions and connection requests should be displayed.
 ||Requirement|Domain|Description|
 |:---|:---|:---|:---|
 |1|Image Generation Latency|Image Generation|blablabla|
-|2|Infinite Scroll|Feed & User Profile|blablabla|
+|2|Infinite Scroll|Feed & User Profile|The infinite scroll is applied to decrease the latency from loading the whole data at once. It must load additional content seamlessly with a maximum delay of 1 second to ensure a smooth and uninterrupted user experience.|
 |3|Security|Authentication|blablabla|
 
 
