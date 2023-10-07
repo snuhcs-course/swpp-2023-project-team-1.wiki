@@ -40,11 +40,12 @@ In the competitive landscape, our app, Spire, distinguishes itself both technica
 
 # 5. Functional Requirements
 ## 5.1 Use Cases
-|Goal|blablabla|
+|Goal|User wants to edit images as one desired|
 |:---|:---|
-|Actor|blablabla|
-|Pre-conditions|blablabla|
-|Main scenario|blablabla|
+|Actor|User who wants to edit images|
+|Pre-conditions|User is at image editing screen|
+|Main scenario|1. User select an image to edit from the album
+2. User draw a mask on image to specify the region to edit|
 |Extensions (Failure)|blablabla|
 
 
