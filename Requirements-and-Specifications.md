@@ -198,9 +198,10 @@ Then all recent interactions and connection requests should be displayed.
 
 # 6. Non-functional Requirements
 ||Requirement|Domain|Description|
-|1|Image Generation Latency|Image Generation | blablabla|
-|2|Infinite Scroll|Feed & User Profile| blablabla|
-|3|Security|Authentication| blablabla|
+|:---|:---|:---|:---|
+|1|Image Generation Latency|Image Generation|blablabla|
+|2|Infinite Scroll|Feed & User Profile|blablabla|
+|3|Security|Authentication|blablabla|
 
 
 
