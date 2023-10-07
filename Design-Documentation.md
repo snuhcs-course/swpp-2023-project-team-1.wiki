@@ -18,8 +18,6 @@
 
 # 1. Document Revision History
 
-2023.10.08 v1.0
-
 # 2. System Design
 ## 2.1 System Architecture
 ### 2.1.1 High-Level Architecture
@@ -796,3 +794,50 @@ https://github.com/ermongroup/SDEdit
 
 ### 3. Testing Plan (starting from Iteration 3)
 * * *
+### 3.1
+
+
+
+### 3.2 Backend Testing Plan (FastAPI)
+- Setup the Testing Environment:
+```bash
+pip install pytest httpx
+```
+- Organize Our Project Structure:
+```bash
+/spire-api
+  |-- main.py         # FastAPI application
+  |-- /app
+      |-- __init__.py
+      |-- routers.py  # FastAPI route handlers
+  |-- /tests
+      |-- __init__.py
+      |-- test_main.py # Test code
+```
+- Writing a Simple FastAPI Application:
+```bash
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/hello")
+async def read_hello():
+    return {"message": "Hello, world!"}
+```
+- Writing Test Code
+```bash
+import httpx
+from fastapi.testclient import TestClient
+from main import app
+
+client = TestClient(app)
+
+def test_read_hello():
+    response = client.get("/hello")
+    assert response.status_code == 200
+    assert response.json() == {"message": "Hello, world!"}
+```
+- Running Test
+```bash
+pytest
+```
