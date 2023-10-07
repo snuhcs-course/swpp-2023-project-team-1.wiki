@@ -247,7 +247,7 @@ Then all recent interactions and connection requests should be displayed.
 |:---|:---|:---|:---|
 |1|Image Generation Latency|Image Generation|blablabla|
 |2|Infinite Scroll|Feed & User Profile|The infinite scroll is applied to decrease the latency from loading the whole data at once. It must load additional content seamlessly with a maximum delay of 1 second to ensure a smooth and uninterrupted user experience.|
-|3|Security|Authentication|blablabla|
+|3|Security|Authentication|To enhance security in FastAPI's JWT-based login, prioritize data encryption, separate access and refresh tokens, and ensure HTTPS communication. Hash user passwords, validate JWTs, and use strong secret keys for signing and encrypting. Implement token renewal strategies, set suitable token lifetimes, and protect against CSRF attacks while securing client-side token storage.|
 
 
 
