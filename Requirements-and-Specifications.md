@@ -22,7 +22,8 @@
 
 
 # 3. Customer
-Spire targets customers who want to create and share their inspiration with people. To be specific, our main customers will be,
+Spire targets customers who want to create and share their inspiration with people. 
+To be specific, our main customers will be,
 
 Those who are looking for the SNS, where they can express their unique identity and creativity with no physical limits.
 
@@ -32,7 +33,7 @@ Those who are looking for an easy AI image generation tool, which helps to recre
 
 
 # 4. Competitive Landscape
-<img width="771" alt="Screenshot 2023-10-05 at 1 36 55 PM" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/78595247/70041958-8cd5-40f5-b779-e60e061b5120">
+<img width="600" alt="Screenshot 2023-10-05 at 1 36 55 PM" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/78595247/70041958-8cd5-40f5-b779-e60e061b5120">
 
 
  Compared to other similar services, this service will be a unique social platform where users can share their prompt-based AI-recreated images through a user-friendly generation interface.
