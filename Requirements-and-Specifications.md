@@ -40,18 +40,32 @@ In the competitive landscape, our app, Spire, distinguishes itself both technica
 
 # 5. Functional Requirements
 ## 5.1 Use Cases
+| Goal | User wants to modify their profile information and settings |
+|:---- |:----------------------------------------------------------- |
+| Actor | Registered User who wants to update profile                 |
+| Pre-conditions | User is logged in and is on their profile page     |
+| Main Scenario | 1. User clicks on the "Edit Profile" button         |
+|               | 2. User is directed to the profile editing screen   |
+|               | 3. User updates their username, bio, profile picture, or other profile information |
+|               | 4. User reviews the changes                          |
+|               | 5. User clicks the "Save Changes" button            |
+|               | 6. User receives a confirmation message, and the updated information is reflected on their profile |
+| Extensions (Failure) | 5a. If the user tries to save with incomplete or invalid information, an error message is displayed prompting them to correct the entries |
+| Variations | 3. User can also change privacy settings, and control who can see their posts, follow them, or send them messages |
+
+
 |Goal|User wants to edit an image as one desired and post|
 |:---|:---|
 |Actor|User who wants to edit  and image and post|
 |Pre-conditions|User is at image editing screen|
 |Main scenario|1. User select an image to edit from the album|
-||2. User draw a mask on image to specify the region to edit|
+||2. User draws a mask on image to specify the region to edit|
 ||3. User types a text prompt how to modify the image|
 ||4. User waits for generating an image and types the content for the post|
 ||5. User get the generate image and upload the post|
 |Extensions (Failure)|5a. User is unsatisfied with generated image result|
-|Variations|2. User select an auto-generated mask given by segmentation model and further modify the mask|
-||3. User select an recommended prompt|
+|Variations|2. User selects an auto-generated mask given by segmentation model and further modify the mask|
+||3. User selects an recommended prompt|
 
 ## 5.2 User Stories
 ### 5.2.1 Authentication
