@@ -45,39 +45,151 @@ Those who are looking for an easy AI image generation tool, which helps to recre
 ## 5.2 User Stories
 ### 5.2.1 Authentication
 
-- As a first-time user, I can register and login through e-mail and password, so that I can now use Spire with my new account.
-- As a google user, I can register and login through google authentication, so that I can now use Spire with my existing google account.
-- As a convenience-loving user, I can login automatically, so that I don’t have to log in twice for a short period of time.
-- As a recovering user, I can utilize a user-friendly password recovery option, ensuring that I can regain access to my account even if I forget my login details.
+1. **Register and Login with Email and Password**
+- User Story <br/>
+As a first-time user, I can register and login through e-mail and password, so that I can now use Spire with my new account.
+- User Acceptance Criteria <br/>
+Given that the user is on the Spire login page,<br/>
+When the user selects "Sign up" and enters a valid email, password, and username,<br/>
+Then the user should be registered and logged into Spire with a new account.
+
+2. **Register and Login with Google Authentication**
+- User Story <br/>
+As a Google user, I can register and login through Google authentication, so that I can now use Spire with my existing Google account.
+- User Acceptance Criteria <br/>
+Given that the user is on the Spire login page,<br/>
+When the user selects "Sign up with Google" and authenticates using their Google account,<br/>
+Then the user should be logged into Spire using their existing Google account.
+
+3. **Automatic Login**
+- User Story <br/>
+As a convenience-loving user, I can login automatically, so that I don’t have to log in twice for a short period of time.
+- User Acceptance Criteria <br/>
+Given that the user has previously logged into Spire,<br/>
+When the user opens the Spire app within a short period of time,<br/>
+Then the user should be automatically logged in without entering credentials.
+
+4. **Password Recovery**
+- User Story <br/>
+As a recovering user, I can utilize a user-friendly password recovery option, ensuring that I can regain access to my account even if I forget my login details.
+- User Acceptance Criteria <br/>
+Given that the user is on the Spire login page and has forgotten their password,<br/>
+When the user selects "Forgot Password?" and follows the recovery process,<br/>
+Then the user should be able to reset their password and regain access to their account.
 
 ### 5.2.2 User
 
-- As a personalized user, I can customize my profile and add a profile picture, so that I can personalize my presence on Spire.
-- As a social user who wants to make connection, I can search users by usernames, so that I can see their posts or follow them.
-- As a selective user, I can follow or unfollow other users, so that I can curate my feed and see contents from specific people.
-- As a privacy-valuing user, I can control who sees my profile and posts, so that I can ensure my online privacy.
-- As a sensitive user, I can easily navigate to and modify my user settings, so that I can customize app settings and maintain the security.
+5. **Customize Profile**
+- User Story <br/>
+As a personalized user, I can customize my profile and add a profile picture, so that I can personalize my presence on Spire.
+- User Acceptance Criteria <br/>
+Given that the user is on their Spire profile page,<br/>
+When the user selects "Edit Profile" and makes changes,<br/>
+Then those changes should be saved and reflected on their public profile.
+
+6. **Search Users by Username**
+- User Story <br/>
+As a social user who wants to make a connection, I can search users by usernames, so that I can see their posts or follow them.
+- User Acceptance Criteria <br/>
+Given that the user is on the Spire search page,<br/>
+When the user enters a username into the search bar,<br/>
+Then users matching the search query should be displayed.
+
+7. **Follow/Unfollow Users**
+- User Story <br/>
+As a selective user, I can follow or unfollow other users, so that I can curate my feed and see contents from specific people.
+- User Acceptance Criteria <br/>
+Given that the user is viewing another user's profile,<br/>
+When the user selects "Follow" or "Unfollow",<br/>
+Then the action should be completed, and the user’s feed should be updated accordingly.
+
+8. **Accept or Reject Follow Requests**
+- User Story <br/>
+As a privacy-conscious user, I can accept or reject other users' follow requests, so that I can control who gets to follow me and view my posts on Spire.
+- User Acceptance Criteria <br/>
+Given that the user has received a follow request on Spire,<br/>
+When they choose to either accept or reject the request,<br/>
+Then the request should be processed accordingly, and the follower's list should be updated if the request is accepted.
 
 ### 5.2.3 Post
 
-- As a sociable user, I can create a new post and share it with my friends, so that I can communicate and engage with others on Spire.
-- As a post-owning user, I can delete or edit my own posts, so that I can have control over the content I share.
-- As a interactive user, I can view and leave likes or comments on posts made by other users, so that I can interact with their content and show my appreciation or thoughts.
+9. **Create and Share a New Post**
+- User Story <br/>
+As a sociable user, I can create a new post and share it with my friends, so that I can communicate and engage with others on Spire.
+- User Acceptance Criteria <br/>
+Given that the user is on the post write page,<br/>
+When they create a new post with the generated image and text content,<br/>
+Then the post should be visible to their friends or followers based on the selected privacy settings.
+
+10. **Delete or Edit Posts**
+- User Story <br/>
+As a post-owning user, I can delete or edit my own posts, so that I can have control over the content I share.
+- User Acceptance Criteria <br/>
+Given that the user is viewing their own post,<br/>
+When they select "Edit" or "Delete",<br/>
+Then the post should be either modified or removed from Spire.
+
+11. **Interact with Posts**
+- User Story <br/>
+As an interactive user, I can view and leave likes or comments on posts made by other users, so that I can interact with their content and show my appreciation or thoughts.
+- User Acceptance Criteria <br/>
+Given that the user is viewing a post,<br/>
+When they select "Like" or "Comment",<br/>
+Then their interaction should be recorded and displayed.
 
 ### 5.2.4 Image Generation
 
-- As a creative user, I can use prompts to recreate my original image, so that I can create unique and personalized visuals.
-- As an explorative user, I can experiment with different recommendation prompting tags provided by the app, so that I can discover various styles and effects for my image.
-- As a learning user, I can get aid instructions on image recreation within the app, so that I can generate images easily even I am a beginner.
+12. **Recreate Images with Prompts**
+- User Story <br/>
+As a creative user, I can use prompts to recreate my original image, so that I can create unique and personalized visuals.
+- User Acceptance Criteria <br/>
+Given that the user is in the image generation section of Spire,<br/>
+When they upload an image and apply a creative prompt,<br/>
+Then the image should be recreated according to the selected prompt.
+
+13. **Experiment with Recommendation Tags**
+- User Story <br/>
+As an explorative user, I can experiment with different recommendation prompting tags provided by the app, so that I can discover various styles and effects for my image.
+- User Acceptance Criteria <br/>
+Given that the user is recreating an image,<br/>
+When they get recommendation tags and click it,<br/>
+Then the prompt regarded to those tags will be generated.
+
+14. **Access Image Recreation Instructions**
+- User Story <br/>
+As a learning user, I can get aid instructions on image recreation within the app, so that I can generate images easily even if I am a beginner.
+- User Acceptance Criteria <br/>
+Given that the user is new to image recreation,<br/>
+When they access the image generation section,<br/>
+Then instructional content should be available to guide them through the process.
 
 ### 5.2.5 Feed
 
-- As a real-time user, I can refresh my feed anytime, so that I can get the latest updates and posts from my connections.
-- As a connected user, I can effortlessly browse various posts through the feed function, so that I can stay informed on the latest posts, likes, and comments within my network.
+15. **Refresh Feed**
+- User Story <br/>
+As a real-time user, I can refresh my feed anytime, so that I can get the latest updates and posts from my connections.
+- User Acceptance Criteria <br/>
+Given that the user is viewing their Spire feed,<br/>
+When they pull to refresh,<br/>
+Then the feed should update to display the latest posts and interactions.
+
+16. **Browse Posts on Feed**
+- User Story <br/>
+As a connected user, I can effortlessly browse various posts through the feed function, so that I can stay informed on the latest posts, likes, and comments within my network.
+- User Acceptance Criteria <br/>
+Given that the user is scrolling through their Spire feed,<br/>
+When new content is available,<br/>
+Then the feed should auto-populate with new posts, likes, and comments.
 
 ### 5.2.6 Notification
 
-- As an alert user, I can receive notifications for post interactions and new connections, so that I can stay updated and engaged with Spire.
+17. **Receive Notifications**
+- User Story <br/>
+As an alert user, I can receive notifications for post interactions and new connections, so that I can stay updated and engaged with Spire.
+- User Acceptance Criteria <br/>
+Given that the user has new interactions or connections on Spire,<br/>
+When they check their notifications tab,<br/>
+Then all recent interactions and connection requests should be displayed.
 
 
 # 6. Non-functional Requirements
