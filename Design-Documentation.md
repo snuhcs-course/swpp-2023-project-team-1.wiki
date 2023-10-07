@@ -65,12 +65,12 @@ Below is the description for each model.
 |Get Alerts|Alert|GET|`/alert`|
 |Get User Profile|User|GET|`/user/{user_id}/profile`|
 |Edit User Profile|User|GET|`/user/{user_id}/profile`|
-|Get User Posts|User|GET|`/user/{user_id}/profile`|
-|Follow User|User|POST|`/user/{user_id}/follow`|
-|Unfollow User|User|GET|`/user/{user_id}/unfollow`|
 |Search User|User|GET|`/user/{user_name}`|
+|Follow User|User|POST|`/user/{user_id}/follow`|
+|Unfollow User|User|DELETE|`/user/{user_id}/unfollow`|
+|Accept User Follow Request|User|POST|`/user/{user_id}/accept`|
 |Delete User|User|DELETE|`/user`|
-|View Post|Post|POST|`/post/{post_id}`|
+|View Post|Post|GET|`/post/{post_id}`|
 |Write Post|Post|POST|`/post`|
 |Modify Post|Post|PUT|`/post/{post_id}`|
 |Delete Post|Post|DELETE|`/post/{post_id}`|
@@ -78,12 +78,11 @@ Below is the description for each model.
 |Modify Post Comment|Post|PUT|`/post/{post_id}/comment/{comment_id}`|
 |Delete Post Comment|Post|DELETE|`/post/{post_id}/comment/{comment_id}`|
 |Like Post|Post|POST|`/post/{post_id}/like`|
-|Image Generation|Image|POST|``|
+|Upload Image|Image|POST|`/image/upload`|
+|Image Generation|Image|POST|`/image/generate`|
 
 **1. Auth**
-
 **1-1. Register**
-
 - Endpoint: **`/auth/register`**
 - Request (`POST`)
     
@@ -126,8 +125,7 @@ Below is the description for each model.
             "errorMessage": "DUPLICATED_USERNAME",
             "detail": "Username already exists"
         }
-        ```
-        
+        ```     
 
 **1-2. Login**
 
