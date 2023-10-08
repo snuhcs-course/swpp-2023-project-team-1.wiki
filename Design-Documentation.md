@@ -747,9 +747,9 @@ Below is the description for each model.
     
     ```json
     {
-    		"originalImage": <user UID: Long>,
-    		"maskImage": <user UID: Long>,
-    		"prompt": <alert UID: Long>
+    		"originalImage": <input image file url: String>,
+    		"maskImage": <mask image file url: String>,
+    		"prompt": <text prompt: String>
     *}*
     ```
     
@@ -758,7 +758,7 @@ Below is the description for each model.
         
         ```json
         {
-        		"generatedImage": <>
+        		"generatedImage": <result image file url: String>
         }
         ```
         
@@ -770,10 +770,15 @@ Below is the description for each model.
     
     ```json
     {
-    		"originalImage": <user UID: Long>,
-    		"maskImage": <user UID: Long>,
-    		"prompt": <alert UID: Long>
-    *}*
+    		"originalImage": <input image file url: String>,
+    		"maskImage": <mask image file url: String>,
+    		"prompt": <text prompt: String>
+    		"masked content": <user UID: Int>,
+    		"Sampling steps": <user UID: Float>,
+    		"Batch size": <user UID: Int>,
+    		"CFG Scale": <user UID: Float>,
+    		"Denoising strength": <user UID: Float>
+    }
     ```
     
 - Response
@@ -781,7 +786,7 @@ Below is the description for each model.
         
         ```json
         {
-        		"generatedImage": <>
+        		"generatedImage": <result image file url: String>
         }
         ```
 
