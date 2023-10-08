@@ -314,7 +314,7 @@ Then all recent interactions and connection requests should be displayed.
 * User can write text even image is still editing
 * User can download or set as a profile image without writing a post
 
-<img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/cd2c517b-bf7f-4928-b89a-6e692e294744">
+<img width="682" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/e62d6a1e-0fc9-4919-90db-656f901b6660">
 
 ### 7.2.11 Profile
 
@@ -322,7 +322,19 @@ Then all recent interactions and connection requests should be displayed.
 * Show the number of friends and [edit profile](#7212-edit-profile) menu if the profile is mine
 * Show add friend button if the profile is not mine, this button may be disabled if the user is already a friend
 
+<img width="687" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/d1658d33-6278-4d7a-bbaf-daac8f0981b5">
+
 ### 7.2.12 Edit Profile
 
 * User may upload a new profile image, edited image is of course possible
 * User can change the password, set a new username, or write a bio
+* User can log out from Spire
+
+### 7.2.13 Followers
+
+* User can browse through their followers
+* User can accept or deny follow requests
+
+### 7.2.14 Followings
+
+* User can browse through their following users
