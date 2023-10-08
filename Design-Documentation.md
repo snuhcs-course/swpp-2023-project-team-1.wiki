@@ -64,7 +64,7 @@ Below is the description for each model.
 | --- | --- | --- | --- | --- |
 | LoginActivity | login() | email: String, password: String |  | Login with given email and password |
 | RegisterActivity | register() | email: String, password: String, username: String |  | Register with the given email, password, and username |
-| FeedFragment | fetchPosts() | List<Post> |  | List the post in the feed |
+| FeedFragment | fetchPosts() | List\<Post\> |  | List the post in the feed |
 | ProfileFragment | fetchUserData() | user: UserProfileDetail, userStatus: String |  | Show user profile with three statuses: mine, followee's, other user's |
 | ProfileFragment | sendFollowRequest() | user: UserProfileDetail |  | Send a follow request to other user |
 | ProfileFragment | unfollow() | user: UserProfileDetail |  | Unfollow a user |
@@ -72,7 +72,7 @@ Below is the description for each model.
 | EditProfileActivity | editUsername() | username: String |  | Edit username as given |
 | EditProfileActivity | changePassword() | password: String |  | Edit password as given |
 | SearchFragment | searchUser() | searchQuery: String |  | Search user with a given query |
-| NotificationFragment | fetchNotifications() | List<Notification> |  | Show notifications list |
+| NotificationFragment | fetchNotifications() | List\<Notification\> |  | Show notifications list |
 | CreatePostActivity | selectImage() |  |  | Select an image from gallery |
 | CreatePostActivity | drawMask() |  |  | Draw a mask on an image |
 | CreatePostActivity | runModelInference() | originalImage, mask, prompt: String |  | Run AI model to inference and create a modified image |
