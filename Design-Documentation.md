@@ -82,7 +82,7 @@ Below is the description for each model.
 | Post | comment |  |  |
 | Post | like |  |  |
 | Post | update | content: String, imageUrl: String | Update the post with given content and image |
-| Post | delete |  |  |
+| Post | delete |  | Delete the post |
 | Comment | like |  |  |
 | Comment | update | content: String | Update the comment with given content |
 | Comment | delete |  | Delete the comment |
