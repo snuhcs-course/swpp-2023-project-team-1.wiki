@@ -14,7 +14,7 @@
     - [2.3.1 Frontend](#231-frontend)
     - [2.3.2 Backend](#232-backend)
 - [3. Testing Plan](#3-testing-plan-starting-from-iteration-3)
-  - [3.1 Frotend Testing Plan](#31-frontend-testing-plan)
+  - [3.1 Frontend Testing Plan](#31-frontend-testing-plan)
   - [3.2 Backend Testing Plan (fastAPI)](#32-backend-testing-plan-fastapi)
 
 
@@ -802,7 +802,7 @@ https://github.com/ermongroup/SDEdit
 
 ### 3. Testing Plan (starting from Iteration 3)
 * * *
-### 3.1
+### 3.1 Frontend Testing Plan
 
 
 
