@@ -13,10 +13,12 @@
   - [2.3 Implementation Details](#23-implementation-details)
     - [2.3.1 Frontend](#231-frontend)
     - [2.3.2 Backend](#232-backend)
+    - [2.3.3 AI](#232-AI)
 - [3. Testing Plan](#3-testing-plan-starting-from-iteration-3)
-  - [3.1 Frontend Testing Plan](#31-frontend-testing-plan)
-  - [3.2 Backend Testing Plan (fastAPI)](#32-backend-testing-plan-fastapi)
-
+  - [3.1 Unit and Integration Testing](#31-unit-integration-testing-plan)
+    - [3.1.1 Frontend Testing Plan](#311-frontend-testing-plan)
+    - [3.1.2 Backend Testing Plan (fastAPI)](#312-backend-testing-plan-fastapi)
+  - [3.2 Acceptance Testing](#32-acceptance-testing-plan)
 
 
 # 1. Document Revision History
@@ -833,7 +835,8 @@ https://github.com/ermongroup/SDEdit
 
 ### 3. Testing Plan (starting from Iteration 3)
 * * *
-### 3.1 Frontend Testing Plan
+### 3.1 Unit and Integration Testing
+#### 3.1.1 Frontend Testing
 
 - Use the [Android test class](https://developer.android.com/studio/test/test-in-android-studio)
 
@@ -849,7 +852,7 @@ https://github.com/ermongroup/SDEdit
 
   - Create post: no mask drawn, no prompt, exit while running model inference, etc.
 
-### 3.2 Backend Testing Plan (FastAPI)
+#### 3.1.2 Backend Testing Plan (FastAPI)
 - Setup the Testing Environment:
 ```bash
 pip install pytest httpx
@@ -892,3 +895,10 @@ def test_read_hello():
 ```bash
 pytest
 ```
+### 3.2 Acceptance Testing
+We will proceed acceptance testing for five key user stories as below.
+- As a first-time user, I can register and login through e-mail and password, so that I can now use Spire with my new account.
+- As a personalized user, I can customize my profile and add a profile picture, so that I can personalize my presence on Spire.
+- As a creative user, I can use prompts to recreate my original image, so that I can create unique and personalized visuals. 
+- As a sociable user, I can create a new post and share it with my friends, so that I can communicate and engage with others on Spire.
+- As an interactive user, I can view and leave likes or comments on posts made by other users, so that I can interact with their content and show my appreciation or thoughts.
