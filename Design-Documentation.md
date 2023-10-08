@@ -73,19 +73,19 @@ Below is the description for each model.
 | EditProfileActivity | changePassword() | password: String |  | Edit password as given |
 | SearchFragment | searchUser() | searchQuery: String |  | Search user with a given query |
 | NotificationFragment | fetchNotifications() | List<Notification> |  | Show notifications list |
-| CreatePostActivity | selectImage() | originalImage |  | Select an image from gallery |
-| CreatePostActivity | drawMask() |  |  |  |
-| CreatePostActivity | runModelInference() |  |  |  |
-| CreatePostActivity | uploadPost() |  |  |  |
-| CreatePostActivity | fetchPromptSuggestion() |  |  |  |
-| Notification | delete |  |  | Delete the notification |
-| Post | comment |  |  |  |
-| Post | like |  |  |  |
-| Post | update | content: String, imageUrl: String |  | Update the post with given content and image |
-| Post | delete |  |  | Delete the post |
-| Comment | like |  |  |  |
-| Comment | update | content: String |  | Update the comment with given content |
-| Comment | delete |  |  | Delete the comment |
+| CreatePostActivity | selectImage() |  |  | Select an image from gallery |
+| CreatePostActivity | drawMask() |  |  | Draw a mask on an image |
+| CreatePostActivity | runModelInference() | originalImage, mask, prompt: String |  | Run AI model to inference and create a modified image |
+| CreatePostActivity | uploadPost() | editedImage, content: String |  | Upload a post with a modified image |
+| CreatePostActivity | fetchPromptSuggestion() | originalImage |  | Suggest prompts from an image |
+| Notification | delete() | id: int |  | Delete the notification |
+| Post | comment() | id: int, content: String, user: UserProfile |  | Write a comment |
+| Post | like() | id: int, user: UserProfile |  | Like a post |
+| Post | update() | id: int, content: String, imageUrl: String |  | Update the post with given content and image |
+| Post | delete() | id: int |  | Delete the post |
+| Comment | like() | id: int, user: UserProfile |  | Like a comment |
+| Comment | update() | id: int, content: String |  | Update the comment with given content |
+| Comment | delete() | id: int |  | Delete the comment |
 
 
 ### 2.3.2 Backend
