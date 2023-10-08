@@ -78,7 +78,7 @@ Below is the description for each model.
 | CreatePostActivity | runModelInference |  |  |
 | CreatePostActivity | uploadPost |  |  |
 | CreatePostActivity | fetchPromptSuggestion |  |  |
-| Notification | delete |  |  |
+| Notification | delete |  | Delete the notification |
 | Post | comment |  |  |
 | Post | like |  |  |
 | Post | update | content: String, imageUrl: String | Update the post with given content and image |
