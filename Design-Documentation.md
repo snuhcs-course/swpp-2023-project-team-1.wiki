@@ -62,24 +62,31 @@ Below is the description for each model.
 ### 2.3.1 Frontend
 | Class | Method | Parameters | Description |
 | --- | --- | --- | --- |
-| TODO |  |  |  |
-| TODO |  |  |  |
-| TODO |  |  |  |
-| TODO |  |  |  |
-| TODO |  |  |  |
-| TODO |  |  |  |
-| TODO |  |  |  |
-| TODO |  |  |  |
-| TODO |  |  |  |
-| TODO |  |  |  |
-| TODO |  |  |  |
-| TODO |  |  |  |
-| TODO |  |  |  |
-| TODO |  |  |  |
-| TODO |  |  |  |
-| TODO |  |  |  |
-| TODO |  |  |  |
-| TODO |  |  |  |
+| LoginActivity | login |  |  |
+| RegisterActivity | register |  |  |
+| FeedFragment | fetchPosts |  |  |
+| ProfileFragment | fetchUserData |  |  |
+| ProfileFragment | secondFollowRequest |  |  |
+| ProfileFragment | unfollow |  |  |
+| EditProfileActivity | editBio |  |  |
+| EditProfileActivity | editUsername |  |  |
+| EditProfileActivity | changePassword |  |  |
+| SearchFragment | searchUser |  |  |
+| NotificationFragment | fetchNotifications |  |  |
+| CreatePostActivity | selectImage |  |  |
+| CreatePostActivity | drawMask |  |  |
+| CreatePostActivity | runModelInference |  |  |
+| CreatePostActivity | uploadPost |  |  |
+| CreatePostActivity | fetchPromptSuggestion |  |  |
+| Notification | delete |  |  |
+| Post | comment |  |  |
+| Post | like |  |  |
+| Post | update |  |  |
+| Post | delete |  |  |
+| Comment | like |  |  |
+| Comment | update |  |  |
+| Comment | delete |  |  |
+
 
 ### 2.3.2 Backend
 #### 2.3.2.1 API
