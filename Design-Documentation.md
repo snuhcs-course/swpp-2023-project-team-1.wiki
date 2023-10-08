@@ -43,7 +43,13 @@ The above diagram is the MVC diagram. Our project follows MVC design pattern and
 The following class diagram depicts relationships and dependencies of activities, fragments and data classes of Android project. One thing to note is that activities and fragments that are covered with dotted lines imply that there exists an architecture inside each of them, including UI layer and data layer. UserProfileDetail class is a child class of UserProfile, which includes more detailed informations of a specific user, whereas UserProfile includes only username and small profile image. This separation efficiently relieves the data size when retrieving post or comment data.
 <img width="1020" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/b738bcbf-5db5-4f4b-a321-8e88740ad2e5">
 
-### 2.2.2 DB Model
+### 2.2.2 Backend Class Diagram
+
+<img width="854" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/3088b442-4d4c-4d25-a8bd-945c5b204119">
+
+
+
+### 2.2.3 DB Model
 #### E-R Diagram
 The E-R diagram depicts the database model comprising various entities such as users, posts, comments, likes, follows, blocks, notifications, and images. These entities have associated attributes representing user details, post content, like and comment counts, timestamps, and more. Relationships exist between these entities, defining connections like a post belonging to a user, a comment related to a post, a like associated with a post or comment, and follow/block actions involving users.
 <img src="https://i.ibb.co/3Wx7WrY/spire-3.png" width="873.75px" height="709.5px" title="E-R Diagram" alt="E-R Diagram"></img><br/>
