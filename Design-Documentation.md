@@ -366,7 +366,7 @@ Below is the description for each model.
             "id": <user UID: Long>,
             "userName": <user username: String>,
             "bio": <user bio: String>,
-            "profileImage":* <user profile image file url: String>,
+            "profileImage": <user profile image file url: String>,
             "posts":[
         	{
         	    "thumbnail": <post image file url: String>
