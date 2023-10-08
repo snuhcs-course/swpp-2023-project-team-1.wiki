@@ -120,15 +120,17 @@ Below is the description for each model.
 |Image Generation|Image|POST|`/image/generate`|
 
 **1. Auth**
+
 **1-1. Register**
+
 - Endpoint: **`/auth/register`**
 - Request (`POST`)
     
     ```json
     {
-      "email": <user email: String>,
-      "password": <user email: String>,
-      "userName": <user username: String>
+        "email": <user email: String>,
+        "password": <user email: String>,
+        "userName": <user username: String>
     }
     ```
     
@@ -163,7 +165,8 @@ Below is the description for each model.
             "errorMessage": "DUPLICATED_USERNAME",
             "detail": "Username already exists"
         }
-        ```     
+        ```
+        
 
 **1-2. Login**
 
@@ -172,8 +175,8 @@ Below is the description for each model.
     
     ```json
     {
-    		"email": <user email: String>,,
-    		"password": <user password: String>,
+    	"email": <user email: String>,,
+    	"password": <user password: String>
     }
     ```
     
@@ -183,7 +186,7 @@ Below is the description for each model.
         ```json
         {
             "accessToken": <JWT>,
-        		"refreshToken": <JWT>
+            "refreshToken": <JWT>
         }
         ```
         
@@ -253,7 +256,7 @@ Below is the description for each model.
     
     ```json
     {
-    		"email": <user email: String>
+        "email": <user email: String>
     }
     ```
     
@@ -267,7 +270,11 @@ Below is the description for each model.
     - Status: `404 Not Found`
         
         ```json
-        
+        {
+            "errorCode": 404,
+            "errorMessage": "EMAIL_NOT_FOUND",
+            "detail": "Email does not exist"
+        }
         ```
         
     
@@ -288,54 +295,22 @@ Below is the description for each model.
         
         ```json
         {
-        	"content": [
-        		{
-        			"id": <post UID: Long>,
-        			"user":{
-        					"userId": <user UID: Long>,
-        					"userName": <user id: String>,
-        					"profileImage": <user image file url: String>			
-        			},
-        			"image": <user image file url: String>,
-        			*"createdAt": <created datetime: TimeStamp>
-        			"likes": <post likes: Int>,
-        			"comments": <post comments count: Int>
-        		},*
-        		...
-        	]
-        }
-        ```
-        
-
-**2-2. Get User Feeds**
-
-- Endpoint: **`/feed/{user_id}`**
-- Request (`GET`)
-    
-    ```
-    {}
-    ```
-    
-- Response
-    - Status: `200 OK`
-        
-        ```json
-        {
-        	"content": [
-        		{
-        			"id": <post UID: Long>,
-        			"user":{
-        					"userId": <user UID: Long>,
-        					"userName": <user id: String>,
-        					"profileImage": <user image file url: String>			
-        			},
-        			"image": <user image file url: String>,
-        			*"createdAt": <created datetime: TimeStamp>
-        			"likes": <post likes: Int>,
-        			"comments": <post comments count: Int>
-        		},*
-        		...
-        	]
+            "content": [
+                {
+        	    "id": <post UID: Long>,
+        	    "user":{
+        		       "userId": <user UID: Long>,
+        		       "userName": <user id: String>,
+        		       "profileImage": <user image file url: String>			
+        	    },
+        	    "image": <user image file url: String>,
+        	    "createdAt": <created datetime: TimeStamp>,
+        	    "modifiedAt": <modified datetime: TimeStamp>,
+        	    "likes": <post likes: Int>,
+        	    "comments": <post comments count: Int>
+        	},
+        	...
+            ]
         }
         ```
         
@@ -356,17 +331,17 @@ Below is the description for each model.
         
         ```json
         {
-        	"content": [
-        		{
-        			"id": <alert UID: Long>,
-        			"title": <alert title: String>,
-        			*"summary": <alert summary: String>,
-        			"thumbnail":* <alert thumbnail file url: String>
-        			*"createdAt": <alert datetime: TimeStamp>,
-        			"new": <alert seen: Boolean>
-        		},*
-        		...
-        	]
+            "alerts": [
+        	{
+        	    "id": <alert UID: Long>,
+        	    "title": <alert title: String>,
+        	    "content": <alert content: String>,
+        	    "thumbnail": <alert thumbnail file url: String>
+        	    "createdAt": <alert datetime: TimeStamp>,
+        	    "type": <alert type: String>
+        	},
+        	...
+            ]
         }
         ```
         
@@ -388,16 +363,16 @@ Below is the description for each model.
         
         ```json
         {
-        		"id": <user UID: Long>,
-        		"userName": <user username: String>,
-        		"bio": <user bio: String>,
-        		*"profileImage":* <user profile image file url: String>,
-        		*"posts":[
-        				{
-        						"thumbnail": <post image url file>
-        				}	
-        		]
-        }*
+            "id": <user UID: Long>,
+            "userName": <user username: String>,
+            "bio": <user bio: String>,
+            "profileImage":* <user profile image file url: String>,
+            "posts":[
+        	{
+        	    "thumbnail": <post image file url: String>
+        	}	
+            ]
+        }
         ```
         
 
@@ -435,14 +410,31 @@ Below is the description for each model.
         ```
         
 
-**4-4. Search User**
+**4-4. Accept User Follow Request**
+
+- Endpoint: **`/user/{user_id}/accept`**
+- Request (`POST`)
+    
+    ```json
+    {}
+    ```
+    
+- Response
+    - Status: `200 OK`
+        
+        ```json
+        {}
+        ```
+        
+
+**4-5. Search User**
 
 - Endpoint: **`/user/{user_name}`**
 - Request (`GET`)
     
     ```json
     {
-    		"searchName": <user username: String>
+        "searchName": <user username: String>
     }
     ```
     
@@ -451,21 +443,22 @@ Below is the description for each model.
         
         ```json
         {
-        	"content": [
-        		{
-        			"id": <user UID: Long>,
-        			"userName": <user username: String>,
-        			*"profleImage":* <user profile image file url: String>
-        			*"isFriend": <is friend: Boolean>
-        		},*
-        		...
-        	]
+            "content": [
+        	{
+        	    "id": <user UID: Long>,
+        	    "userName": <user username: String>,
+        	    "profileImage": <user profile image file url: String>
+        	    "isFollower": <is follower: Boolean>,
+        	    "isFollowing": <is following: Boolean>
+        	},
+        	...
+            ]
         }
         ```
         
     
 
-**4-5. Delete User**
+**4-6. Delete User**
 
 - Endpoint: **`/user`**
 - Request (`DELETE`)
@@ -481,7 +474,6 @@ Below is the description for each model.
         {}
         ```
         
-
 **5. Post**
 
 **5-1. View Post**
@@ -493,6 +485,31 @@ Below is the description for each model.
     {}
     ```
     
+- Status: `200 OK`
+    
+    ```json
+    {
+    	"userId": <user UID: Long>,
+    	"userName": <user id: String>,
+    	"profileImage": <user image file url: String>,
+    	"createdAt": <created datetime: TimeStamp>,
+    	"modifiedAt": <modified datetime: TimeStamp>,*
+    	"image": <post image file url: String>
+    	"content": <post content: String>, 
+    	"likes": <number of likes: Integer>,
+    	"comments":[
+    	    {
+    	        "userId": <user UID: Long>,
+    	        "userName": <user id: String>,
+    	        "profileImage": <user image file url: String>,
+    	        "createdAt": <created datetime: TimeStamp>,
+    	        "modifiedAt": <modified datetime: TimeStamp>,
+    	        "content": <comment content: String>*
+    	    },	...
+    	]
+    }
+    ```
+    
 
 **5-2. Write Post**
 
@@ -501,8 +518,8 @@ Below is the description for each model.
     
     ```json
     {
-    		"image": <post image file url: String>
-    		"content": <post content: String>
+    	"image": <post image file url: String>,
+    	"content": <post content: String>
     }
     ```
     
@@ -521,8 +538,8 @@ Below is the description for each model.
     
     ```json
     {
-    		"image": <post image file url: String>
-    		"content": <post content: String>
+    	"image": <post image file url: String>,
+    	"content": <post content: String>
     }
     ```
     
@@ -558,7 +575,7 @@ Below is the description for each model.
     
     ```json
     {
-    		"comment": <user email: String>
+    	"content": <comment content: String>
     }
     ```
     
@@ -607,7 +624,7 @@ Below is the description for each model.
     
     ```json
     {
-    		"comment": <user email: String>
+    	"content": <comment content: String>
     }
     ```
     
@@ -762,7 +779,6 @@ Below is the description for each model.
         }
         ```
         
-    
 
 **6. Image Generation**
 
@@ -773,9 +789,7 @@ Below is the description for each model.
     
     ```json
     {
-    		"originalImage": <input image file url: String>,
-    		"maskImage": <mask image file url: String>,
-    		"prompt": <text prompt: String>
+    	"originalImage": <original image file: TBD>
     }
     ```
     
@@ -784,7 +798,7 @@ Below is the description for each model.
         
         ```json
         {
-        		"generatedImage": <result image file url: String>
+            "tags": [<recommendation tags: String>, ...]
         }
         ```
         
@@ -796,14 +810,9 @@ Below is the description for each model.
     
     ```json
     {
-    		"originalImage": <input image file url: String>,
-    		"maskImage": <mask image file url: String>,
-    		"prompt": <text prompt: String>
-    		"masked content": <masked content type: Int>,
-    		"Sampling steps": <sampling steps: Float>,
-    		"Batch size": <batch size: Int>,
-    		"CFG Scale": <classifier free guidance scale: Float>,
-    		"Denoising strength": <denoising strength: Float>
+    	"originalImage": <original image file: TBD>,
+    	"maskImage": <mask image file: TBD>,
+    	"prompt": <prompt: String>
     }
     ```
     
@@ -812,7 +821,7 @@ Below is the description for each model.
         
         ```json
         {
-        		"generatedImage": <result image file url: String>
+            "generatedImage": <generated image file: TBD>
         }
         ```
 
