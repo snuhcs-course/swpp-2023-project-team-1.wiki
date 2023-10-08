@@ -62,7 +62,7 @@ Below is the description for each model.
 ### 2.3.1 Frontend
 | Class | Method | Parameters | Return | Description |
 | --- | --- | --- | --- | --- |
-|  |  |  |  |  |
+| TODO |  |  |  |  |
 
 ### 2.3.2 Backend
 #### 2.3.2.1 API
