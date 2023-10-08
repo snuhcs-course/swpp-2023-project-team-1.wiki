@@ -773,11 +773,11 @@ Below is the description for each model.
     		"originalImage": <input image file url: String>,
     		"maskImage": <mask image file url: String>,
     		"prompt": <text prompt: String>
-    		"masked content": <user UID: Int>,
-    		"Sampling steps": <user UID: Float>,
-    		"Batch size": <user UID: Int>,
-    		"CFG Scale": <user UID: Float>,
-    		"Denoising strength": <user UID: Float>
+    		"masked content": <masked content type: Int>,
+    		"Sampling steps": <sampling steps: Float>,
+    		"Batch size": <batch size: Int>,
+    		"CFG Scale": <classifier free guidance scale: Float>,
+    		"Denoising strength": <denoising strength: Float>
     }
     ```
     
