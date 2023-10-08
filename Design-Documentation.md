@@ -20,6 +20,9 @@
 
 
 # 1. Document Revision History
+| Version | Date | Description |
+| --- | --- | --- |
+| Rev 1.0 | 2023-10-08 | Initial version |
 
 # 2. System Design
 ## 2.1 System Architecture
