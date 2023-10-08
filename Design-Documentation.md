@@ -24,6 +24,7 @@
 # 2. System Design
 ## 2.1 System Architecture
 ### 2.1.1 High-Level Architecture
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/125340163/562a333f-b80b-48fc-bd88-d0e9a3a7dc94)
 <img src="https://i.ibb.co/bNSv77M/Group-4.png"><br/>
 
 Our project consists of a front-end and a back-end, and some functions depend on external services (Firebase, Stable Diffusion, Notifee, etc.). Page views are implemented in Java or Kotlin with Retrofit for HTTP communication with the API server. The backend is built using FastAPI and the model is PostgreSQL. Firebase and Stable Diffusion services are used to provide and support some of our services.
