@@ -835,7 +835,19 @@ https://github.com/ermongroup/SDEdit
 * * *
 ### 3.1 Frontend Testing Plan
 
+- Use the [Android test class](https://developer.android.com/studio/test/test-in-android-studio)
 
+- Create unit tests in `test` package and instrumented tests in `androidTest` package
+
+- Run tests on multiple devices
+
+- Example of unit tests
+
+  - Login: incorrect password, email not found, etc.
+
+  - Register: incorrect email format, incorrect password format, etc.
+
+  - Create post: no mask drawn, no prompt, exit while running model inference, etc.
 
 ### 3.2 Backend Testing Plan (FastAPI)
 - Setup the Testing Environment:
