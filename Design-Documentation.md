@@ -750,7 +750,7 @@ Below is the description for each model.
     		"originalImage": <input image file url: String>,
     		"maskImage": <mask image file url: String>,
     		"prompt": <text prompt: String>
-    *}*
+    }
     ```
     
 - Response
