@@ -61,7 +61,7 @@ Below is the description for each model.
 ## 2.3. Implementation Details
 ### 2.3.1 Frontend
 | Class | Method | Parameters | return | Description |
-| --- | --- | --- | --- |
+| --- | --- | --- | --- | --- |
 | LoginActivity | login | email: String, password: String |  | Login with given email and password |
 | RegisterActivity | register | email: String, password: String, username: String |  | Register with given email, password and username |
 | FeedFragment | fetchPosts |  |  |  |
