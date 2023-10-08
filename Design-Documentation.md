@@ -62,16 +62,16 @@ Below is the description for each model.
 ### 2.3.1 Frontend
 | Class | Method | Parameters | Description |
 | --- | --- | --- | --- |
-| LoginActivity | login | email: String, password: String |  |
-| RegisterActivity | register | email: String, password: String, username: String |  |
+| LoginActivity | login | email: String, password: String | Login with given email and password |
+| RegisterActivity | register | email: String, password: String, username: String | Register with given email, password and username |
 | FeedFragment | fetchPosts |  |  |
 | ProfileFragment | fetchUserData |  |  |
 | ProfileFragment | secondFollowRequest |  |  |
 | ProfileFragment | unfollow |  |  |
-| EditProfileActivity | editBio | content: String |  |
-| EditProfileActivity | editUsername | username: String |  |
-| EditProfileActivity | changePassword | password: String |  |
-| SearchFragment | searchUser | searchQuery: String |  |
+| EditProfileActivity | editBio | content: String | Edit bio with given content |
+| EditProfileActivity | editUsername | username: String | Edit username as given |
+| EditProfileActivity | changePassword | password: String | Edit password as given |
+| SearchFragment | searchUser | searchQuery: String | Search user with given query |
 | NotificationFragment | fetchNotifications |  |  |
 | CreatePostActivity | selectImage |  |  |
 | CreatePostActivity | drawMask |  |  |
@@ -81,11 +81,11 @@ Below is the description for each model.
 | Notification | delete |  |  |
 | Post | comment |  |  |
 | Post | like |  |  |
-| Post | update | content: String, imageUrl: String |  |
+| Post | update | content: String, imageUrl: String | Update the post with given content and image |
 | Post | delete |  |  |
 | Comment | like |  |  |
-| Comment | update | content: String |  |
-| Comment | delete |  |  |
+| Comment | update | content: String | Update the comment with given content |
+| Comment | delete |  | Delete the comment |
 
 
 ### 2.3.2 Backend
