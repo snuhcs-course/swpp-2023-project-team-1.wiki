@@ -62,22 +62,22 @@ Below is the description for each model.
 ### 2.3.1 Frontend
 | Class | Method | Parameters | return | Description |
 | --- | --- | --- | --- | --- |
-| LoginActivity | login | email: String, password: String |  | Login with given email and password |
-| RegisterActivity | register | email: String, password: String, username: String |  | Register with given email, password and username |
-| FeedFragment | fetchPosts |  |  |  |
-| ProfileFragment | fetchUserData |  |  |  |
-| ProfileFragment | secondFollowRequest |  |  |  |
-| ProfileFragment | unfollow |  |  |  |
-| EditProfileActivity | editBio | content: String |  | Edit bio with given content |
-| EditProfileActivity | editUsername | username: String |  | Edit username as given |
-| EditProfileActivity | changePassword | password: String |  | Edit password as given |
-| SearchFragment | searchUser | searchQuery: String |  | Search user with given query |
-| NotificationFragment | fetchNotifications |  |  |  |
-| CreatePostActivity | selectImage |  |  |  |
-| CreatePostActivity | drawMask |  |  |  |
-| CreatePostActivity | runModelInference |  |  |  |
-| CreatePostActivity | uploadPost |  |  |  |
-| CreatePostActivity | fetchPromptSuggestion |  |  |  |
+| LoginActivity | login() | email: String, password: String |  | Login with given email and password |
+| RegisterActivity | register() | email: String, password: String, username: String |  | Register with the given email, password, and username |
+| FeedFragment | fetchPosts() | List<Post> |  | List the post in the feed |
+| ProfileFragment | fetchUserData() | user: UserProfileDetail, userStatus: String |  | Show user profile with three statuses: mine, followee's, other user's |
+| ProfileFragment | sendFollowRequest() | user: UserProfileDetail |  | Send a follow request to other user |
+| ProfileFragment | unfollow() | user: UserProfileDetail |  | Unfollow a user |
+| EditProfileActivity | editBio() | content: String |  | Edit bio with a given content |
+| EditProfileActivity | editUsername() | username: String |  | Edit username as given |
+| EditProfileActivity | changePassword() | password: String |  | Edit password as given |
+| SearchFragment | searchUser() | searchQuery: String |  | Search user with a given query |
+| NotificationFragment | fetchNotifications() | List<Notification> |  | Show notifications list |
+| CreatePostActivity | selectImage() | originalImage |  | Select an image from gallery |
+| CreatePostActivity | drawMask() |  |  |  |
+| CreatePostActivity | runModelInference() |  |  |  |
+| CreatePostActivity | uploadPost() |  |  |  |
+| CreatePostActivity | fetchPromptSuggestion() |  |  |  |
 | Notification | delete |  |  | Delete the notification |
 | Post | comment |  |  |  |
 | Post | like |  |  |  |
