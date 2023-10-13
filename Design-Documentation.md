@@ -136,55 +136,9 @@ Below is the description for each model.
     
     ```json
     {
-        "email": <user email: String>,
-        "password": <user email: String>,
-        "userName": <user username: String>
-    }
-    ```
-    
-- Response
-    - Status: `201 Created`
-        
-        ```json
-        {}
-        ```
-        
-    - Status: `400 Bad Request`
-        
-        ```json
-        {
-            "errorCode": 400,
-            "errorMessage": "WRONG_EMAIL_FORMAT",
-            "detail": "Wrong email format"
-        }
-        ```
-        
-        ```json
-        {
-            "errorCode": 400,
-            "errorMessage": "WRONG_PW_FORMAT",
-            "detail": "Wrong password format"
-        }
-        ```
-        
-        ```json
-        {
-            "errorCode": 400,
-            "errorMessage": "DUPLICATED_USERNAME",
-            "detail": "Username already exists"
-        }
-        ```
-        
-
-**1-2. Login**
-
-- Endpoint: **`/auth/login`**
-- Request (`POST`)
-    
-    ```json
-    {
-    	"email": <user email: String>,,
-    	"password": <user password: String>
+        "email": "string",
+        "password": "string",
+        "username": "string"
     }
     ```
     
@@ -193,8 +147,43 @@ Below is the description for each model.
         
         ```json
         {
-            "accessToken": <JWT>,
-            "refreshToken": <JWT>
+            "access_token": "string",
+            "refresh_token": "string",
+            "user_id": "string",
+            "username": "string"
+        }
+        ```
+        
+    - Status: `400 Bad Request`
+        
+        ```json
+        {
+            "error_code": 400,
+            "message": "USER__DUPLICATE_EMAIL_OR_USERNAME",
+        }
+        ```
+        
+**1-2. Login**
+
+- Endpoint: **`/auth/login`**
+- Request (`POST`)
+    
+    ```json
+    {
+    	"email": "string",
+    	"password": "string"
+    }
+    ```
+    
+- Response
+    - Status: `200 OK`
+        
+        ```json
+        {
+            "access_token": "string",
+            "refresh_token": "string",
+            "user_id": "string",
+            "username": "string"
         }
         ```
         
@@ -202,13 +191,20 @@ Below is the description for each model.
         
         ```json
         {
-            "errorCode": 401,
-            "errorMessage": "INVALID_AUTHORIZATION",
-            "detail": "Invalid email or password"
+            "error_code": 401,
+            "message": "USER__PASSWORD_DOES_NOT_MATCH",
+        }
+        ```
+
+    - Status: `404 Not Found`
+        
+        ```json
+        {
+            "error_code": 404,
+            "message": "USER__NOT_FOUND",
         }
         ```
         
-
 **1-3. Token Verification**
 
 - Endpoint: **`/auth/verify`**
@@ -216,7 +212,42 @@ Below is the description for each model.
     
     ```json
     {
-        "refreshToken": <JWT>
+        "access_token": "string"
+    }
+    ```
+    
+- Response
+    - Status: `200 OK`
+        
+        ```json
+        {}
+        ```
+        
+    - Status: `400 Bad Request`
+        
+        ```json
+        {
+            "error_code": 400,
+            "message": "TOKEN__DECODE_ERROR",
+        }
+        ```
+
+    - Status: `400 Bad Request`
+        
+        ```json
+        {
+            "error_code": 400,
+            "message": "TOKEN__EXPIRED_TOKEN",
+        }
+        ```
+
+- Endpoint: **`/auth/refresh`**
+- Request (`POST`)
+    
+    ```json
+    {
+        "access_token": "string"
+        "refresh_token": "string"
     }
     ```
     
@@ -225,20 +256,19 @@ Below is the description for each model.
         
         ```json
         {
-            "accessToken": <JWT>
+            "access_token": "string"
+            "refresh_token": "string"
         }
         ```
         
-    - Status: `401 Unauthorized`
+    - Status: `400 Bad Request`
         
         ```json
         {
-            "errorCode": 401,
-            "errorMessage": "INVALID_AUTHORIZATION",
-            "detail": "Invalid email or password"
+            "error_code": 400,
+            "message": "TOKEN__DECODE_ERROR",
         }
         ```
-        
 
 **1-4. Logout**
 
@@ -253,7 +283,9 @@ Below is the description for each model.
     - Status: `200 OK`
         
         ```
-        {}
+        {
+          "message" : "Logout Success"  
+        }
         ```
         
 
