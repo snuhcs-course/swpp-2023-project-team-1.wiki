@@ -104,6 +104,7 @@ Below is the description for each model.
 |:---|:---|:---|:---|
 |Register|Auth|POST|`/auth/register`|
 |Login|Auth|POST|`/auth/login`|
+|Check Email and Username exits|Auth|GET|`/auth/check`|
 |Token Verification|Auth|POST|`/auth/verify`|
 |Token Refresh|Auth|POST|`/auth/refresh`|
 |Logout|Auth|GET|`/auth/logout`|
@@ -206,8 +207,29 @@ Below is the description for each model.
             "message": "USER__NOT_FOUND",
         }
         ```
+**1-3. Check Email and Username exits**
+
+- Endpoint: **`/auth/check`**
+- Request (`GET`)
+    
+    ```json
+    {
+        "email": "string"
+        "username": "string"
+    }
+    ```
+    
+- Response
+    - Status: `200 OK`
         
-**1-3. Token Verification**
+       ```json
+      {
+        "email_exits": true
+        "username_exits": false
+      }
+      ```
+    
+**1-4. Token Verification**
 
 - Endpoint: **`/auth/verify`**
 - Request (`POST`)
@@ -243,7 +265,7 @@ Below is the description for each model.
         }
         ```
 
-**1-4. Token Refresh**
+**1-5. Token Refresh**
 
 - Endpoint: **`/auth/refresh`**
 - Request (`POST`)
@@ -274,7 +296,7 @@ Below is the description for each model.
         }
         ```
 
-**1-5. Logout**
+**1-6. Logout**
 
 - Endpoint: **`/auth/logout`**
 - Request (`GET`)
@@ -302,7 +324,7 @@ Below is the description for each model.
         ```
         
 
-**1-6. Find Password**
+**1-7. Find Password**
 
 - Endpoint: **`/auth/findpw`**
 - Request (`POST`)
@@ -331,7 +353,7 @@ Below is the description for each model.
         }
         ```
 
-**1-7. Unregister**
+**1-8. Unregister**
 
 - Endpoint: **`/auth/unregister`**
 - Request (`DELETE`)
