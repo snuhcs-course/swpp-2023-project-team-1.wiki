@@ -105,8 +105,10 @@ Below is the description for each model.
 |Register|Auth|POST|`/auth/register`|
 |Login|Auth|POST|`/auth/login`|
 |Token Verification|Auth|POST|`/auth/verify`|
+|Token Refresh|Auth|POST|`/auth/refresh`|
 |Logout|Auth|GET|`/auth/logout`|
 |Find Password|Auth|POST|`/auth/findpw`|
+|Unregister|Auth|POST|`/auth/unregister`|
 |Get All Feeds|Feed|GET|`/feed`|
 |Get Alerts|Alert|GET|`/alert`|
 |Get User Profile|User|GET|`/user/{user_id}/profile`|
@@ -241,6 +243,8 @@ Below is the description for each model.
         }
         ```
 
+**1-4. Token Refresh**
+
 - Endpoint: **`/auth/refresh`**
 - Request (`POST`)
     
@@ -270,54 +274,98 @@ Below is the description for each model.
         }
         ```
 
-**1-4. Logout**
+**1-5. Logout**
 
 - Endpoint: **`/auth/logout`**
 - Request (`GET`)
     
-    ```
+    ```json
     {}
     ```
     
 - Response
     - Status: `200 OK`
         
-        ```
+        ```json
         {
           "message" : "Logout Success"  
         }
         ```
+
+    - Status: `401 Unauthorized`
+        
+        ```json
+        {
+            "error_code": 401,
+            "message": "UNAUTHORIZED",
+        }
+        ```
         
 
-**1-5. Find Password**
+**1-6. Find Password**
 
 - Endpoint: **`/auth/findpw`**
-- Request (`GET`)
+- Request (`POST`)
     
     ```json
     {
-        "email": <user email: String>
+        "email": "string"
     }
     ```
     
 - Response
     - Status: `200 OK`
         
-        ```
-        {}
+        ```json
+        {
+          "message" : "Logout Success"  
+        }
         ```
         
     - Status: `404 Not Found`
         
         ```json
         {
-            "errorCode": 404,
-            "errorMessage": "EMAIL_NOT_FOUND",
-            "detail": "Email does not exist"
+            "error_code": 404,
+            "message": "USER__NOT_FOUND",
         }
         ```
-        
+
+**1-7. Unregister**
+
+- Endpoint: **`/auth/unregister`**
+- Request (`DELETE`)
     
+    ```json
+    {}
+    ```
+    
+- Response
+    - Status: `200 OK`
+        
+        ```json
+        {
+          "message" : "User {req.user.id} deleted successfully"  
+        }
+        ```
+
+    - Status: `401 Unauthorized`
+        
+        ```json
+        {
+            "error_code": 401,
+            "message": "UNAUTHORIZED",
+        }
+        ```
+
+    - Status: `404 Not Found`
+        
+        ```json
+        {
+            "error_code": 404,
+            "message": "USER__NOT_FOUND",
+        }
+        ```
 
 **2. Feed**
 
@@ -384,8 +432,6 @@ Below is the description for each model.
             ]
         }
         ```
-        
-    
 
 **4. User**
 
