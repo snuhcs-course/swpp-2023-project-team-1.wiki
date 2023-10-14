@@ -110,6 +110,8 @@ Below is the description for each model.
 |Logout|Auth|GET|`/auth/logout`|
 |Find Password|Auth|POST|`/auth/findpw`|
 |Unregister|Auth|POST|`/auth/unregister`|
+|Send Code Email|Auth|POST|`/auth/email`|
+|Code Verification|Auth|POST|`/auth/verify/code`|
 |Get All Feeds|Feed|GET|`/feed`|
 |Get Alerts|Alert|GET|`/alert`|
 |Get User Profile|User|GET|`/user/{user_id}/profile`|
@@ -389,6 +391,66 @@ Below is the description for each model.
         }
         ```
 
+**1-9. Send Code Email**
+
+- Endpoint: **`/auth/email`**
+- Request (`POST`)
+    
+    ```json
+    {
+        "email": [
+                     "user@example.com"
+                 ]
+    }
+    ```
+    
+- Response
+    - Status: `200 OK`
+        
+        ```json
+        {
+          "message" : "Email sent to {email}"  
+        }
+        ```
+
+    - Status: `400 Bad Request`
+        
+        ```json
+        {
+            "error_code": 400,
+            "message": "USER__DUPLICATE_EMAIL_OR_USERNAME",
+        }
+        ```
+
+**1-10. Code Verification**
+
+- Endpoint: **`/auth/verify/code`**
+- Request (`POST`)
+    
+    ```json
+    {
+        "email": "string",
+        "code": 000000
+    }
+    ```
+    
+- Response
+    - Status: `200 OK`
+        
+        ```json
+        {
+          "message" : "Code verified successfully"  
+        }
+        ```
+
+    - Status: `404 Not Found`
+        
+        ```json
+        {
+            "error_code": 404,
+            "message": "CODE__NOT_FOUND",
+        }
+        ```
 **2. Feed**
 
 **2-1. Get All Feeds**
