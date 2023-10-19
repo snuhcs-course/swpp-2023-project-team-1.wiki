@@ -121,8 +121,8 @@ Below is the description for each model.
 |Unfollow User|User|DELETE|`/user/{user_id}/unfollow`|
 |Accept User Follow Request|User|POST|`/user/{user_id}/accept`|
 |Delete User|User|DELETE|`/user`|
-|View Post|Post|GET|`/post/{post_id}`|
-|Write Post|Post|POST|`/post`|
+|Get Post|Post|GET|`/post/{post_id}`|
+|Create Post|Post|POST|`/post`|
 |Modify Post|Post|PUT|`/post/{post_id}`|
 |Delete Post|Post|DELETE|`/post/{post_id}`|
 |Write Post Comment|Post|POST|`/post/{post_id}/comment`|
@@ -646,7 +646,7 @@ Below is the description for each model.
         
 **5. Post**
 
-**5-1. View Post**
+**5-1. Get Post**
 
 - Endpoint: **`/post/{post_id}`**
 - Request (`GET`)
