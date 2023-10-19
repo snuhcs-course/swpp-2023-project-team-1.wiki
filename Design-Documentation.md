@@ -866,9 +866,8 @@ Below is the description for each model.
         
         ```json
         {
-            "errorCode": 403,
-            "errorMessage": "COMMENT__NOT_WRITTEN_BY_USER",
-            "detail": "You did not write this comment"
+            "error_code": 403,
+            "message": "COMMENT__NOT_WRITTEN_BY_USER"
         }
         ```
         
@@ -902,8 +901,8 @@ Below is the description for each model.
         
         ```json
         {
-            "error_code" = "POST__NOT_FOUND"
-            "message" = "post not found"
+            "error_code" = "404"
+            "message" = "POST__NOT_FOUND"
         }
         ```
         
