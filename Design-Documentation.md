@@ -659,13 +659,12 @@ Below is the description for each model.
     
     ```json
     {
-    	"userId": <user UID: Long>,
-    	"userName": <user id: String>,
-    	"profileImage": <user image file url: String>,
-    	"createdAt": <created datetime: TimeStamp>,
-    	"modifiedAt": <modified datetime: TimeStamp>,*
-    	"image": <post image file url: String>
-    	"content": <post content: String>, 
+    	"content": "string",
+        "post_image_url": "string",
+        "created_at": "2023-10-14T14:46:06.129048Z",
+        "updated_at": "2023-10-14T14:46:06.129048Z",
+
+
     	"likes": <number of likes: Integer>,
     	"comments":[
     	    {
@@ -681,23 +680,25 @@ Below is the description for each model.
     ```
     
 
-**5-2. Write Post**
+**5-2. Create Post**
 
 - Endpoint: **`/post`**
 - Request (`POST`)
     
     ```json
     {
-    	"image": <post image file url: String>,
-    	"content": <post content: String>
+    	"image": "string"
+    	"content": "string"
     }
     ```
     
 - Response
-    - Status: `201 Created`
+    - Status: `200 OK`
     
     ```json
-    {}
+    {
+        "post_id" : post.id
+    }
     ```
     
 
@@ -734,7 +735,9 @@ Below is the description for each model.
     - Status: `200 OK`
     
     ```json
-    {}
+    {
+        "message": "Post {post_id} deleted successfully"
+    }
     ```
     
 
@@ -745,46 +748,19 @@ Below is the description for each model.
     
     ```json
     {
-    	"content": <comment content: String>
+    	"content": "string"
     }
     ```
     
 - Response
-    - Status: `201 Created`
-        
-        ```json
-        {}
-        ```
-        
-    - Status: `400 Bad Request`
+    - Status: `200 OK`
         
         ```json
         {
-            "errorCode": 400,
-            "errorMessage": "BAD_REQUEST",
-            "detail": "Bad request format"
+            "comment_id" : comment.id
         }
         ```
-        
-    - Status: `401 Unauthorized`
-        
-        ```json
-        {
-            "errorCode": 401,
-            "errorMessage": "INVALID_TOKEN",
-            "detail": "Missing or invalid authentication token"
-        }
-        ```
-        
-    - Status: `404 Not Found`
-        
-        ```json
-        {
-            "errorCode": 404,
-            "errorMessage": "POST_NOT_FOUND",
-            "detail": "Post with id <postId> does not exist"
-        }
-        ```
+
         
 
 **5-6.Modify Comment**
@@ -867,26 +843,8 @@ Below is the description for each model.
     - Status: `200 OK`
         
         ```json
-        {}
-        ```
-        
-    - Status: `400 Bad Request`
-        
-        ```json
         {
-            "errorCode": 400,
-            "errorMessage": "BAD_REQUEST",
-            "detail": "Bad request format"
-        }
-        ```
-        
-    - Status: `401 Unauthorized`
-        
-        ```json
-        {
-            "errorCode": 401,
-            "errorMessage": "INVALID_TOKEN",
-            "detail": "Missing or invalid authentication token"
+            "message": "Comment {comment_id} deleted successfully"
         }
         ```
         
@@ -895,26 +853,16 @@ Below is the description for each model.
         ```json
         {
             "errorCode": 403,
-            "errorMessage": "COMMENT_NOT_WRITTEN_BY_USER",
+            "errorMessage": "COMMENT__NOT_WRITTEN_BY_USER",
             "detail": "You did not write this comment"
         }
         ```
         
-    - Status: `404 Not Found`
-        
+    - Status: `404 Not Found`   
         ```json
         {
-            "errorCode": 404,
-            "errorMessage": "POST_NOT_FOUND",
-            "detail": "Post with id <postId> does not exist"
-        }
-        ```
-        
-        ```json
-        {
-            "errorCode": 404,
-            "errorMessage": "COMMENT_NOT_FOUND",
-            "detail": "Comment with id <commentId> does not exist"
+            "error_code": 404,
+            "message": "COMMENT__NOT_FOUND"
         }
         ```
         
@@ -929,13 +877,10 @@ Below is the description for each model.
     ```
     
 - Response
-    - Status: `401 Unauthorized`
-        
+    - Status: `200 OK`
         ```json
         {
-            "errorCode": 401,
-            "errorMessage": "INVALID_TOKEN",
-            "detail": "Missing or invalid authentication token"
+            "message": "User {post_like.user_id} toggled like Post {post_like.post_id} successfully"
         }
         ```
         
@@ -943,9 +888,8 @@ Below is the description for each model.
         
         ```json
         {
-            "errorCode": 404,
-            "errorMessage": "POST_NOT_FOUND",
-            "detail": "Post with id <postId> does not exist"
+            "error_code" = "POST__NOT_FOUND"
+            "message" = "post not found"
         }
         ```
         
