@@ -678,7 +678,14 @@ Below is the description for each model.
     	]
     }
     ```
-    
+
+    - Status: `404 Not Found`   
+        ```json
+        {
+            "error_code": 404,
+            "message": "POST__NOT_FOUND"
+        }
+        ```
 
 **5-2. Create Post**
 
@@ -718,7 +725,7 @@ Below is the description for each model.
     - Status: `200 OK`
     
     ```json
-    
+    {}
     ```
     
 
@@ -739,7 +746,14 @@ Below is the description for each model.
         "message": "Post {post_id} deleted successfully"
     }
     ```
-    
+
+    - Status: `404 Not Found`   
+        ```json
+        {
+            "error_code": 404,
+            "message": "POST__NOT_FOUND"
+        }  
+        ```  
 
 **5-5. Write comment**
 
