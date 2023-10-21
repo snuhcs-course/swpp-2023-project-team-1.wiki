@@ -23,7 +23,7 @@
 # 2. Project Abstract
  In May 2023, the camera app SNOW introduced an AI-driven profile photo feature and it surpassed 1.5 million users in just a month. Also, the rise of influencers who are uploading AI-generated content highlights the potential of this emerging trend. The method of self-expression has been constantly changing. Now, the digital age has encountered a new era of self-expression, the new trend with the use of AI-generated imagery on social platforms. These images, transcending the confines of reality, allow users to visualize any imagined environment or situation. 
 
- Recognizing this shift in digital self-expression, Spire is designed to be a dedicated hub where users can easily integrate and share AI-generated images. Also, users can effortlessly regenerate their images in any way they desire by using our user-friendly interface, which provides recommendations for prompts and enables image mask drawing. This will lower the threshold of utilizing AI and will foster creativity by offering a unique platform where individuals can share their enhanced imaginative expressions, enriched by generative AI.
+ Recognizing this shift in digital self-expression, Spire is designed to be a dedicated hub where users can easily integrate and share AI-generated images. Also, users can effortlessly regenerate their images in any way they desire by using our user-friendly interface, which provides recommendations for prompts and enables image mask drawing. This will lower the threshold of utilizing AI and foster creativity by offering a unique platform where individuals can share their enhanced imaginative expressions, enriched by generative AI.
 
 
 # 3. Customer
@@ -50,15 +50,15 @@ In the competitive landscape, our app, Spire, distinguishes itself both technica
 | Actor | New user or returning user                        |
 | Pre-conditions | User is on the Spire login page          |
 | Main Scenario | 1. New user clicks on the "Sign up" button |
-|               | 2. User fills in the required information including email and password |
-|               | 3. User clicks the "Create Account" button |
+|               | 2. The user fills in the required information including email and password |
+|               | 3. The user clicks the "Create Account" button |
 |               | 4. A verification email is sent to the user’s email address |
-|               | 5. User verifies their email address      |
-|               | 6. User is now registered and logged in, and is directed to the Spire homepage |
+|               | 5. The user verifies their email address      |
+|               | 6. The user is now registered and logged in, and is directed to the Spire homepage |
 | Extensions (Failure) | 3a. If the user enters incomplete or invalid information, an error message is displayed prompting them to correct the entries |
 |                       | 5a. If the user's email verification fails, an option to resend the verification email is provided |
-| Variations | 1. Returning user enters email and password and clicks on the "Log In" button |
-|            | 1a. User can also log in using Google authentication by clicking on "Log In with Google" |
+| Variations | 1. The returning user enters their email and password and clicks on the "Log In" button |
+|            | 1a. The user can also log in using Google authentication by clicking on "Log In with Google" |
 
 
 | Goal | User wants to modify their profile information  |
@@ -66,34 +66,34 @@ In the competitive landscape, our app, Spire, distinguishes itself both technica
 | Actor | Registered User who wants to update profile                 |
 | Pre-conditions | User is logged in and is on their profile page     |
 | Main Scenario | 1. User clicks on the "Edit Profile" button         |
-|               | 2. User is directed to the profile editing screen   |
+|               | 2. The user is directed to the profile editing screen   |
 |               | 3. User updates their username, bio, profile picture, or other profile information |
 |               | 4. User reviews the changes                          |
-|               | 5. User clicks the "Save" button            |
-|               | 6. User receives a confirmation message, and the updated information is reflected on their profile |
+|               | 5. The user clicks the "Save" button            |
+|               | 6. The user receives a confirmation message, and the updated information is reflected on their profile |
 | Extensions (Failure) | 5a. If the user tries to save with incomplete or invalid information, an error message is displayed prompting them to correct the entries |
 | Variations | |
 
 
 |Goal|User wants to edit an image as one desired and post|
 |:---|:---|
-|Actor|User who wants to edit  and image and post|
+|Actor|User who wants to edit an image and post|
 |Pre-conditions|User is at image editing screen|
-|Main scenario|1. User select an image to edit from the album|
-||2. User draws a mask on image to specify the region to edit|
+|Main scenario|1. User selects an image to edit from the album|
+||2. The user draws a mask on the image to specify the region to edit|
 ||3. User types a text prompt how to modify the image|
-||4. User waits for generating an image and types the content for the post|
-||5. User get the generate image and upload the post|
-|Extensions (Failure)|5a. User is unsatisfied with generated image result|
-|Variations|2. User selects an auto-generated mask given by segmentation model and further modify the mask|
-||3. User selects an recommended prompt|
+||4. The user waits to generate an image and types the content for the post|
+||5. The user gets the generated image and uploads the post|
+|Extensions (Failure)|5a. The user is unsatisfied with the generated image result|
+|Variations|2. User selects an auto-generated mask given by the segmentation model and further modifies the mask|
+||3. User selects a recommended prompt|
 
 ## 5.2 User Stories
 ### 5.2.1 Authentication
 
 1. **Register and Login with Email and Password**
 - User Story <br/>
-As a first-time user, I can register and login through e-mail and password, so that I can now use Spire with my new account.
+As a first-time user, I can register and log in through e-mail and password, so that I can now use Spire with my new account.
 - User Acceptance Criteria <br/>
 Given that the user is on the Spire login page,<br/>
 When the user selects "Sign up" and enters a valid email, password, and username,<br/>
@@ -109,10 +109,10 @@ Then the user should be logged into Spire using their existing Google account.
 
 3. **Automatic Login**
 - User Story <br/>
-As a convenience-loving user, I can login automatically, so that I don’t have to log in twice for a short period of time.
+As a convenience-loving user, I can login automatically, so that I don’t have to log in twice for a short period.
 - User Acceptance Criteria <br/>
 Given that the user has previously logged into Spire,<br/>
-When the user opens the Spire app within a short period of time,<br/>
+When the user opens the Spire app within a short period,<br/>
 Then the user should be automatically logged in without entering credentials.
 
 4. **Logging Out**
@@ -152,7 +152,7 @@ Then users matching the search query should be displayed.
 
 3. **Follow/Unfollow Users**
 - User Story <br/>
-As a selective user, I can follow or unfollow other users, so that I can curate my feed and see contents from specific people.
+As a selective user, I can follow or unfollow other users, so that I can curate my feed and see content from specific people.
 - User Acceptance Criteria <br/>
 Given that the user is viewing another user's profile,<br/>
 When the user selects "Follow" or "Unfollow",<br/>
@@ -172,15 +172,15 @@ Then the request should be processed accordingly, and the follower's list should
 - User Story <br/>
 As a sociable user, I can create a new post and share it with my friends, so that I can communicate and engage with others on Spire.
 - User Acceptance Criteria <br/>
-Given that the user is on the post write page,<br/>
+Given that the user is on the post-write page,<br/>
 When they create a new post with the generated image and text content,<br/>
 Then the post should be visible to their friends or followers based on the selected privacy settings.
 
 2. **Delete or Edit Posts**
 - User Story <br/>
-As a post-owning user, I can delete or edit my own texts, so that I can have control over the content I share.
+As a post-owning user, I can delete or edit my texts, so that I can have control over the content I share.
 - User Acceptance Criteria <br/>
-Given that the user is viewing their own post,<br/>
+Given that the user is viewing their post,<br/>
 When they select "Edit" or "Delete",<br/>
 Then the post should be either modified or removed from Spire.
 
@@ -208,7 +208,7 @@ As an explorative user, I can experiment with different recommendation prompting
 - User Acceptance Criteria <br/>
 Given that the user is recreating an image,<br/>
 When they get recommendation tags and click it,<br/>
-Then the prompt regarded to those tags will be generated.
+Then the prompt regarding those tags will be generated.
 
 3. **Access Image Recreation Instructions**
 - User Story <br/>
@@ -250,7 +250,7 @@ Then all recent interactions and connection requests should be displayed.
 # 6. Non-functional Requirements
 ||Requirement|Domain|Description|
 |:---|:---|:---|:---|
-|1|Image Generation Latency|Image Generation|To reduce image generation inference latency, we adopt DPM++ solver, higher order probability flow ODE solver with thresholds the solution not to be perturbed too much from data distribution. Expected generation time is about 10 seconds.|
+|1|Image Generation Latency|Image Generation|To reduce image generation inference latency, we adopt the DPM++ solver, a higher order probability flow ODE solver with thresholds for the solution not to be perturbed too much from data distribution. The expected generation time is about 10 seconds.|
 |2|Infinite Scroll|Feed & User Profile|The infinite scroll is applied to decrease the latency from loading the whole data at once. It must load additional content seamlessly with a maximum delay of 1 second to ensure a smooth and uninterrupted user experience.|
 |3|Security|Authentication|To enhance security in FastAPI's JWT-based login, prioritize data encryption, separate access and refresh tokens, and ensure HTTPS communication. Hash user passwords, validate JWTs, and use strong secret keys for signing and encrypting. Implement token renewal strategies, set suitable token lifetimes, and protect against CSRF attacks while securing client-side token storage.|
 
@@ -276,7 +276,7 @@ Then all recent interactions and connection requests should be displayed.
 ### 7.2.3 Register
 * User can register a new account
 * Requires e-mail, password, and username only. No full name is required
-* If the register is successfully completed, the user will log in automatically
+* If the register is completed, the user will log in automatically
 * User can update bio later
 
 <img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/b793ce69-0d49-4df5-8e20-e8835fcc352b">
@@ -307,10 +307,10 @@ Then all recent interactions and connection requests should be displayed.
 * User may select only one image
 
 ### 7.2.9 Mask & Edit
-* User can edit only part of selected image via prompt
-* We will recommend some prompt, or the user can also type his own prompt
+* User can edit only part of the selected image via prompt
+* We will recommend some prompt, or the user can also type his prompt
 * User must draw a mask on the part of the image they want to edit
-* Drawing-mask task may be deleted
+* We are considering adding a feature that recommends a mask automatically
 
 ### 7.2.10 Write Text
 
@@ -338,7 +338,7 @@ Then all recent interactions and connection requests should be displayed.
 ### 7.2.13 Followers
 
 * User can browse through their followers
-* User can accept or deny follow requests
+* User can accept or deny the following requests
 
 ### 7.2.14 Followings
 
