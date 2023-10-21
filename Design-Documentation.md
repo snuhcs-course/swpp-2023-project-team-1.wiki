@@ -123,7 +123,7 @@ Below is the description for each model.
 |Delete User|User|DELETE|`/user`|
 |Get Post|Post|GET|`/post/{post_id}`|
 |Create Post|Post|POST|`/post`|
-|Modify Post|Post|PUT|`/post/{post_id}`|
+|Modify Post Text|Post|PUT|`/post/{post_id}`|
 |Delete Post|Post|DELETE|`/post/{post_id}`|
 |Write Post Comment|Post|POST|`/post/{post_id}/comment`|
 |Modify Post Comment|Post|PUT|`/post/{post_id}/comment/{comment_id}`|
@@ -709,14 +709,13 @@ Below is the description for each model.
     ```
     
 
-**5-3. Modify Post**
+**5-3. Modify Post Text**
 
 - Endpoint: **`/post/{post_id}`**
 - Request (`PUT`)
     
     ```json
     {
-    	"image": <post image file url: String>,
     	"content": <post content: String>
     }
     ```
@@ -901,7 +900,7 @@ Below is the description for each model.
         
         ```json
         {
-            "error_code" = "404"
+            "error_code" = "404",
             "message" = "POST__NOT_FOUND"
         }
         ```
