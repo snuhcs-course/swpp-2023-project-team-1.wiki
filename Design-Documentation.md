@@ -27,6 +27,7 @@
 | Version | Date | Description |
 | --- | --- | --- |
 | Rev 1.0 | 2023-10-08 | Initial version |
+| Rev 1.1 | 2023-10-19 | Updated implemented Auth & Post APIs details |
 
 # 2. System Design
 ## 2.1 System Architecture
