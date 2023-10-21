@@ -178,7 +178,7 @@ Then the post should be visible to their friends or followers based on the selec
 
 2. **Delete or Edit Posts**
 - User Story <br/>
-As a post-owning user, I can delete or edit my own posts, so that I can have control over the content I share.
+As a post-owning user, I can delete or edit my own texts, so that I can have control over the content I share.
 - User Acceptance Criteria <br/>
 Given that the user is viewing their own post,<br/>
 When they select "Edit" or "Delete",<br/>
