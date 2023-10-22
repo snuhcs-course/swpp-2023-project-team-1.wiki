@@ -44,7 +44,7 @@ The above diagram is the MVC diagram. Our project follows MVC design pattern and
 ## 2.2. Class Diagrams and Data Models
 ### 2.2.1 Android Class Diagram
 The following class diagram depicts relationships and dependencies of activities, fragments and data classes of Android project. One thing to note is that activities and fragments that are covered with dotted lines imply that there exists an architecture inside each of them, including UI layer and data layer. UserProfileDetail class is a child class of UserProfile, which includes more detailed informations of a specific user, whereas UserProfile includes only username and small profile image. This separation efficiently relieves the data size when retrieving post or comment data.
-<img width="1020" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/b738bcbf-5db5-4f4b-a321-8e88740ad2e5">
+<img width="5360" alt="Spire - wireframe" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/125340163/6aafde62-56a4-4c3f-bf60-981ed15160b3">
 
 ### 2.2.2 Backend Class Diagram
 
