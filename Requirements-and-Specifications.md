@@ -59,7 +59,6 @@ In the competitive landscape, our app, Spire, distinguishes itself both technica
 | Extensions (Failure) | 3a. If the user enters incomplete or invalid information, an error message is displayed prompting them to correct the entries |
 |                       | 5a. If the user's email verification fails, an option to resend the verification email is provided |
 | Variations | 1. The returning user enters their email and password and clicks on the "Log In" button |
-|            | 1a. The user can also log in using Google authentication by clicking on "Log In with Google" |
 
 
 | Goal | User wants to modify their profile information  |
@@ -100,15 +99,7 @@ Given that the user is on the Spire login page,<br/>
 When the user selects "Sign up" and enters a valid email, password, and username,<br/>
 Then the user should be registered and logged into Spire with a new account.
 
-2. **Register and Login with Google Authentication**
-- User Story <br/>
-As a Google user, I can register and login through Google authentication, so that I can now use Spire with my existing Google account.
-- User Acceptance Criteria <br/>
-Given that the user is on the Spire login page,<br/>
-When the user selects "Sign up with Google" and authenticates using their Google account,<br/>
-Then the user should be logged into Spire using their existing Google account.
-
-3. **Automatic Login**
+2. **Automatic Login**
 - User Story <br/>
 As a convenience-loving user, I can login automatically, so that I don’t have to log in twice for a short period.
 - User Acceptance Criteria <br/>
@@ -116,7 +107,7 @@ Given that the user has previously logged into Spire,<br/>
 When the user opens the Spire app within a short period,<br/>
 Then the user should be automatically logged in without entering credentials.
 
-4. **Logging Out**
+3. **Logging Out**
 - User Story <br/>
 As a security-conscious user, I can log out of my Spire account, so that I can ensure my account is secure when I'm not using the app.
 - User Acceptance Criteria <br/>
@@ -124,8 +115,7 @@ Given that the user is logged into Spire and is on the Spire search page,<br/>
 When the user selects the "Logout" option,<br/>
 Then the user should be logged out and redirected to the Spire login page.
 
-
-5. **Password Recovery**
+4. **Password Recovery**
 - User Story <br/>
 As a recovering user, I can utilize a user-friendly password recovery option, ensuring that I can regain access to my account even if I forget my login details.
 - User Acceptance Criteria <br/>
@@ -271,7 +261,6 @@ Then all recent interactions and connection requests should be displayed.
 
 ### 7.2.2 Login
 * User can log in with e-mail and password
-* Social login including Google is also available
 * Login will be automatic until manual logout
 
 ### 7.2.3 Register
