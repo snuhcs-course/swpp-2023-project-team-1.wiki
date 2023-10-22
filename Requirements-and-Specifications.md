@@ -20,6 +20,7 @@
 | --- | --- | --- |
 | Rev 1.0 | 2023-10-08 | Initial version |
 | Rev 1.1 | 2023-10-22 | Fixed minor errors and typos |
+| Rev 1.2 | 2023-10-22 | Modified views and Android workflow |
 
 # 2. Project Abstract
  In May 2023, the camera app SNOW introduced an AI-driven profile photo feature and it surpassed 1.5 million users in just a month. Also, the rise of influencers who are uploading AI-generated content highlights the potential of this emerging trend. The method of self-expression has been constantly changing. Now, the digital age has encountered a new era of self-expression, the new trend with the use of AI-generated imagery on social platforms. These images, transcending the confines of reality, allow users to visualize any imagined environment or situation. 
@@ -250,11 +251,12 @@ Then all recent interactions and connection requests should be displayed.
 # 7. User Interface Requirements
 ## 7.1 Workflow
 
-<img width="3118" alt="Spire - wireframe" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/14998076/2c1a0cc0-1619-4212-bec5-aeeab2dd3bc0">
+<img width="1253" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/40e1aeaf-eb53-4052-a674-b8603072b5a5">
 
 ## 7.2 Views
 
-<img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/7b6a3420-3bb9-461d-a113-5875f9c0237c">
+<img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/b4752f7a-bd60-4e94-8079-37a338e162c1">
+
 
 ### 7.2.1 Initialize
 * Starting page
@@ -263,7 +265,11 @@ Then all recent interactions and connection requests should be displayed.
 * User can log in with e-mail and password
 * Login will be automatic until manual logout
 
-### 7.2.3 Register
+### 7.2.3.1 Email Verification
+* Sends email with 6 digit verification code
+* Can only proceed to next step when the code is correct
+
+### 7.2.3.2 Register
 * User can register a new account
 * Requires e-mail, password, and username only. No full name is required
 * If the register is completed, the user will log in automatically
