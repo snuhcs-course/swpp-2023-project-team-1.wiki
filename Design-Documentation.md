@@ -28,11 +28,12 @@
 | --- | --- | --- |
 | Rev 1.0 | 2023-10-08 | Initial version |
 | Rev 1.1 | 2023-10-19 | Updated implemented Auth & Post APIs details |
+| Rev 1.2 | 2023-11-02 | Updated high-level system architecture |
 
 # 2. System Design
 ## 2.1 System Architecture
 ### 2.1.1 High-Level Architecture
-![Group 4](https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/125340163/48834b4c-8fcd-4392-a1e5-3f016d29545d)
+![Group 4](https://media.discordapp.net/attachments/1154399706861019198/1168501650017759272/Screenshot_2023-10-30_at_7.48.06_PM.png?ex=6551fef7&is=653f89f7&hm=e7fc1e6d3042715e3622bfe90bd314515e9bbd3a7fe1b8c71be9409ae116c355&=&width=1918&height=808)
 
 Our project consists of a front-end and a back-end, and some functions depend on external services (Firebase, Stable Diffusion, Notifee, etc.). Page views are implemented in Kotlin with Retrofit for HTTP communication with the API server. The backend is built using FastAPI and the model is PostgreSQL. Firebase and Stable Diffusion services are used to provide and support some of our services.
 * * *
