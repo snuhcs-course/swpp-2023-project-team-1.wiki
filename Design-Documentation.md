@@ -506,7 +506,7 @@ Below is the description for each model.
         ```
         
 
-**2-3. Request Follow **
+**2-3. Request Follow**
 
 - Endpoint: **`/user/{user_id}/follow_request`**
 - Request (`POST`)
@@ -547,7 +547,7 @@ Below is the description for each model.
     }
     ```
 
-**2-4. Cancel Follow Request **
+**2-4. Cancel Follow Request**
 
 - Endpoint: **`/user/{user_id}/cancel_request`**
 - Request (`DELETE`)
@@ -581,7 +581,7 @@ Below is the description for each model.
     }
     ```
 
-**2-5. Accept Follow Request **
+**2-5. Accept Follow Request**
 
 - Endpoint: **`/user/{user_id}/cancel_request`**
 - Request (`POST`)
@@ -615,7 +615,7 @@ Below is the description for each model.
     }
     ```
 
- **2-6. Reject Follow Request **
+ **2-6. Reject Follow Request**
 
 - Endpoint: **`/user/{user_id}/reject_request`**
 - Request (`DELETE`)
@@ -649,7 +649,7 @@ Below is the description for each model.
     }
     ```  
 
-**2-7. Unfollow User **
+**2-7. Unfollow User**
 
 - Endpoint: **`/user/{user_id}/unfollow`**
 - Request (`DELETE`)
@@ -683,7 +683,7 @@ Below is the description for each model.
     }
     ```
 
- **2-7. Reject Follow **
+ **2-8. Reject Follow**
 
 - Endpoint: **`/user/{user_id}/reject_follow`**
 - Request (`DELETE`)
@@ -717,7 +717,7 @@ Below is the description for each model.
     }
     ```
 
-**2-8. Get Followers **
+**2-9. Get Followers**
 
 - Endpoint: **`/user/{user_id}/followers`**
 - Request (`GET`)
@@ -744,7 +744,7 @@ Below is the description for each model.
 	}
     ```
 
-**2-9. Get Followings **
+**2-10. Get Followings**
 
 - Endpoint: **`/user/{user_id}/followings`**
 - Request (`GET`)
@@ -1081,7 +1081,7 @@ Below is the description for each model.
         ```
 **5. Search**
 
-**5-1. Search User **
+**5-1. Search User**
 
 - Endpoint: **`/search/user/{search_string}`**
 - Request (`GET`)
