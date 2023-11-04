@@ -29,6 +29,7 @@
 | Rev 1.0 | 2023-10-08 | Initial version |
 | Rev 1.1 | 2023-10-19 | Updated implemented Auth & Post APIs details |
 | Rev 1.2 | 2023-11-02 | Updated high-level system architecture |
+| Rev 1.3 | 2023-11-05 | Updated implemented Follow & Search APIs details | |
 
 # 2. System Design
 ## 2.1 System Architecture
@@ -114,15 +115,16 @@ Below is the description for each model.
 |Unregister|Auth|POST|`/auth/unregister`|
 |Send Code Email|Auth|POST|`/auth/email`|
 |Code Verification|Auth|POST|`/auth/verify/code`|
-|Get All Feeds|Feed|GET|`/feed`|
-|Get Alerts|Alert|GET|`/alert`|
 |Get User Profile|User|GET|`/user/{user_id}/profile`|
-|Edit User Profile|User|GET|`/user/{user_id}/profile`|
-|Search User|User|GET|`/user/{user_name}`|
-|Follow User|User|POST|`/user/{user_id}/follow`|
+|Edit User Profile|User|POST|`/user/{user_id}/profile`|
+|Request Follow|User|POST|`/user/{user_id}/follow_request`|
+|Cancel Follow Request|User|DELETE|`/user/{user_id}/cancel_request`|
+|Accept Follow Request|User|POST|`/user/{user_id}/accept_request`|
+|Reject Follow Request|User|POST|`/user/{user_id}/reject_request`|
 |Unfollow User|User|DELETE|`/user/{user_id}/unfollow`|
-|Accept User Follow Request|User|POST|`/user/{user_id}/accept`|
-|Delete User|User|DELETE|`/user`|
+|Reject Follow|User|DELETE|`/user/{user_id}/reject_follow`|
+|Get Followers|User|GET|`/user/{user_id}/followers`|
+|Get Followings|User|GET|`/user/{user_id}/followings`|
 |Get Post|Post|GET|`/post/{post_id}`|
 |Create Post|Post|POST|`/post`|
 |Modify Post Text|Post|PUT|`/post/{post_id}`|
@@ -133,6 +135,9 @@ Below is the description for each model.
 |Like Post|Post|POST|`/post/{post_id}/like`|
 |Upload Image|Image|POST|`/image/upload`|
 |Image Generation|Image|POST|`/image/generate`|
+|Search User|Search|GET|`/search/user/{search_string}`|
+|Get All Feeds|Feed|GET|`/feed`|
+|Get Alerts|Alert|GET|`/alert`|
 
 **1. Auth**
 
@@ -453,75 +458,10 @@ Below is the description for each model.
             "message": "CODE__NOT_FOUND",
         }
         ```
-**2. Feed**
 
-**2-1. Get All Feeds**
+**2. User**
 
-- Endpoint: **`/feed`**
-- Request (`GET`)
-    
-    ```
-    {}
-    ```
-    
-- Response
-    - Status: `200 OK`
-        
-        ```json
-        {
-            "content": [
-                {
-        	    "id": <post UID: Long>,
-        	    "user":{
-        		       "userId": <user UID: Long>,
-        		       "userName": <user id: String>,
-        		       "profileImage": <user image file url: String>			
-        	    },
-        	    "image": <user image file url: String>,
-        	    "createdAt": <created datetime: TimeStamp>,
-        	    "modifiedAt": <modified datetime: TimeStamp>,
-        	    "likes": <post likes: Int>,
-        	    "comments": <post comments count: Int>
-        	},
-        	...
-            ]
-        }
-        ```
-        
-
-**3. Alert**
-
-**3-1. Get Alerts**
-
-- Endpoint: **`/alert`**
-- Request (GET)
-    
-    ```json
-    {}
-    ```
-    
-- Response
-    - Status: `200 OK`
-        
-        ```json
-        {
-            "alerts": [
-        	{
-        	    "id": <alert UID: Long>,
-        	    "title": <alert title: String>,
-        	    "content": <alert content: String>,
-        	    "thumbnail": <alert thumbnail file url: String>
-        	    "createdAt": <alert datetime: TimeStamp>,
-        	    "type": <alert type: String>
-        	},
-        	...
-            ]
-        }
-        ```
-
-**4. User**
-
-**4-1. Get User Profile**
+**2-1. Get User Profile**
 
 - Endpoint: **`/user/{user_id}/profile`**
 - Request (`GET`)
@@ -546,68 +486,14 @@ Below is the description for each model.
             ]
         }
         ```
-        
 
-**4-2. Follow User**
+**2-2. Edit User Profile**
 
-- Endpoint: **`/user/{user_id}/follow`**
+- Endpoint: **`/user/{user_id}/profile`**
 - Request (`POST`)
     
     ```
     {}
-    ```
-    
-- Response
-    - Status: `200 OK`
-    
-    ```json
-    {}
-    ```
-    
-
-**4-3. Unfollow User**
-
-- Endpoint: **`/user/{user_id}/unfollow`**
-- Request (`POST`)
-    
-    ```json
-    {}
-    ```
-    
-- Response
-    - Status: `200 OK`
-        
-        ```json
-        {}
-        ```
-        
-
-**4-4. Accept User Follow Request**
-
-- Endpoint: **`/user/{user_id}/accept`**
-- Request (`POST`)
-    
-    ```json
-    {}
-    ```
-    
-- Response
-    - Status: `200 OK`
-        
-        ```json
-        {}
-        ```
-        
-
-**4-5. Search User**
-
-- Endpoint: **`/user/{user_name}`**
-- Request (`GET`)
-    
-    ```json
-    {
-        "searchName": <user username: String>
-    }
     ```
     
 - Response
@@ -615,40 +501,280 @@ Below is the description for each model.
         
         ```json
         {
-            "content": [
-        	{
-        	    "id": <user UID: Long>,
-        	    "userName": <user username: String>,
-        	    "profileImage": <user profile image file url: String>
-        	    "isFollower": <is follower: Boolean>,
-        	    "isFollowing": <is following: Boolean>
-        	},
-        	...
-            ]
+            "message": "Edited user profile successfully"
         }
         ```
         
-    
 
-**4-6. Delete User**
+**2-3. Request Follow **
 
-- Endpoint: **`/user`**
-- Request (`DELETE`)
+- Endpoint: **`/user/{user_id}/follow_request`**
+- Request (`POST`)
     
-    ```json
+    ```
     {}
     ```
     
 - Response
     - Status: `200 OK`
-        
-        ```
-        {}
-        ```
-        
-**5. Post**
+    
+    ```json
+    {
+    	"message" : "Requested user {user_id} follow"  
+    }
+    ```
 
-**5-1. Get Post**
+    - Status: `404 Bad Request`
+    
+    ```json
+    {
+        "error_code": 404,
+        "message": "USER__NOT_FOUND",
+    }
+    ```
+
+    ```json
+    {
+        "error_code": 404,
+        "message": "FOLLOW__MYSELF",
+    }
+    ```
+
+    ```json
+    {
+        "error_code": 404,
+        "message": "FOLLOW__ALREADY_EXISTS",
+    }
+    ```
+
+**2-4. Cancel Follow Request **
+
+- Endpoint: **`/user/{user_id}/cancel_request`**
+- Request (`DELETE`)
+    
+    ```
+    {}
+    ```
+    
+- Response
+    - Status: `200 OK`
+    
+    ```json
+    {
+    	"message" : "Canceled user {user_id} follow request"  
+    }
+    ```
+
+    - Status: `404 Bad Request`
+    
+    ```json
+    {
+        "error_code": 404,
+        "message": "FOLLOW__NOT_FOUND",
+    }
+    ```
+
+    ```json
+    {
+        "error_code": 404,
+        "message": "FOLLOW__WRONG_STATUS",
+    }
+    ```
+
+**2-5. Accept Follow Request **
+
+- Endpoint: **`/user/{user_id}/cancel_request`**
+- Request (`POST`)
+    
+    ```
+    {}
+    ```
+    
+- Response
+    - Status: `200 OK`
+    
+    ```json
+    {
+    	"message" : "Accepted user {user_id} follow request"  
+    }
+    ```
+
+    - Status: `404 Bad Request`
+    
+    ```json
+    {
+        "error_code": 404,
+        "message": "FOLLOW__NOT_FOUND",
+    }
+    ```
+
+    ```json
+    {
+        "error_code": 404,
+        "message": "FOLLOW__ALREADY_ACCEPTED",
+    }
+    ```
+
+ **2-6. Reject Follow Request **
+
+- Endpoint: **`/user/{user_id}/reject_request`**
+- Request (`DELETE`)
+    
+    ```
+    {}
+    ```
+    
+- Response
+    - Status: `200 OK`
+    
+    ```json
+    {
+    	"message" : "Rejected user {user_id} follow request"  
+    }
+    ```
+
+    - Status: `404 Bad Request`
+    
+    ```json
+    {
+        "error_code": 404,
+        "message": "FOLLOW__NOT_FOUND",
+    }
+    ```
+
+    ```json
+    {
+        "error_code": 404,
+        "message": "FOLLOW__WRONG_STATUS",
+    }
+    ```  
+
+**2-7. Unfollow User **
+
+- Endpoint: **`/user/{user_id}/unfollow`**
+- Request (`DELETE`)
+    
+    ```
+    {}
+    ```
+    
+- Response
+    - Status: `200 OK`
+    
+    ```json
+    {
+    	"message" : "Unfollowed user {user_id}"  
+    }
+    ```
+
+    - Status: `404 Bad Request`
+    
+    ```json
+    {
+        "error_code": 404,
+        "message": "FOLLOW__NOT_FOUND",
+    }
+    ```
+
+    ```json
+    {
+        "error_code": 404,
+        "message": "FOLLOW__WRONG_STATUS",
+    }
+    ```
+
+ **2-7. Reject Follow **
+
+- Endpoint: **`/user/{user_id}/reject_follow`**
+- Request (`DELETE`)
+    
+    ```
+    {}
+    ```
+    
+- Response
+    - Status: `200 OK`
+    
+    ```json
+    {
+    	"message" : "Rejected user {user_id} follow"  
+    }
+    ```
+
+    - Status: `404 Bad Request`
+    
+    ```json
+    {
+        "error_code": 404,
+        "message": "FOLLOW__NOT_FOUND",
+    }
+    ```
+
+    ```json
+    {
+        "error_code": 404,
+        "message": "FOLLOW__WRONG_STATUS",
+    }
+    ```
+
+**2-8. Get Followers **
+
+- Endpoint: **`/user/{user_id}/followers`**
+- Request (`GET`)
+    
+    ```
+    {}
+    ```
+    
+- Response
+    - Status: `200 OK`
+    
+    ```json
+    {
+	  "total": 0,
+	  "items": [
+	    {
+	      "email": "string",
+	      "id": "string",
+	      "username": "string",
+	      "profile_image_url": "string"
+	    }
+	  ],
+	  "next_cursor": 0
+	}
+    ```
+
+**2-9. Get Followings **
+
+- Endpoint: **`/user/{user_id}/followings`**
+- Request (`GET`)
+    
+    ```
+    {}
+    ```
+    
+- Response
+    - Status: `200 OK`
+    
+    ```json
+    {
+	  "total": 0,
+	  "items": [
+	    {
+	      "email": "string",
+	      "id": "string",
+	      "username": "string",
+	      "profile_image_url": "string"
+	    }
+	  ],
+	  "next_cursor": 0
+	}
+    ```
+   
+        
+**3. Post**
+
+**3-1. Get Post**
 
 - Endpoint: **`/post/{post_id}`**
 - Request (`GET`)
@@ -689,7 +815,7 @@ Below is the description for each model.
         }
         ```
 
-**5-2. Create Post**
+**3-2. Create Post**
 
 - Endpoint: **`/post`**
 - Request (`POST`)
@@ -711,7 +837,7 @@ Below is the description for each model.
     ```
     
 
-**5-3. Modify Post Text**
+**3-3. Modify Post Text**
 
 - Endpoint: **`/post/{post_id}`**
 - Request (`PUT`)
@@ -730,7 +856,7 @@ Below is the description for each model.
     ```
     
 
-**5-4. Delete Post**
+**3-4. Delete Post**
 
 - Endpoint: **`/post/{post_id}`**
 - Request (`DELETE`)
@@ -756,7 +882,7 @@ Below is the description for each model.
         }  
         ```  
 
-**5-5. Write comment**
+**3-5. Write comment**
 
 - Endpoint: **`/post/{post_id}/comment`**
 - Request (`POST`)
@@ -778,7 +904,7 @@ Below is the description for each model.
 
         
 
-**5-6.Modify Comment**
+**3-6.Modify Comment**
 
 - Endpoint: **`/post/{post_id}/comment/{comment_id}`**
 - Request (`PUT`)
@@ -845,7 +971,7 @@ Below is the description for each model.
         ```
         
 
-**5-7. Delete Comment**
+**3-7. Delete Comment**
 
 - Endpoint: **`/post/{post_id}/comment/{comment_id}`**
 - Request (`DELETE`)
@@ -881,7 +1007,7 @@ Below is the description for each model.
         ```
         
 
-**5-8. Like Post**
+**3-8. Like Post**
 
 - Endpoint: **`/post/{post_id}/like`**
 - Request(POST)
@@ -908,9 +1034,9 @@ Below is the description for each model.
         ```
         
 
-**6. Image Generation**
+**4. Image Generation**
 
-**6-1. Upload Image**
+**4-1. Upload Image**
 
 - Endpoint: **`/image/upload`**
 - Request (`POST`)
@@ -931,7 +1057,7 @@ Below is the description for each model.
         ```
         
 
-**6-2. Image Generation**
+**4-2. Image Generation**
 
 - Endpoint: **`/image/generate`**
 - Request (`POST`)
@@ -951,7 +1077,106 @@ Below is the description for each model.
         {
             "generatedImage": <generated image file: TBD>
         }
+
         ```
+**5. Search**
+
+**5-1. Search User **
+
+- Endpoint: **`/search/user/{search_string}`**
+- Request (`GET`)
+    
+    ```
+    {}
+    ```
+    
+- Response
+    - Status: `200 OK`
+        
+        ```json
+        {
+		  "total": 0,
+		  "items": [
+		    {
+		      "email": "string",
+		      "id": "string",
+		      "username": "string",
+		      "profile_image_url": "string",
+		      "is_follower": bool,
+		      "is_following": bool
+		    }
+		  ],
+		  "next_cursor": 0
+		}
+        ```
+
+
+**6. Feed**
+
+**6-1. Get All Feeds**
+
+- Endpoint: **`/feed`**
+- Request (`GET`)
+    
+    ```
+    {}
+    ```
+    
+- Response
+    - Status: `200 OK`
+        
+        ```json
+        {
+            "content": [
+                {
+        	    "id": <post UID: Long>,
+        	    "user":{
+        		       "userId": <user UID: Long>,
+        		       "userName": <user id: String>,
+        		       "profileImage": <user image file url: String>			
+        	    },
+        	    "image": <user image file url: String>,
+        	    "createdAt": <created datetime: TimeStamp>,
+        	    "modifiedAt": <modified datetime: TimeStamp>,
+        	    "likes": <post likes: Int>,
+        	    "comments": <post comments count: Int>
+        	},
+        	...
+            ]
+        }
+        ```
+        
+
+**7. Alert**
+
+**7-1. Get Alerts**
+
+- Endpoint: **`/alert`**
+- Request (GET)
+    
+    ```json
+    {}
+    ```
+    
+- Response
+    - Status: `200 OK`
+        
+        ```json
+        {
+            "alerts": [
+        	{
+        	    "id": <alert UID: Long>,
+        	    "title": <alert title: String>,
+        	    "content": <alert content: String>,
+        	    "thumbnail": <alert thumbnail file url: String>
+        	    "createdAt": <alert datetime: TimeStamp>,
+        	    "type": <alert type: String>
+        	},
+        	...
+            ]
+        }
+        ```
+
 
 ### 2.3.3 AI
 <img width="2208" alt="Spire - wireframe" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/125340163/ae21b339-cb88-406c-b844-e23585cd226d">
