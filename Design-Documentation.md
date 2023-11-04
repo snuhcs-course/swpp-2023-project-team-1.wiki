@@ -33,9 +33,9 @@
 # 2. System Design
 ## 2.1 System Architecture
 ### 2.1.1 High-Level Architecture
-![Group 4](https://media.discordapp.net/attachments/1154399706861019198/1168501650017759272/Screenshot_2023-10-30_at_7.48.06_PM.png?ex=6551fef7&is=653f89f7&hm=e7fc1e6d3042715e3622bfe90bd314515e9bbd3a7fe1b8c71be9409ae116c355&=&width=1918&height=808)
+<img width="937" alt="Screenshot 2023-11-05 at 1 01 17 AM" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/78595247/69c01845-0fb4-468a-9ee3-d26ceb2c5ea2">
 
-Our project consists of a front-end and a back-end, and some functions depend on external services (Firebase, Stable Diffusion, Notifee, etc.). Page views are implemented in Kotlin with Retrofit for HTTP communication with the API server. The backend is built using FastAPI and the model is PostgreSQL. Firebase and Stable Diffusion services are used to provide and support some of our services.
+Our project consists of a front-end and a back-end, and some functions depend on external services (Stable Diffusion, Notifee, etc.). Page views are implemented in Kotlin with Retrofit for HTTP communication with the API server. The backend server is deployed on AWS EC2 instances mainly using FastAPI and PostgreSQL (Docker image). AWS S3 is used for storing images. Inference server is used for generating images using Stable Diffusion, which is served by NVIDIA Triton inference server and Kubernetes.
 * * *
 ### 2.1.2 MVC Diagram
 <img width="800" alt="MVC" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/78595247/8ad20bec-8a01-47c7-947e-9ce43c3c2ebf"><br/>
