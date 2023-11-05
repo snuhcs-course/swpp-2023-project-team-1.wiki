@@ -1137,7 +1137,8 @@ Below is the description for each model.
 #### 2.3.3.1 API
 |Name|Domain|Method|URL|
 |:---|:---|:---|:---|
-|Infer|Stable_diffusion|POST|`/models/stable_diffusion/infer`|
+|Infer|stable_diffusion|POST|`/models/stable_diffusion/infer`|
+|Infer| grounded_sam |POST|`/models/grounded_sam/infer`|
 
 **1. Infer**
 
