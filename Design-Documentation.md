@@ -1034,52 +1034,6 @@ Below is the description for each model.
         }
         ```
         
-
-**4. Image Generation**
-
-**4-1. Upload Image**
-
-- Endpoint: **`/image/upload`**
-- Request (`POST`)
-    
-    ```json
-    {
-    	"originalImage": <original image file: TBD>
-    }
-    ```
-    
-- Response
-    - Status: `200 OK`
-        
-        ```json
-        {
-            "tags": [<recommendation tags: String>, ...]
-        }
-        ```
-        
-
-**4-2. Image Generation**
-
-- Endpoint: **`/image/generate`**
-- Request (`POST`)
-    
-    ```json
-    {
-    	"originalImage": <original image file: TBD>,
-    	"maskImage": <mask image file: TBD>,
-    	"prompt": <prompt: String>
-    }
-    ```
-    
-- Response
-    - Status: `200 OK`
-        
-        ```json
-        {
-            "generatedImage": <generated image file: TBD>
-        }
-
-        ```
 **5. Search**
 
 **5-1. Search User**
@@ -1180,6 +1134,52 @@ Below is the description for each model.
 
 
 ### 2.3.3 AI
+#### 2.3.3.1 API
+|Name|Domain|Method|URL|
+|:---|:---|:---|:---|
+|Infer|Stable_diffusion|POST|`/models/stable_diffusion/infer`|
+
+**1. Infer**
+
+**1-1. Stable_diffusion**
+
+- Endpoint: **`/models/stable_diffusion/infer`**
+- Request (`POST`)
+    
+    ```json
+    {
+        "INPUT_IMAGE": "string",
+        "MASK": "string",
+        "PROMPT": "string",
+        "NEGATIVE_PROMPT": "string",
+        "SAMPLES": "INT32",
+        "BASE_STEPS": "INT32"
+        "REFINER_STEPS": "INT32",
+        "GUIDANCE_SCALE_BASE": "FP32",
+        "GUIDANCE_SCALE_REFINER": "FP32"
+        "STRENGTH_BASE": "FP32",
+        "STRENGTH_REFINER": "FP32"
+    }
+    ```
+    
+- Response
+    - Status: `200 OK`
+        
+        ```json
+        {
+            "OUTPUT IMAGES": ["string",...]
+        }
+        ```
+        
+    - Status: `400 Bad Request`
+        
+        ```json
+        {
+            "error_code": 400,
+            "message": "INVALID ARGS",
+        }
+       ```
+ 
 <img width="2208" alt="Spire - wireframe" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/125340163/ae21b339-cb88-406c-b844-e23585cd226d">
 
 Above diagram demonstrates image generation framework used in our project. Given input image, user can retrieve desired edited image with text prompt guidance. And user can further specify image region one would wish to change or to keep by drawing mask on top of the image.
