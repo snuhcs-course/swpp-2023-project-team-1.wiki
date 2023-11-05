@@ -243,7 +243,7 @@ Then all recent interactions and connection requests should be displayed.
 # 6. Non-functional Requirements
 ||Requirement|Domain|Description|
 |:---|:---|:---|:---|
-|1|Image Generation Latency|Image Generation|To reduce image generation inference latency, we adopt the DPM++ solver, a higher order probability flow ODE solver with thresholds for the solution not to be perturbed too much from data distribution. The expected generation time is about 10 seconds.|
+|1|Image Generation Latency|Image Generation|To reduce image generation inference latency, we adopt EulerDiscrete sampling method for diffusion model, a higher order stochastic probability flow ODE solver. The expected generation time is about 15 seconds.|
 |2|Infinite Scroll|Feed & User Profile|The infinite scroll is applied to decrease the latency from loading the whole data at once. It must load additional content seamlessly with a maximum delay of 1 second to ensure a smooth and uninterrupted user experience.|
 |3|Security|Authentication|To enhance security in FastAPI's JWT-based login, prioritize data encryption, separate access and refresh tokens, and ensure HTTPS communication. Hash user passwords, validate JWTs, and use strong secret keys for signing and encrypting. Implement token renewal strategies, set suitable token lifetimes, and protect against CSRF attacks while securing client-side token storage.|
 
