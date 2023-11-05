@@ -1141,7 +1141,7 @@ Below is the description for each model.
 
 **1. Infer**
 
-**1-1. Stable_diffusion**
+**1-1. stable_diffusion**
 
 - Endpoint: **`/models/stable_diffusion/infer`**
 - Request (`POST`)
@@ -1179,22 +1179,48 @@ Below is the description for each model.
             "message": "INVALID ARGS",
         }
        ```
- 
-<img width="2208" alt="Spire - wireframe" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/125340163/ae21b339-cb88-406c-b844-e23585cd226d">
+**1-2. grounded_sam**
 
-Above diagram demonstrates image generation framework used in our project. Given input image, user can retrieve desired edited image with text prompt guidance. And user can further specify image region one would wish to change or to keep by drawing mask on top of the image.
+- Endpoint: **`/models/grounded_sam/infer`**
+- Request (`POST`)
+    
+    ```json
+    {
+        "INPUT_IMAGE": "string",
+    }
+    ```
+    
+- Response
+    - Status: `200 OK`
+        
+        ```json
+        {
+            "OUTPUT IMAGES": ["string",...]
+        }
+        ```
+        
+    - Status: `400 Bad Request`
+        
+        ```json
+        {
+            "error_code": 400,
+            "message": "INVALID ARGS",
+        }
+       ``` 
+
+![pipeline](https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/125340163/9bd5d634-c047-46c4-9f1a-091ccd07fd3d)
+
+Above diagram demonstrates image generation framework used in our project. We utilizes SDXL models for text guidance image generation and image conditional text guidance image inpainting. This two pipeline both uses same 2 UNets with cross attention base model and refiner model. 
+
+For text guidance image generation, with VAE in both end of architecture, in latent space, starting with isotropic unit gaussian noise, we iteratively forward pass base model UNet with text conditioned and unconditioned and update the noise with classifier free guidance two obtain output image. We further refine image by using same schema as before but with refiner model and starting with output image of base model.
+
+For image conditional text guidance image inpainting, we apply gaussian noise for masked region of input image and apply same schema as before.
+
+https://github.com/Stability-AI/generative-models
 
 Grounded-SAM is a panoptic segmentation model that generates masks for each instance in input image which user can further modify this to specify the desired region to edit.
 
 https://github.com/IDEA-Research/Grounded-Segment-Anything
-
-We will use Stable diffusion model as base model for image generation and adopt two conditional sampling method for text guided image generation, instruct-pix2pix and SDEdit. By instruct-pix2pix sampling method along with input image, text prompt, one can obtain desired edited image and by SDEdit sampling method along with input image, text prompt and mask, one can obtain desired edited image with edited region specified.
-
-https://github.com/Stability-AI/generative-models
-
-https://github.com/timothybrooks/instruct-pix2pix
-
-https://github.com/ermongroup/SDEdit
 
 ### 3. Testing Plan (starting from Iteration 3)
 * * *
