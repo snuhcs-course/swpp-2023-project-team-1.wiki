@@ -21,6 +21,7 @@
 | Rev 1.0 | 2023-10-08 | Initial version |
 | Rev 1.1 | 2023-10-22 | Fixed minor errors and typos |
 | Rev 1.2 | 2023-10-22 | Modified views and Android workflow |
+| Rev 1.3 | 2023-11-05 | Modified views and Android workflow |
 
 # 2. Project Abstract
  In May 2023, the camera app SNOW introduced an AI-driven profile photo feature and it surpassed 1.5 million users in just a month. Also, the rise of influencers who are uploading AI-generated content highlights the potential of this emerging trend. The method of self-expression has been constantly changing. Now, the digital age has encountered a new era of self-expression, the new trend with the use of AI-generated imagery on social platforms. These images, transcending the confines of reality, allow users to visualize any imagined environment or situation. 
@@ -251,7 +252,7 @@ Then all recent interactions and connection requests should be displayed.
 # 7. User Interface Requirements
 ## 7.1 Workflow
 
-<img width="1253" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/40e1aeaf-eb53-4052-a674-b8603072b5a5">
+<img width="1024" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/75de6a62-d9cf-4aa3-b2f8-0a6a663ae917">
 
 ## 7.2 Views
 
@@ -296,34 +297,43 @@ Then all recent interactions and connection requests should be displayed.
 * Initially, shows recent search results
 * Displays the users that contain the text in username when the user enters the text
 
-<img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/a08103eb-c9d5-49a0-a2ef-adc56335e660">
+<img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/1e1384e6-0f82-4ab9-b6ec-cf24b9eb2105">
 
 ### 7.2.8 Select Image
 * Image-creating process
 * User may select only one image
 
-### 7.2.9 Mask & Edit
+### 7.2.9 Camera
+* User may take only one photo
+
+### 7.2.10 Prompt Dialog
+* Text to image generation from scratch
+* Does not select image
+
+<img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/77e5d538-0d2b-416e-a613-c595df5da21f">
+
+### 7.2.11 Mask & Edit
 * User can edit only part of the selected image via prompt
 * We will recommend some prompt, or the user can also type his prompt
 * User must draw a mask on the part of the image they want to edit
 * We are considering adding a feature that recommends a mask automatically
 
-### 7.2.10 Write Text
+### 7.2.12 Write Text
 
 * Display the loading icon until image editing has been done on the server
 * Display edited image if done
 * User can write text even image is still editing
 * User can download or set as a profile image without writing a post
 
-<img width="682" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/e62d6a1e-0fc9-4919-90db-656f901b6660">
+<img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/e62d6a1e-0fc9-4919-90db-656f901b6660">
 
-### 7.2.11 Profile
+### 7.2.13 Profile
 
 * Show username, profile image, posts
 * Show the number of friends and [edit profile](#7212-edit-profile) menu if the profile is mine
 * Show add friend button if the profile is not mine, this button may be disabled if the user is already a friend
 
-<img width="687" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/d1658d33-6278-4d7a-bbaf-daac8f0981b5">
+<img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/d1658d33-6278-4d7a-bbaf-daac8f0981b5">
 
 ### 7.2.12 Edit Profile
 
