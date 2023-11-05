@@ -1213,7 +1213,7 @@ Below is the description for each model.
 
 Above diagram demonstrates image generation framework used in our project. We utilizes SDXL models for text guidance image generation and image conditional text guidance image inpainting. This two pipeline both uses same 2 UNets with cross attention base model and refiner model. 
 
-For text guidance image generation, with VAE in both end of architecture, in latent space, starting with isotropic unit gaussian noise, we iteratively forward pass base model UNet with text conditioned and unconditioned and update the noise with classifier free guidance two obtain output latent. We further refine image by using same schema as before but with refiner model and starting with output latent of base model.
+For text guidance image generation, with VAE in both end of architecture, in latent space, starting with isotropic unit gaussian noise, we iteratively forward pass base model UNet with text conditioned and unconditioned and update the noise with classifier free guidance to obtain output latent. We further refine it by using same schema as before but with refiner model UNet and starting with output latent of base model.
 
 For image conditional text guidance image inpainting, we apply gaussian noise for masked region of input image and apply same schema as before.
 
