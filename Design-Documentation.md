@@ -29,7 +29,8 @@
 | Rev 1.0 | 2023-10-08 | Initial version |
 | Rev 1.1 | 2023-10-19 | Updated implemented Auth & Post APIs details |
 | Rev 1.2 | 2023-11-02 | Updated high-level system architecture |
-| Rev 1.3 | 2023-11-05 | Updated implemented Follow & Search APIs details | |
+| Rev 1.3 | 2023-11-05 | Updated implemented Follow & Search APIs details | 
+| Rev 1.4 | 2023-11-05 | Updated Android class diagram |
 
 # 2. System Design
 ## 2.1 System Architecture
@@ -45,8 +46,8 @@ The above diagram is the MVC diagram. Our project follows MVC design pattern and
 
 ## 2.2. Class Diagrams and Data Models
 ### 2.2.1 Android Class Diagram
-The following class diagram depicts relationships and dependencies of activities, fragments and data classes of Android project. One thing to note is that activities and fragments that are covered with dotted lines imply that there exists an architecture inside each of them, including UI layer and data layer. UserProfileDetail class is a child class of UserProfile, which includes more detailed informations of a specific user, whereas UserProfile includes only username and small profile image. This separation efficiently relieves the data size when retrieving post or comment data.
-<img width="5360" alt="Spire - wireframe" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/125340163/6aafde62-56a4-4c3f-bf60-981ed15160b3">
+The following class diagram depicts relationships and dependencies of activities, fragments and data classes of Android project. One thing to note is that activities and fragments that are covered with dotted lines imply that there exists an architecture inside each of them, including UI layer and data layer. UserDetail class is a child class of User, which includes more detailed informations of a specific user, whereas User includes only username and small profile image. This separation efficiently relieves the data size when retrieving post or comment data.
+<img width="874" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/7c264fd4-05e5-4651-87df-86b7f00f790d">
 
 ### 2.2.2 Backend Class Diagram
 
