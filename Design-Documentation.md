@@ -31,6 +31,7 @@
 | Rev 1.2 | 2023-11-02 | Updated high-level system architecture |
 | Rev 1.3 | 2023-11-05 | Updated implemented Follow & Search APIs details | 
 | Rev 1.4 | 2023-11-05 | Updated Android class diagram |
+| Rev 1.4.1 | 2023-11-05 | Updated Android implementation details |
 
 # 2. System Design
 ## 2.1 System Architecture
@@ -77,21 +78,28 @@ Below is the description for each model.
 | Class | Method | Parameters | return | Description |
 | --- | --- | --- | --- | --- |
 | LoginActivity | login() | email: String, password: String |  | Login with given email and password |
-| RegisterActivity | register() | email: String, password: String, username: String |  | Register with the given email, password, and username |
+| VerifyEmailActivity | verifyCode() | code: String |  | Verify email with 6 digit code |
+| VerifyEmailActivity | startTimer() |  |  | Starts timer to send email again |
+| SignUpActivity | register() | email: String, password: String, username: String |  | Register with the given email, password, and username |
 | FeedFragment | fetchPosts() | List\<Post\> |  | List the post in the feed |
+| FeedFragment | like() | post: Post |  | Like or unlike the post |
+| PostDetailsFragment | comment() | post: Post, content: String |  | Leaves a comment on current post |
 | ProfileFragment | fetchUserData() | user: UserProfileDetail, userStatus: String |  | Show user profile with three statuses: mine, followee's, other user's |
 | ProfileFragment | sendFollowRequest() | user: UserProfileDetail |  | Send a follow request to other user |
 | ProfileFragment | unfollow() | user: UserProfileDetail |  | Unfollow a user |
 | EditProfileActivity | editBio() | content: String |  | Edit bio with a given content |
 | EditProfileActivity | editUsername() | username: String |  | Edit username as given |
 | EditProfileActivity | changePassword() | password: String |  | Edit password as given |
+| EditProfileActivity | logout() |  |  | Log out from current user |
 | SearchFragment | searchUser() | searchQuery: String |  | Search user with a given query |
 | NotificationFragment | fetchNotifications() | List\<Notification\> |  | Show notifications list |
-| CreatePostActivity | selectImage() |  |  | Select an image from gallery |
-| CreatePostActivity | drawMask() |  |  | Draw a mask on an image |
-| CreatePostActivity | runModelInference() | originalImage, mask, prompt: String |  | Run AI model to inference and create a modified image |
-| CreatePostActivity | uploadPost() | editedImage, content: String |  | Upload a post with a modified image |
-| CreatePostActivity | fetchPromptSuggestion() | originalImage |  | Suggest prompts from an image |
+| MainActivity | selectImage() |  |  | Select an image from gallery |
+| CameraActivity | onTakePhoto() |  |  | Takes photo |
+| CameraActivity | onSwitchCamera() |  |  |  Switches current camera between rear and front |
+| ImageEditActivity | drawMask() |  |  | Draw a mask on an image |
+| ImageEditActivity | inference() | originalImage: Base64, mask: Base64, prompt: String |  | Run AI model to inference and create a modified image |
+| ImageEditActivity | fetchPromptSuggestion() | originalImage |  | Suggest prompts from an image |
+| WriteTextActivity | uploadPost() | editedImage, content: String |  | Upload a post with a modified image |
 | Notification | delete() | id: int |  | Delete the notification |
 | Post | comment() | id: int, content: String, user: UserProfile |  | Write a comment |
 | Post | like() | id: int, user: UserProfile |  | Like a post |
