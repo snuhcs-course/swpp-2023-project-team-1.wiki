@@ -124,8 +124,9 @@ Below is the description for each model.
 |Unregister|Auth|POST|`/auth/unregister`|
 |Send Code Email|Auth|POST|`/auth/email`|
 |Code Verification|Auth|POST|`/auth/verify/code`|
-|Get User Profile|User|GET|`/user/{user_id}/profile`|
-|Edit User Profile|User|POST|`/user/{user_id}/profile`|
+|Get My Profile|User|GET|`/user/me`|
+|Get User Profile|User|GET|`/user/{user_id}`|
+|Edit My Profile|User|PATCH|`/user/me`|
 |Request Follow|User|POST|`/user/{user_id}/follow_request`|
 |Cancel Follow Request|User|DELETE|`/user/{user_id}/cancel_request`|
 |Accept Follow Request|User|POST|`/user/{user_id}/accept_request`|
@@ -134,13 +135,17 @@ Below is the description for each model.
 |Reject Follow|User|DELETE|`/user/{user_id}/reject_follow`|
 |Get Followers|User|GET|`/user/{user_id}/followers`|
 |Get Followings|User|GET|`/user/{user_id}/followings`|
-|Get Post|Post|GET|`/post/{post_id}`|
+|Get Posts with pagination|Post|GET|`/post`|
+|Get My Posts with pagination|Post|GET|`/post/me`|
+|Get Other User Posts with pagination|Post|GET|`/post/{user_id}`|
 |Create Post|Post|POST|`/post`|
-|Modify Post Text|Post|PUT|`/post/{post_id}`|
+|Get Post|Post|GET|`/post/{post_id}`|
+|Update Post Content|Post|PATCH|`/post/{post_id}`|
 |Delete Post|Post|DELETE|`/post/{post_id}`|
-|Write Post Comment|Post|POST|`/post/{post_id}/comment`|
-|Modify Post Comment|Post|PUT|`/post/{post_id}/comment/{comment_id}`|
-|Delete Post Comment|Post|DELETE|`/post/{post_id}/comment/{comment_id}`|
+|Get Comments with pagination|Post|GET|`/post/{post_id}/comment`|
+|Create Post Comment|Post|POST|`/post/{post_id}/comment`|
+|Update Post Comment|Post|PATCH|`/post/comment/{comment_id}`|
+|Delete Post Comment|Post|DELETE|`/post/comment/{comment_id}`|
 |Like Post|Post|POST|`/post/{post_id}/like`|
 |Upload Image|Image|POST|`/image/upload`|
 |Image Generation|Image|POST|`/image/generate`|
@@ -470,9 +475,9 @@ Below is the description for each model.
 
 **2. User**
 
-**2-1. Get User Profile**
+**2-1. Get My Profile**
 
-- Endpoint: **`/user/{user_id}/profile`**
+- Endpoint: **`/user/me`**
 - Request (`GET`)
     
     ```
@@ -484,22 +489,18 @@ Below is the description for each model.
         
         ```json
         {
-            "id": <user UID: Long>,
-            "userName": <user username: String>,
-            "bio": <user bio: String>,
-            "profileImage": <user profile image file url: String>,
-            "posts":[
-        	{
-        	    "thumbnail": <post image file url: String>
-        	}	
-            ]
+            "id": "string",
+            "email" : "string".
+            "username": "string",
+            "bio": "string",
+            "profile_image_url": "string",
         }
         ```
 
-**2-2. Edit User Profile**
+**2-2. Get User Profile**
 
-- Endpoint: **`/user/{user_id}/profile`**
-- Request (`POST`)
+- Endpoint: **`/user/{user_id}`**
+- Request (`GET`)
     
     ```
     {}
@@ -510,12 +511,46 @@ Below is the description for each model.
         
         ```json
         {
-            "message": "Edited user profile successfully"
+            "id": "string",
+            "email" : "string".
+            "username": "string",
+            "bio": "string",
+            "profile_image_url": "string",
+        }
+        ```
+
+**2-3. Edit User Profile**
+
+- Endpoint: **`/user/me`**
+- Request (`PATCH`)
+    
+    ```json
+    {
+           user_update : {
+                            "username": "string",
+                            "bio": "string",
+                            "profile_image_url": "string",
+                         },
+
+           file : <UploadFile>
+    }
+    ```
+    
+- Response
+    - Status: `200 OK`
+        
+        ```json
+        {
+            "id": "string",
+            "email" : "string".
+            "username": "string",
+            "bio": "string",
+            "profile_image_url": "string",
         }
         ```
         
 
-**2-3. Request Follow**
+**2-4. Request Follow**
 
 - Endpoint: **`/user/{user_id}/follow_request`**
 - Request (`POST`)
@@ -556,7 +591,7 @@ Below is the description for each model.
     }
     ```
 
-**2-4. Cancel Follow Request**
+**2-5. Cancel Follow Request**
 
 - Endpoint: **`/user/{user_id}/cancel_request`**
 - Request (`DELETE`)
@@ -590,7 +625,7 @@ Below is the description for each model.
     }
     ```
 
-**2-5. Accept Follow Request**
+**2-6. Accept Follow Request**
 
 - Endpoint: **`/user/{user_id}/cancel_request`**
 - Request (`POST`)
@@ -624,7 +659,7 @@ Below is the description for each model.
     }
     ```
 
- **2-6. Reject Follow Request**
+ **2-7. Reject Follow Request**
 
 - Endpoint: **`/user/{user_id}/reject_request`**
 - Request (`DELETE`)
@@ -658,7 +693,7 @@ Below is the description for each model.
     }
     ```  
 
-**2-7. Unfollow User**
+**2-8. Unfollow User**
 
 - Endpoint: **`/user/{user_id}/unfollow`**
 - Request (`DELETE`)
@@ -692,7 +727,7 @@ Below is the description for each model.
     }
     ```
 
- **2-8. Reject Follow**
+ **2-9. Reject Follow**
 
 - Endpoint: **`/user/{user_id}/reject_follow`**
 - Request (`DELETE`)
@@ -726,7 +761,7 @@ Below is the description for each model.
     }
     ```
 
-**2-9. Get Followers**
+**2-10. Get Followers**
 
 - Endpoint: **`/user/{user_id}/followers`**
 - Request (`GET`)
@@ -753,7 +788,7 @@ Below is the description for each model.
 	}
     ```
 
-**2-10. Get Followings**
+**2-11. Get Followings**
 
 - Endpoint: **`/user/{user_id}/followings`**
 - Request (`GET`)
@@ -783,9 +818,9 @@ Below is the description for each model.
         
 **3. Post**
 
-**3-1. Get Post**
+**3-1. Get Posts with pagination**
 
-- Endpoint: **`/post/{post_id}`**
+- Endpoint: **`/post`**
 - Request (`GET`)
     
     ```
