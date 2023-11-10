@@ -23,6 +23,7 @@
 | Rev 1.1 | 2023-10-22 | Fixed minor errors and typos |
 | Rev 1.2 | 2023-10-22 | Modified views and Android workflow |
 | Rev 1.3 | 2023-11-05 | Modified views and Android workflow |
+| Rev 1.4 | 2023-11-11 | Modified views and Updated User Stories |
 
 # 2. Project Abstract
  In May 2023, the camera app SNOW introduced an AI-driven profile photo feature and it surpassed 1.5 million users in just a month. Also, the rise of influencers who are uploading AI-generated content highlights the potential of this emerging trend. The method of self-expression has been constantly changing. Now, the digital age has encountered a new era of self-expression, the new trend with the use of AI-generated imagery on social platforms. These images, transcending the confines of reality, allow users to visualize any imagined environment or situation. 
