@@ -93,8 +93,7 @@ In the competitive landscape, our app, Spire, distinguishes itself both technica
 
 ## 5.2 User Stories
 ### 5.2.1 Authentication
-
-#### 1. **Register and Login with Email and Password**
+#### 5.2.1.1 **Register and Login with Email and Password**
 
 - User Story <br/>
 As a first-time user, I can register and log in through e-mail and password, so that I can now use Spire with my new account.
@@ -103,7 +102,8 @@ Given that the user is on the Spire login page,<br/>
 When the user selects "Sign up" and enters a valid email, password, and username,<br/>
 Then the user should be registered and logged into Spire with a new account.
 
-2. **Automatic Login**
+#### 5.2.1.2 **Automatic Login**
+
 - User Story <br/>
 As a convenience-loving user, I can login automatically, so that I don’t have to log in twice for a short period.
 - User Acceptance Criteria <br/>
@@ -111,7 +111,8 @@ Given that the user has previously logged into Spire,<br/>
 When the user opens the Spire app within a short period,<br/>
 Then the user should be automatically logged in without entering credentials.
 
-3. **Logging Out**
+#### 5.2.1.3 **Logging Out**
+
 - User Story <br/>
 As a security-conscious user, I can log out of my Spire account, so that I can ensure my account is secure when I'm not using the app.
 - User Acceptance Criteria <br/>
@@ -119,7 +120,8 @@ Given that the user is logged into Spire and is on the Spire search page,<br/>
 When the user selects the "Logout" option,<br/>
 Then the user should be logged out and redirected to the Spire login page.
 
-4. **Password Recovery**
+#### 5.2.1.4 **Password Recovery**
+
 - User Story <br/>
 As a recovering user, I can utilize a user-friendly password recovery option, ensuring that I can regain access to my account even if I forget my login details.
 - User Acceptance Criteria <br/>
@@ -129,7 +131,8 @@ Then the user should be able to reset their password and regain access to their 
 
 ### 5.2.2 User
 
-1. **Customize Profile**
+#### 5.2.2.1 **Customize Profile**
+
 - User Story <br/>
 As a personalized user, I can customize my profile and add a profile picture, so that I can personalize my presence on Spire.
 - User Acceptance Criteria <br/>
@@ -137,7 +140,8 @@ Given that the user is on their Spire profile page,<br/>
 When the user selects "Edit Profile" and makes changes,<br/>
 Then those changes should be saved and reflected on their public profile.
 
-2. **Search Users by Username**
+#### 5.2.2.2 **Search Users by Username**
+
 - User Story <br/>
 As a social user who wants to make a connection, I can search users by usernames, so that I can see their posts or follow them.
 - User Acceptance Criteria <br/>
@@ -145,7 +149,8 @@ Given that the user is on the Spire search page,<br/>
 When the user enters a username into the search bar,<br/>
 Then users matching the search query should be displayed.
 
-3. **Follow/Unfollow Users**
+#### 5.2.2.3 **Follow/Unfollow Users**
+
 - User Story <br/>
 As a selective user, I can follow or unfollow other users, so that I can curate my feed and see content from specific people.
 - User Acceptance Criteria <br/>
@@ -153,7 +158,8 @@ Given that the user is viewing another user's profile,<br/>
 When the user selects "Follow" or "Unfollow",<br/>
 Then the action should be completed, and the user’s feed should be updated accordingly.
 
-4. **Accept or Reject Follow Requests**
+#### 5.2.2.4 **Accept or Reject Follow Requests**
+
 - User Story <br/>
 As a privacy-conscious user, I can accept or reject other users' follow requests, so that I can control who gets to follow me and view my posts on Spire.
 - User Acceptance Criteria <br/>
@@ -163,7 +169,8 @@ Then the request should be processed accordingly, and the follower's list should
 
 ### 5.2.3 Post
 
-1. **Create and Share a New Post**
+#### 5.2.3.1 **Create and Share a New Post**
+
 - User Story <br/>
 As a sociable user, I can create a new post and share it with my friends, so that I can communicate and engage with others on Spire.
 - User Acceptance Criteria <br/>
@@ -171,7 +178,8 @@ Given that the user is on the post-write page,<br/>
 When they create a new post with the generated image and text content,<br/>
 Then the post should be visible to their friends or followers based on the selected privacy settings.
 
-2. **Delete or Edit Posts**
+#### 5.2.3.2 **Delete or Edit Posts**
+
 - User Story <br/>
 As a post-owning user, I can delete or edit my texts, so that I can have control over the content I share.
 - User Acceptance Criteria <br/>
@@ -179,7 +187,8 @@ Given that the user is viewing their post,<br/>
 When they select "Edit" or "Delete",<br/>
 Then the post should be either modified or removed from Spire.
 
-3. **Interact with Posts**
+#### 5.2.3.3 **Interact with Posts**
+
 - User Story <br/>
 As an interactive user, I can view and leave likes or comments on posts made by other users, so that I can interact with their content and show my appreciation or thoughts.
 - User Acceptance Criteria <br/>
@@ -189,7 +198,8 @@ Then their interaction should be recorded and displayed.
 
 ### 5.2.4 Image Generation
 
-1. **Recreate Images with Prompts**
+#### 5.2.4.1 **Recreate Images with Prompts**
+
 - User Story <br/>
 As a creative user, I can use prompts to recreate my original image, so that I can create unique and personalized visuals.
 - User Acceptance Criteria <br/>
@@ -197,7 +207,8 @@ Given that the user is in the image generation section of Spire,<br/>
 When they upload an image and apply a mask and a creative prompt,<br/>
 Then the image should be recreated according to the selected prompt.
 
-2. **Create New Images only from Prompts**
+#### 5.2.4.2 **Create New Images Only from Prompts**
+
 - User Story <br/>
 As an explorative user, I can write some text prompts to generate an image, so that I can create a creative image.
 - User Acceptance Criteria <br/>
@@ -205,7 +216,8 @@ Given that the user is creating a new image from a text prompt,<br/>
 When they write some text prompt,<br/>
 Then the image should be generated.
 
-3. **Access Image Recreation Instructions**
+#### 5.2.4.3 **Access Image Recreation Instructions**
+
 - User Story <br/>
 As a learning user, I can get aid instructions on image recreation within the app, so that I can generate images easily even if I am a beginner.
 - User Acceptance Criteria <br/>
@@ -215,7 +227,8 @@ Then instructional content should be available to guide them through the process
 
 ### 5.2.5 Feed
 
-1. **Refresh Feed**
+#### 5.2.5.1 **Refresh Feed**
+
 - User Story <br/>
 As a real-time user, I can refresh my feed anytime, so that I can get the latest updates and posts from my connections.
 - User Acceptance Criteria <br/>
@@ -223,7 +236,8 @@ Given that the user is viewing their Spire feed,<br/>
 When they pull to refresh,<br/>
 Then the feed should update to display the latest posts and interactions.
 
-2. **Browse Posts on Feed**
+#### 5.2.5.2 **Browse Posts on Feed**
+
 - User Story <br/>
 As a connected user, I can effortlessly browse various posts through the feed function, so that I can stay informed on the latest posts, likes, and comments within my network.
 - User Acceptance Criteria <br/>
@@ -233,7 +247,8 @@ Then the feed should auto-populate with new posts, likes, and comments.
 
 ### 5.2.6 Notification
 
-1. **Receive Notifications**
+#### 5.2.6.1 **Receive Notifications**
+
 - User Story <br/>
 As an alert user, I can receive notifications for post interactions and new connections, so that I can stay updated and engaged with Spire.
 - User Acceptance Criteria <br/>
@@ -243,7 +258,12 @@ Then all recent interactions and connection requests should be displayed.
 
 ## 5.3 User Acceptance Test
 
-
+We will use 5 following user stories and acceptance criteria for UAT:
+- [Register and Login with Email and Password](#5211-register-and-login-with-email-and-password)
+- [Search Users by Username](#5222-search-users-by-username)
+- [Interact with Posts](#5233-interact-with-posts)
+- [Recreate Images with Prompts](#5241-recreate-images-with-prompts)
+- [Create New Images Only from Prompts](#5242-create-new-images-only-from-prompts)
 
 # 6. Non-functional Requirements
 ||Requirement|Domain|Description|
