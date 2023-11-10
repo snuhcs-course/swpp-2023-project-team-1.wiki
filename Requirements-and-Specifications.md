@@ -10,6 +10,7 @@
 - [5. Functional Requirements](#5-functional-requirements)
   - [5.1 Use Cases](#51-use-cases)
   - [5.2 User Stories](#52-user-stories)
+  - [5.3 User Acceptance Test](#53-user-acceptance-test)
 - [6. Non-functional Requirements](#6-non-functional-requirements)
 - [7. User Interface Requirements](#7-user-interface-requirements)
   - [7.1 Workflow](#71-workflow)
@@ -93,7 +94,8 @@ In the competitive landscape, our app, Spire, distinguishes itself both technica
 ## 5.2 User Stories
 ### 5.2.1 Authentication
 
-1. **Register and Login with Email and Password**
+#### 1. **Register and Login with Email and Password**
+
 - User Story <br/>
 As a first-time user, I can register and log in through e-mail and password, so that I can now use Spire with my new account.
 - User Acceptance Criteria <br/>
@@ -192,16 +194,16 @@ Then their interaction should be recorded and displayed.
 As a creative user, I can use prompts to recreate my original image, so that I can create unique and personalized visuals.
 - User Acceptance Criteria <br/>
 Given that the user is in the image generation section of Spire,<br/>
-When they upload an image and apply a creative prompt,<br/>
+When they upload an image and apply a mask and a creative prompt,<br/>
 Then the image should be recreated according to the selected prompt.
 
-2. **Experiment with Recommendation Tags**
+2. **Create New Images only from Prompts**
 - User Story <br/>
-As an explorative user, I can experiment with different recommendation prompting tags provided by the app, so that I can discover various styles and effects for my image.
+As an explorative user, I can write some text prompts to generate an image, so that I can create a creative image.
 - User Acceptance Criteria <br/>
-Given that the user is recreating an image,<br/>
-When they get recommendation tags and click it,<br/>
-Then the prompt regarding those tags will be generated.
+Given that the user is creating a new image from a text prompt,<br/>
+When they write some text prompt,<br/>
+Then the image should be generated.
 
 3. **Access Image Recreation Instructions**
 - User Story <br/>
@@ -238,6 +240,9 @@ As an alert user, I can receive notifications for post interactions and new conn
 Given that the user has new interactions or connections on Spire,<br/>
 When they check their notifications tab,<br/>
 Then all recent interactions and connection requests should be displayed.
+
+## 5.3 User Acceptance Test
+
 
 
 # 6. Non-functional Requirements
