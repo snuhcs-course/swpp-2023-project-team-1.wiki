@@ -308,22 +308,22 @@ Then all recent interactions and connection requests should be displayed.
 
 ### 7.2.10 Prompt Dialog
 * Text to image generation from scratch
-* Does not select image
+* Does not select an image
 
-<img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/77e5d538-0d2b-416e-a613-c595df5da21f">
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/14998076/c5f62342-a95c-46f7-a83d-6b1345695014)
 
 ### 7.2.11 Mask & Edit
 * User can edit only part of the selected image via prompt
-* We will recommend some prompt, or the user can also type his prompt
 * User must draw a mask on the part of the image they want to edit
 * We are considering adding a feature that recommends a mask automatically
 
-### 7.2.12 Write Text
+### 7.2.12 Select an Image
 
 * Display the loading icon until image editing has been done on the server
-* Display edited image if done
+* Display edited image(s) if done, the user can view several pictures through a carousel view
+* User can compare the edited image(s) with the original one, select an image to upload and regenerate with the same mask and prompt
 * User can write text even image is still editing
-* User can download or set as a profile image without writing a post
+* User can download an image without writing a post
 
 <img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/e62d6a1e-0fc9-4919-90db-656f901b6660">
 
