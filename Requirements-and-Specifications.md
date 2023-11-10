@@ -310,7 +310,7 @@ Then all recent interactions and connection requests should be displayed.
 * Text to image generation from scratch
 * Does not select an image
 
-![image](https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/14998076/2dc75748-367b-495d-9295-65a62ad905de)
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/14998076/dbdddd80-1715-403b-a9f0-3a5d93c6ff77)
 
 ### 7.2.11 Mask & Edit
 * User can edit only part of the selected image via prompt
