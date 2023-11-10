@@ -141,25 +141,16 @@ Given that the user is on their Spire profile page,<br/>
 When the user selects "Edit Profile" and makes changes,<br/>
 Then those changes should be saved and reflected on their public profile.
 
-#### 5.2.2.2 **Search Users by Username**
+#### 5.2.2.2 **Search and Follow Users by Username**
 
 - User Story <br/>
 As a social user who wants to make a connection, I can search users by usernames, so that I can see their posts or follow them.
 - User Acceptance Criteria <br/>
 Given that the user is on the Spire search page,<br/>
 When the user enters a username into the search bar,<br/>
-Then users matching the search query should be displayed.
+Then users matching the search query should be displayed and the user can follow them.
 
-#### 5.2.2.3 **Follow/Unfollow Users**
-
-- User Story <br/>
-As a selective user, I can follow or unfollow other users, so that I can curate my feed and see content from specific people.
-- User Acceptance Criteria <br/>
-Given that the user is viewing another user's profile,<br/>
-When the user selects "Follow" or "Unfollow",<br/>
-Then the action should be completed, and the user’s feed should be updated accordingly.
-
-#### 5.2.2.4 **Accept or Reject Follow Requests**
+#### 5.2.2.3 **Accept or Reject Follow Requests**
 
 - User Story <br/>
 As a privacy-conscious user, I can accept or reject other users' follow requests, so that I can control who gets to follow me and view my posts on Spire.
@@ -261,7 +252,7 @@ Then all recent interactions and connection requests should be displayed.
 
 We will use 5 following user stories and acceptance criteria for UAT:
 - [Register and Login with Email and Password](#5211-register-and-login-with-email-and-password)
-- [Search Users by Username](#5222-search-users-by-username)
+- [Search and Follow Users by Username](#5222-search-and-follow-users-by-username)
 - [Interact with Posts](#5233-interact-with-posts)
 - [Recreate Images with Prompts](#5241-recreate-images-with-prompts)
 - [Create New Images Only from Prompts](#5242-create-new-images-only-from-prompts)
