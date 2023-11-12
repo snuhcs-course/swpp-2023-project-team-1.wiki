@@ -1330,8 +1330,18 @@ pytest
 ```
 ### 3.2 Acceptance Testing
 We will proceed acceptance testing for five key user stories as below.
-- As a first-time user, I can register and login through e-mail and password, so that I can now use Spire with my new account.
-- As a personalized user, I can customize my profile and add a profile picture, so that I can personalize my presence on Spire.
-- As a creative user, I can use prompts to recreate my original image, so that I can create unique and personalized visuals. 
-- As a sociable user, I can create a new post and share it with my friends, so that I can communicate and engage with others on Spire.
-- As an interactive user, I can view and leave likes or comments on posts made by other users, so that I can interact with their content and show my appreciation or thoughts.
+- Given that the user is on the Spire login page,
+When the user selects "Sign up" and enters a valid email, password, and username,
+Then the user should be registered and logged into Spire with a new account.
+- Given that the user is on the Spire search page,
+When the user enters a username into the search bar,
+Then users matching the search query should be displayed and the user can follow them.
+- Given that the user is viewing a post,
+When they select "Like" or "Comment",
+Then their interaction should be recorded and displayed.
+- Given that the user is in the image generation section of Spire,
+When they upload an image from gallery and apply a mask and a creative prompt,
+Then the image should be recreated according to the selected prompt.
+- Given that the user is creating a new image from a text prompt,
+When they write some text prompt,
+Then the image should be generated.
