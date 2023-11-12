@@ -141,14 +141,14 @@ Given that the user is on their Spire profile page,<br/>
 When the user selects "Edit Profile" and makes changes,<br/>
 Then those changes should be saved and reflected on their public profile.
 
-#### 5.2.2.2 **Search and Follow Users by Username**
+#### 5.2.2.2 **Search Users by Username and Follow User**
 
 - User Story <br/>
 As a social user who wants to make a connection, I can search users by usernames, so that I can see their posts or follow them.
 - User Acceptance Criteria <br/>
 Given that the user is on the Spire search page,<br/>
 When the user enters a username into the search bar,<br/>
-Then users matching the search query should be displayed and the user can follow them.
+Then users matching the search query should be displayed and the user can request follow via profile page.
 
 #### 5.2.2.3 **Accept or Reject Follow Requests**
 
@@ -252,7 +252,7 @@ Then all recent interactions and connection requests should be displayed.
 
 We will use 5 following user stories and acceptance criteria for UAT:
 - [Register and Login with Email and Password](#5211-register-and-login-with-email-and-password)
-- [Search and Follow Users by Username](#5222-search-and-follow-users-by-username)
+- [Search Users by Username and Follow User](#5222-search-users-by-username-and-follow-user)
 - [Interact with Posts](#5233-interact-with-posts)
 - [Recreate Images with Prompts](#5241-recreate-images-with-prompts)
 - [Create New Images Only from Prompts](#5242-create-new-images-only-from-prompts)
