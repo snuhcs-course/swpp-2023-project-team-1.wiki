@@ -196,7 +196,7 @@ Then their interaction should be recorded and displayed.
 As a creative user, I can use prompts to recreate my original image, so that I can create unique and personalized visuals.
 - User Acceptance Criteria <br/>
 Given that the user is in the image generation section of Spire,<br/>
-When they upload an image and apply a mask and a creative prompt,<br/>
+When they upload an image from gallery and apply a mask and a creative prompt,<br/>
 Then the image should be recreated according to the selected prompt.
 
 #### 5.2.4.2 **Create New Images Only from Prompts**
