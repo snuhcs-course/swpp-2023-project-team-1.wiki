@@ -512,7 +512,7 @@ Below is the description for each model.
         ```json
         {
             "id": "string",
-            "email" : "string".
+            "email" : "string",
             "username": "string",
             "bio": "string",
             "profile_image_url": "string",
