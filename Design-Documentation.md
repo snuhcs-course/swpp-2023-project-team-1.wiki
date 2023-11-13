@@ -451,7 +451,7 @@ Below is the description for each model.
     ```json
     {
         "email": "string",
-        "code": 000000
+        "code": 012345,
     }
     ```
     
