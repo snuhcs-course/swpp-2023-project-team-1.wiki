@@ -490,7 +490,7 @@ Below is the description for each model.
         ```json
         {
             "id": "string",
-            "email" : "string".
+            "email" : "string",
             "username": "string",
             "bio": "string",
             "profile_image_url": "string",
@@ -524,15 +524,15 @@ Below is the description for each model.
 - Endpoint: **`/user/me`**
 - Request (`PATCH`)
     
-    ```json
+    ```
     {
-           user_update : {
+           "user_update" : {
                             "username": "string",
                             "bio": "string",
                             "profile_image_url": "string",
                          },
 
-           file : <UploadFile>
+           "file" : <UploadFile>
     }
     ```
     
@@ -542,7 +542,7 @@ Below is the description for each model.
         ```json
         {
             "id": "string",
-            "email" : "string".
+            "email" : "string",
             "username": "string",
             "bio": "string",
             "profile_image_url": "string",
@@ -829,7 +829,7 @@ Below is the description for each model.
     
 - Status: `200 OK`
     
-    ```json
+    ```
     {
     	"content": "string",
         "post_image_url": "string",
