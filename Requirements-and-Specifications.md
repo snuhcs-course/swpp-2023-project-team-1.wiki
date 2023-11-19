@@ -24,6 +24,7 @@
 | Rev 1.2 | 2023-10-22 | Modified views and Android workflow |
 | Rev 1.3 | 2023-11-05 | Modified views and Android workflow |
 | Rev 1.4 | 2023-11-11 | Modified views and updated user stories |
+| Rev 1.5 | 2023-11-19 | Modified views |
 
 # 2. Project Abstract
  In May 2023, the camera app SNOW introduced an AI-driven profile photo feature and it surpassed 1.5 million users in just a month. Also, the rise of influencers who are uploading AI-generated content highlights the potential of this emerging trend. The method of self-expression has been constantly changing. Now, the digital age has encountered a new era of self-expression, the new trend with the use of AI-generated imagery on social platforms. These images, transcending the confines of reality, allow users to visualize any imagined environment or situation. 
@@ -273,7 +274,8 @@ We will use 5 following user stories and acceptance criteria for UAT:
 
 ## 7.2 Views
 
-<img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/b4752f7a-bd60-4e94-8079-37a338e162c1">
+<img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/1d94f042-57d3-4dca-b625-60a31e3324fb">
+
 
 
 ### 7.2.1 Initialize
@@ -293,7 +295,8 @@ We will use 5 following user stories and acceptance criteria for UAT:
 * If the register is completed, the user will log in automatically
 * User can update bio later
 
-<img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/b793ce69-0d49-4df5-8e20-e8835fcc352b">
+
+<img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/8c02a24f-2065-4583-bd1e-662cec168b2e">
 
 ### 7.2.4 Feed
 * List of posts
@@ -303,38 +306,45 @@ We will use 5 following user stories and acceptance criteria for UAT:
 * Includes writer's profile image, username, last updated time, text, image, likes and comments
 * User can like a post and leave a comment
 
+### 7.2.6 Bottom Sheet
+* Select how to create image for a new post
+* Pops up when the center button is clicked
+* Can choose to take a picture from camera, select image from gallery, or create a new image from scratch using prompt.
+
 <img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/b0a56841-f214-43ad-ab9d-3d6417fcf13d">
 
-### 7.2.6 Notifications
+### 7.2.7 Notifications
 * Include recent notifications
 * We will only send notifications about likes, comments, and friend-requests
 
-### 7.2.7 Search
+### 7.2.8 Search
 * Can search users
 * Initially, shows recent search results
 * Displays the users that contain the text in username when the user enters the text
 
 <img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/1e1384e6-0f82-4ab9-b6ec-cf24b9eb2105">
 
-### 7.2.8 Select Image
+### 7.2.9 Select Image
 * Image-creating process
 * User may select only one image
+* Should be cropped into square afterwards
 
-### 7.2.9 Camera
+### 7.2.10 Camera
 * User may take only one photo
+* Should be cropped into square afterwards
 
-### 7.2.10 Prompt Dialog
+### 7.2.11 Prompt Dialog
 * Text to image generation from scratch
 * Does not select an image
 
-<img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/14998076/70f2c587-1e6c-4657-b369-e3106f583697">
+<img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/64c5a6d9-835b-4bfb-8658-c74251926a26">
 
-### 7.2.11 Mask & Edit
+### 7.2.12 Mask & Edit
 * User can edit only part of the selected image via prompt
 * User must draw a mask on the part of the image they want to edit
 * We are considering adding a feature that recommends a mask automatically
 
-### 7.2.12 Select an Image
+### 7.2.13 Select an Image
 
 * Display the loading icon until image editing has been done on the server
 * Display edited image(s) if done, the user can view several pictures through a carousel view
@@ -344,7 +354,7 @@ We will use 5 following user stories and acceptance criteria for UAT:
 
 <img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/e62d6a1e-0fc9-4919-90db-656f901b6660">
 
-### 7.2.13 Profile
+### 7.2.14 Profile
 
 * Show username, profile image, posts
 * Show the number of friends and [edit profile](#7212-edit-profile) menu if the profile is mine
@@ -352,17 +362,17 @@ We will use 5 following user stories and acceptance criteria for UAT:
 
 <img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/d1658d33-6278-4d7a-bbaf-daac8f0981b5">
 
-### 7.2.12 Edit Profile
+### 7.2.15 Edit Profile
 
 * User may upload a new profile image, edited image is of course possible
 * User can change the password, set a new username, or write a bio
 * User can log out from Spire
 
-### 7.2.13 Followers
+### 7.2.16 Followers
 
 * User can browse through their followers
 * User can accept or deny the following requests
 
-### 7.2.14 Followings
+### 7.2.17 Followings
 
 * User can browse through their following users
