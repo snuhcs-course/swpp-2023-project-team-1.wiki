@@ -33,6 +33,7 @@
 | Rev 1.4 | 2023-11-05 | Updated Android class diagram |
 | Rev 1.4.1 | 2023-11-05 | Updated Android implementation details |
 | Rev 1.5 | 2023-11-19 | Updated Follow APIs details and implemented notification API |
+| Rev 1.5.1 | 2023-11-19 | Updated Password APIs |
 
 # 2. System Design
 ## 2.1 System Architecture
@@ -121,10 +122,11 @@ Below is the description for each model.
 |Token Verification|Auth|POST|`/auth/verify`|
 |Token Refresh|Auth|POST|`/auth/refresh`|
 |Logout|Auth|GET|`/auth/logout`|
-|Find Password|Auth|POST|`/auth/findpw`|
 |Unregister|Auth|POST|`/auth/unregister`|
 |Send Code Email|Auth|POST|`/auth/email`|
 |Code Verification|Auth|POST|`/auth/verify/code`|
+|Password Verification|Auth|POST|`/auth/verify/password`|
+|Change Password|Auth|PATCH|`/auth/password`|
 |Get My Profile|User|GET|`/user/me`|
 |Get User Profile|User|GET|`/user/{user_id}`|
 |Edit My Profile|User|PATCH|`/user/me`|
@@ -346,38 +348,9 @@ Below is the description for each model.
             "message": "UNAUTHORIZED",
         }
         ```
-        
+       
 
-**1-7. Find Password**
-
-- Endpoint: **`/auth/findpw`**
-- Request (`POST`)
-    
-    ```json
-    {
-        "email": "string"
-    }
-    ```
-    
-- Response
-    - Status: `200 OK`
-        
-        ```json
-        {
-          "message" : "Logout Success"  
-        }
-        ```
-        
-    - Status: `404 Not Found`
-        
-        ```json
-        {
-            "error_code": 404,
-            "message": "USER__NOT_FOUND",
-        }
-        ```
-
-**1-8. Unregister**
+**1-7. Unregister**
 
 - Endpoint: **`/auth/unregister`**
 - Request (`DELETE`)
@@ -413,7 +386,7 @@ Below is the description for each model.
         }
         ```
 
-**1-9. Send Code Email**
+**1-8. Send Code Email**
 
 - Endpoint: **`/auth/email`**
 - Request (`POST`)
@@ -444,7 +417,7 @@ Below is the description for each model.
         }
         ```
 
-**1-10. Code Verification**
+**1-9. Code Verification**
 
 - Endpoint: **`/auth/verify/code`**
 - Request (`POST`)
@@ -471,6 +444,44 @@ Below is the description for each model.
         {
             "error_code": 404,
             "message": "CODE__NOT_FOUND",
+        }
+        ```
+**1-10. Password Verification**
+
+- Endpoint: **`/auth/verify/password?password={password}`**
+- Request (`POST`)
+    
+    
+- Response
+    - Status: `200 OK`
+        
+        ```json
+        {
+          "message" : "Password verified successfully"  
+        }
+        ```
+
+    - Status: `401 Unauthorized`
+        
+        ```json
+        {
+            "error_code": 401,
+            "message": "USER__PASSWORD_DOES_NOT_MATCH",
+        }
+        ```
+
+**1-11. Change Password**
+
+- Endpoint: **`/auth/verify/password?new_password={new_password}`**
+- Request (`PATCH`)
+    
+    
+- Response
+    - Status: `200 OK`
+        
+        ```json
+        {
+          "message" : "Password changed successfully"  
         }
         ```
 
@@ -1103,9 +1114,9 @@ Below is the description for each model.
         }
         ```
         
-**5. Search**
+**4. Search**
 
-**5-1. Search User**
+**4-1. Search User**
 
 - Endpoint: **`/search/user/{search_string}`**
 - Request (`GET`)
@@ -1135,9 +1146,9 @@ Below is the description for each model.
         ```
 
         
-**6. Notification**
+**5. Notification**
 
-**7-1. Get My Notifications**
+**5-1. Get My Notifications**
 
 - Endpoint: **`/notification/me`**
 - Request (GET)
