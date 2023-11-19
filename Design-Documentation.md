@@ -32,6 +32,7 @@
 | Rev 1.3 | 2023-11-05 | Updated implemented Follow & Search APIs details | 
 | Rev 1.4 | 2023-11-05 | Updated Android class diagram |
 | Rev 1.4.1 | 2023-11-05 | Updated Android implementation details |
+| Rev 1.5 | 2023-11-19 | Updated Follow APIs details and implemented notification API |
 
 # 2. System Design
 ## 2.1 System Architecture
@@ -133,6 +134,7 @@ Below is the description for each model.
 |Reject Follow Request|User|POST|`/user/{user_id}/reject_request`|
 |Unfollow User|User|DELETE|`/user/{user_id}/unfollow`|
 |Reject Follow|User|DELETE|`/user/{user_id}/reject_follow`|
+|Get User Follow Info|User|GET|`/user/{user_id}/follow_info`|
 |Get Followers|User|GET|`/user/{user_id}/followers`|
 |Get Followings|User|GET|`/user/{user_id}/followings`|
 |Get Posts with pagination|Post|GET|`/post`|
@@ -150,8 +152,7 @@ Below is the description for each model.
 |Upload Image|Image|POST|`/image/upload`|
 |Image Generation|Image|POST|`/image/generate`|
 |Search User|Search|GET|`/search/user/{search_string}`|
-|Get All Feeds|Feed|GET|`/feed`|
-|Get Alerts|Alert|GET|`/alert`|
+|Get My Notifications|Notification|GET|`/notification/me`|
 
 **1. Auth**
 
@@ -761,7 +762,28 @@ Below is the description for each model.
     }
     ```
 
-**2-10. Get Followers**
+**2-10. Get User Follow Info**
+
+- Endpoint: **`/user/{user_id}/follow_info`**
+- Request (`GET`)
+    
+    ```
+    {}
+    ```
+    
+- Response
+    - Status: `200 OK`
+    
+    ```json
+    {
+        "follower_cnt": int,
+        "following_cnt": int,
+        "follower_status": int,
+        "following_status": int
+    }
+    ```
+
+**2-11. Get Followers**
 
 - Endpoint: **`/user/{user_id}/followers`**
 - Request (`GET`)
@@ -781,14 +803,16 @@ Below is the description for each model.
 	      "email": "string",
 	      "id": "string",
 	      "username": "string",
-	      "profile_image_url": "string"
+	      "profile_image_url": "string",
+              "is_follower": bool, 
+              "is_following": bool
 	    }
 	  ],
 	  "next_cursor": 0
 	}
     ```
 
-**2-11. Get Followings**
+**2-12. Get Followings**
 
 - Endpoint: **`/user/{user_id}/followings`**
 - Request (`GET`)
@@ -809,6 +833,8 @@ Below is the description for each model.
 	      "id": "string",
 	      "username": "string",
 	      "profile_image_url": "string"
+              "is_follower": bool, 
+              "is_following": bool
 	    }
 	  ],
 	  "next_cursor": 0
@@ -1108,48 +1134,12 @@ Below is the description for each model.
 		}
         ```
 
-
-**6. Feed**
-
-**6-1. Get All Feeds**
-
-- Endpoint: **`/feed`**
-- Request (`GET`)
-    
-    ```
-    {}
-    ```
-    
-- Response
-    - Status: `200 OK`
         
-        ```json
-        {
-            "content": [
-                {
-        	    "id": <post UID: Long>,
-        	    "user":{
-        		       "userId": <user UID: Long>,
-        		       "userName": <user id: String>,
-        		       "profileImage": <user image file url: String>			
-        	    },
-        	    "image": <user image file url: String>,
-        	    "createdAt": <created datetime: TimeStamp>,
-        	    "modifiedAt": <modified datetime: TimeStamp>,
-        	    "likes": <post likes: Int>,
-        	    "comments": <post comments count: Int>
-        	},
-        	...
-            ]
-        }
-        ```
-        
+**6. Notification**
 
-**7. Alert**
+**7-1. Get My Notifications**
 
-**7-1. Get Alerts**
-
-- Endpoint: **`/alert`**
+- Endpoint: **`/notification/me`**
 - Request (GET)
     
     ```json
@@ -1161,17 +1151,30 @@ Below is the description for each model.
         
         ```json
         {
-            "alerts": [
-        	{
-        	    "id": <alert UID: Long>,
-        	    "title": <alert title: String>,
-        	    "content": <alert content: String>,
-        	    "thumbnail": <alert thumbnail file url: String>
-        	    "createdAt": <alert datetime: TimeStamp>,
-        	    "type": <alert type: String>
-        	},
-        	...
-            ]
+            "total": 0,
+            "items": [
+                {
+                    "notification_type": "GENERAL",
+                    "read_at": "2023-11-19T13:14:07.939Z",
+                    "id": "string",
+                    "created_at": "2023-11-19T13:14:07.939Z",
+                    "updated_at": "2023-11-19T13:14:07.939Z",
+                    "sender_id": "string",
+                    "sender": {
+                        "id": "string",
+                        "username": "string",
+                        "profile_image_url": "string"
+                    },
+                    "recipient_id": "string",
+                    "recipient": {
+                        "id": "string",
+                        "username": "string",
+                        "profile_image_url": "string"
+                    },
+                    "post_id": "string"
+                }
+            ],
+            "next_cursor": 0
         }
         ```
 
