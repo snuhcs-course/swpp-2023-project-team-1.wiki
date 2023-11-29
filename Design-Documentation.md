@@ -1273,26 +1273,40 @@ OpenSeeD is a panoptic segmentation model that generates masks for each instance
 
 https://github.com/IDEA-Research/OpenSeeD
 
-### 3. Testing Plan (starting from Iteration 3)
+### 3. Testing
 * * *
-### 3.1 Unit and Integration Testing
+### 3.1 Development Testing
+Frontend focuses on UI and Backend focuses on main logics
+
 #### 3.1.1 Frontend Testing
 
-- Use the [Android test class](https://developer.android.com/studio/test/test-in-android-studio)
+- Setup the Testing Environment:
 
-- Create unit tests in `test` package and instrumented tests in `androidTest` package
+  - Use [Espresso](https://developer.android.com/training/testing/espresso?hl=ko) for UI testing
 
-- Run tests on multiple devices
+  - Add gradle dependencies as below
 
-- Example of unit tests
+```bash
+testImplementation 'junit:junit:4.13.2'
+testImplementation "org.mockito:mockito-core:5.5.0"
+testImplementation "androidx.arch.core:core-testing:2.2.0"
+androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+androidTestImplementation 'androidx.test.espresso:espresso-intents:3.5.1'
+androidTestImplementation platform('androidx.compose:compose-bom:2023.03.00')
+androidTestImplementation 'androidx.compose.ui:ui-test-junit4'
+debugImplementation 'androidx.compose.ui:ui-tooling'
+debugImplementation 'androidx.compose.ui:ui-test-manifest'
+```
+- Running Test
 
-  - Login: incorrect password, email not found, etc.
+  - Run 'Tests in 'com.project.spire''
 
-  - Register: incorrect email format, incorrect password format, etc.
+- Testing Result
 
-  - Create post: no mask drawn, no prompt, exit while running model inference, etc.
 
-#### 3.1.2 Backend Testing Plan (FastAPI)
+
+#### 3.1.2 Backend Testing (FastAPI)
 - Setup the Testing Environment:
 
   - Should install pytest, pytest-asyncio, pytest-cov packages
