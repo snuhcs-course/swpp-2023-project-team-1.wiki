@@ -1294,6 +1294,7 @@ https://github.com/IDEA-Research/OpenSeeD
 
 #### 3.1.2 Backend Testing Plan (FastAPI)
 - Setup the Testing Environment:
+Should install pytest, pytest-asyncio, pytest-cov packages
 ```bash
 poetry install
 ```
