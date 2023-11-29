@@ -34,6 +34,7 @@
 | Rev 1.4.1 | 2023-11-05 | Updated Android implementation details |
 | Rev 1.5 | 2023-11-19 | Updated Follow APIs details and implemented notification API |
 | Rev 1.5.1 | 2023-11-19 | Updated Password APIs |
+| Rev 1.6 | 2023-11-29 | Updated Backend Testing result |
 
 # 2. System Design
 ## 2.1 System Architecture
@@ -1294,7 +1295,7 @@ https://github.com/IDEA-Research/OpenSeeD
 #### 3.1.2 Backend Testing Plan (FastAPI)
 - Setup the Testing Environment:
 ```bash
-pip install pytest httpx
+poetry install
 ```
 - Organize Our Project Structure:
 ```bash
@@ -1307,33 +1308,95 @@ pip install pytest httpx
       |-- __init__.py
       |-- test_main.py # Test code
 ```
-- Writing a Simple FastAPI Application:
-```bash
-from fastapi import FastAPI
 
-app = FastAPI()
-
-@app.get("/hello")
-async def read_hello():
-    return {"message": "Hello, world!"}
-```
-- Writing Test Code
-```bash
-import httpx
-from fastapi.testclient import TestClient
-from main import app
-
-client = TestClient(app)
-
-def test_read_hello():
-    response = client.get("/hello")
-    assert response.status_code == 200
-    assert response.json() == {"message": "Hello, world!"}
-```
 - Running Test
 ```bash
-pytest
+pytest --cov-report term-missing --cov  
 ```
+- Testing Result
+Achieved 89% coverage
+
+```bash
+---------- coverage: platform darwin, python 3.11.6-final-0 ----------
+Name                                        Stmts   Miss  Cover   Missing
+-------------------------------------------------------------------------
+app/__init__.py                                 0      0   100%
+app/api/api.py                                 19      0   100%
+app/api/routers/auth.py                        70      8    89%   96-100, 156, 172-175, 191
+app/api/routers/image.py                       27      8    70%   34-39, 55-62, 70-72
+app/api/routers/notification.py                27      0   100%
+app/api/routers/post.py                       103      1    99%   287
+app/api/routers/search.py                      16      0   100%
+app/api/routers/user.py                        90      6    93%   42, 66-71, 86
+app/core/__init__.py                            0      0   100%
+app/core/config.py                             58      3    95%   73, 80, 117
+app/core/conn.py                               20     10    50%   11-12, 15-18, 21-24
+app/core/exceptions/__init__.py                 5      0   100%
+app/core/exceptions/base.py                    36      0   100%
+app/core/exceptions/code.py                     9      0   100%
+app/core/exceptions/notification.py             5      0   100%
+app/core/exceptions/post.py                    17      0   100%
+app/core/exceptions/token.py                    9      0   100%
+app/core/exceptions/user.py                    37      0   100%
+app/core/fastapi/__init__.py                    0      0   100%
+app/core/fastapi/dependency/__init__.py         2      0   100%
+app/core/fastapi/dependency/permission.py      28      1    96%   14
+app/core/fastapi/middleware/__init__.py         2      0   100%
+app/core/fastapi/middleware/auth.py            38     11    71%   24-26, 29, 37-42, 44
+app/core/fastapi/schema/__init__.py             0      0   100%
+app/core/fastapi/schema/current_user.py         6      0   100%
+app/main.py                                    46     14    70%   32-36, 43-47, 54-60
+app/models/__init__.py                          8      0   100%
+app/models/base.py                              9      0   100%
+app/models/code.py                             11      0   100%
+app/models/guid.py                             27      5    81%   18, 26-29, 36
+app/models/notification.py                     18      0   100%
+app/models/post.py                             58      0   100%
+app/models/timestamp_mixin.py                  12      0   100%
+app/models/user.py                             35      1    97%   13
+app/repository/__init__.py                      0      0   100%
+app/repository/code.py                         15      3    80%   16-18, 29
+app/repository/comment.py                      68     17    75%   67, 83, 88-133, 140, 147-148, 155, 165, 183-185, 190-195
+app/repository/notification.py                 51      7    86%   13, 58, 81-82, 93, 107, 118
+app/repository/post.py                         95     18    81%   12, 17, 142, 153, 161, 168-169, 176-177, 183, 191, 241, 251, 265-267, 272-277
+app/repository/user.py                        161     14    91%   28, 37, 61, 72-74, 81, 120, 128, 138, 183, 191, 200, 216-218
+app/schemas/__init__.py                         7      0   100%
+app/schemas/auth.py                            12      0   100%
+app/schemas/code.py                             4      0   100%
+app/schemas/image.py                           12      0   100%
+app/schemas/jwt.py                              4      0   100%
+app/schemas/notification.py                    39      0   100%
+app/schemas/post.py                            74      0   100%
+app/schemas/user.py                            49      0   100%
+app/services/__init__.py                        0      0   100%
+app/services/auth_service.py                   98     43    56%   36-57, 65-82, 87-92, 97-102, 107-108, 116-117, 175-180, 191-198
+app/services/code_service.py                   40     21    48%   17-36, 45-59
+app/services/image_service.py                  43     30    30%   13-25, 36-59, 68-106
+app/services/jwt_service.py                    16      3    81%   18-19, 24
+app/services/notification_service.py           52     16    69%   25-26, 49-50, 68-72, 80-84, 92-96
+app/services/post_service.py                  174     30    83%   36-37, 51-52, 71-72, 100-101, 125-126, 129, 145, 148, 160-161, 172-173, 194-195, 241-242, 249-250, 256-257, 263-264, 300-302
+app/services/user_service.py                  131     35    73%   24-32, 52, 59, 68-69, 76, 83-84, 97, 120, 134, 147-148, 156-159, 165-172, 188-190, 201-202
+app/session.py                                 31      1    97%   29
+app/utils/__init__.py                           0      0   100%
+app/utils/aws.py                               16      9    44%   19-35
+app/utils/code_helper.py                        5      0   100%
+app/utils/common.py                             9      0   100%
+app/utils/ecs_log.py                           18      0   100%
+app/utils/json_decoder.py                      27      5    81%   15-16, 35-37
+app/utils/pagination.py                         3      0   100%
+app/utils/password_helper.py                    9      0   100%
+app/utils/token_helper.py                      23      8    65%   28-31, 35-43
+app/utils/user.py                               4      0   100%
+tests/__init__.py                               0      0   100%
+tests/test_api.py                             802      0   100%
+tests/test_base64.py                            1      0   100%
+tests/test_schema.py                           36      0   100%
+-------------------------------------------------------------------------
+TOTAL                                        2977    328    89%
+
+=================================================== 78 passed, 12 warnings in 12.05s ===================================================
+```
+
 ### 3.2 Acceptance Testing
 We will proceed acceptance testing for five key user stories as below.
 - Given that the user is on the Spire login page,
