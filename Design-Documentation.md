@@ -35,6 +35,7 @@
 | Rev 1.5 | 2023-11-19 | Updated Follow APIs details and implemented notification API |
 | Rev 1.5.1 | 2023-11-19 | Updated Password APIs |
 | Rev 1.6 | 2023-11-29 | Updated Backend Testing result |
+| Rev 1.6.1 | 2023-11-29 | Updated Frontend Testing |
 
 # 2. System Design
 ## 2.1 System Architecture
