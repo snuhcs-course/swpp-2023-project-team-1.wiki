@@ -1195,7 +1195,7 @@ Below is the description for each model.
 |Name|Domain|Method|URL|
 |:---|:---|:---|:---|
 |Infer|stable_diffusion|POST|`/models/stable_diffusion/infer`|
-|Infer| grounded_sam |POST|`/models/grounded_sam/infer`|
+|Infer| grounded_sam |POST|`/models/open_seed/infer`|
 
 **1. Infer**
 
@@ -1266,11 +1266,11 @@ For text guidance image generation, with VAE in both end of architecture, in lat
 
 For image conditional text guidance image inpainting, we apply gaussian noise for masked region of input image and apply same schema as before.
 
-https://github.com/Stability-AI/generative-models
+https://huggingface.co/docs/diffusers/using-diffusers/sdxl
 
-Grounded-SAM is a panoptic segmentation model that generates masks for each instance in input image which user can further modify this to specify the desired region to edit.
+Open Seed is a panoptic segmentation model that generates masks for each instance in input image which user can further modify this to specify the desired region to edit.
 
-https://github.com/IDEA-Research/Grounded-Segment-Anything
+https://github.com/IDEA-Research/OpenSeeD
 
 ### 3. Testing Plan (starting from Iteration 3)
 * * *
