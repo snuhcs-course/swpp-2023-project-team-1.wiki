@@ -1294,7 +1294,9 @@ https://github.com/IDEA-Research/OpenSeeD
 
 #### 3.1.2 Backend Testing Plan (FastAPI)
 - Setup the Testing Environment:
-Should install pytest, pytest-asyncio, pytest-cov packages
+
+  - Should install pytest, pytest-asyncio, pytest-cov packages
+
 ```bash
 poetry install
 ```
@@ -1315,7 +1317,8 @@ poetry install
 pytest --cov-report term-missing --cov  
 ```
 - Testing Result
-Achieved 89% coverage
+
+  - Passed 78 tests and achieved 89% coverage
 
 ```bash
 ---------- coverage: platform darwin, python 3.11.6-final-0 ----------
