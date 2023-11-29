@@ -1237,9 +1237,9 @@ Below is the description for each model.
             "message": "INVALID ARGS",
         }
        ```
-**1-2. grounded_sam**
+**1-2. open_seed**
 
-- Endpoint: **`/models/grounded_sam/infer`**
+- Endpoint: **`/models/open_seed/infer`**
 - Request (`POST`)
     
     ```json
@@ -1253,19 +1253,11 @@ Below is the description for each model.
         
         ```json
         {
-            "OUTPUT IMAGES": ["string",...]
+            "OUTPUT_OVERALL_IMAGE": ["string"]
+            "OUTPUT_MASKS": ["string",...]
         }
         ```
         
-    - Status: `400 Bad Request`
-        
-        ```json
-        {
-            "error_code": 400,
-            "message": "INVALID ARGS",
-        }
-       ``` 
-
 ![pipeline](https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/125340163/9bd5d634-c047-46c4-9f1a-091ccd07fd3d)
 
 Above diagram demonstrates image generation framework used in our project. We utilizes SDXL models for text guidance image generation and image conditional text guidance image inpainting. This two pipeline both uses same 2 UNets with cross attention base model and refiner model. 
