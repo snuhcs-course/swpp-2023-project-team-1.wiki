@@ -1268,7 +1268,7 @@ For image conditional text guidance image inpainting, we apply gaussian noise fo
 
 https://huggingface.co/docs/diffusers/using-diffusers/sdxl
 
-Open Seed is a panoptic segmentation model that generates masks for each instance in input image which user can further modify this to specify the desired region to edit.
+OpenSeeD is a panoptic segmentation model that generates masks for each instance in input image which user can further modify this to specify the desired region to edit.
 
 https://github.com/IDEA-Research/OpenSeeD
 
