@@ -1194,8 +1194,8 @@ Below is the description for each model.
 #### 2.3.3.1 API
 |Name|Domain|Method|URL|
 |:---|:---|:---|:---|
-|Infer|stable_diffusion|POST|`/models/stable_diffusion/infer`|
-|Infer| grounded_sam |POST|`/models/open_seed/infer`|
+|Infer| stable_diffusion|POST|`/models/stable_diffusion/infer`|
+|Infer| open_seed |POST|`/models/open_seed/infer`|
 
 **1. Infer**
 
