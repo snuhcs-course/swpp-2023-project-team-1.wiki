@@ -337,12 +337,12 @@ We will use 5 following user stories and acceptance criteria for UAT:
 * Text to image generation from scratch
 * Does not select an image
 
-<img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/64c5a6d9-835b-4bfb-8658-c74251926a26">
+<img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/14998076/2d038862-d223-455e-b278-8ba541208275">
 
 ### 7.2.12 Mask & Edit
 * User can edit only part of the selected image via prompt
 * User must draw a mask on the part of the image they want to edit
-* We are considering adding a feature that recommends a mask automatically
+* User also can use auto-generated masks
 
 ### 7.2.13 Select an Image
 
