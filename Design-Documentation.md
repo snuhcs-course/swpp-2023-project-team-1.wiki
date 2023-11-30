@@ -869,7 +869,7 @@ Below is the description for each model.
     
 - Status: `200 OK`
     
-    ```
+    ```json
     {
        "total": 0,
        "items": [
@@ -894,27 +894,19 @@ Below is the description for each model.
       "next_cursor": 0
     }
     ```
-
-    - Status: `404 Not Found`   
-        ```json
-        {
-            "error_code": 404,
-            "message": "POST__NOT_FOUND"
-        }
-        ```
 
 **3-2. Get My Posts with pagination**
 
 - Endpoint: **`/post/me`**
 - Request (`GET`)
     
-    ```
+    ```json
     {}
     ```
     
 - Status: `200 OK`
     
-    ```
+    ```json
     {
        "total": 0,
        "items": [
@@ -939,27 +931,19 @@ Below is the description for each model.
       "next_cursor": 0
     }
     ```
-
-    - Status: `404 Not Found`   
-        ```json
-        {
-            "error_code": 404,
-            "message": "POST__NOT_FOUND"
-        }
-        ```
 
 **3-3. Get Other User Posts with pagination**
 
 - Endpoint: **`/post/{user_id}`**
 - Request (`GET`)
     
-    ```
+    ```json
     {}
     ```
     
 - Status: `200 OK`
     
-    ```
+    ```json
     {
        "total": 0,
        "items": [
@@ -984,14 +968,6 @@ Below is the description for each model.
       "next_cursor": 0
     }
     ```
-
-    - Status: `404 Not Found`   
-        ```json
-        {
-            "error_code": 404,
-            "message": "POST__NOT_FOUND"
-        }
-        ```
 
 **3-4. Create Post**
 
@@ -1041,8 +1017,7 @@ Below is the description for each model.
 - Request (`GET`)
     
     ```json
-    {
-    }
+    {}
     ```
     
 - Response
@@ -1138,8 +1113,7 @@ Below is the description for each model.
 - Request (`GET`)
     
     ```json
-    {
-    }
+    {}
     ```
     
 - Response
