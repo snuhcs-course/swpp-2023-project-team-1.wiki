@@ -863,7 +863,7 @@ Below is the description for each model.
 - Endpoint: **`/post`**
 - Request (`GET`)
     
-    ```
+    ```json
     {}
     ```
     
