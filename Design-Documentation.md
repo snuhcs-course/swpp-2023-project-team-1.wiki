@@ -871,23 +871,27 @@ Below is the description for each model.
     
     ```
     {
-    	"content": "string",
-        "post_image_url": "string",
-        "created_at": "2023-10-14T14:46:06.129048Z",
-        "updated_at": "2023-10-14T14:46:06.129048Z",
-
-
-    	"likes": <number of likes: Integer>,
-    	"comments":[
-    	    {
-    	        "userId": <user UID: Long>,
-    	        "userName": <user id: String>,
-    	        "profileImage": <user image file url: String>,
-    	        "createdAt": <created datetime: TimeStamp>,
-    	        "modifiedAt": <modified datetime: TimeStamp>,
-    	        "content": <comment content: String>*
-    	    },	...
-    	]
+       "total": 0,
+       "items": [
+                  {
+                     "content": "string",
+                     "image_url": "string",
+                     "origin_image_url": "string",
+                     "mask_image_url": "string",
+                     "id": "string",
+                     "created_at": "2023-11-30T07:03:10.040Z",
+                     "updated_at": "2023-11-30T07:03:10.040Z",
+                     "user": {
+                               "id": "string",
+                               "username": "string",
+                               "profile_image_url": "string"
+                             },
+                    "like_cnt": 0,
+                    "comment_cnt": 0,
+                    "is_liked": -1
+                  }
+               ],
+      "next_cursor": 0
     }
     ```
 
@@ -899,15 +903,112 @@ Below is the description for each model.
         }
         ```
 
-**3-2. Create Post**
+**3-2. Get My Posts with pagination**
+
+- Endpoint: **`/post/me`**
+- Request (`GET`)
+    
+    ```
+    {}
+    ```
+    
+- Status: `200 OK`
+    
+    ```
+    {
+       "total": 0,
+       "items": [
+                  {
+                     "content": "string",
+                     "image_url": "string",
+                     "origin_image_url": "string",
+                     "mask_image_url": "string",
+                     "id": "string",
+                     "created_at": "2023-11-30T07:03:10.040Z",
+                     "updated_at": "2023-11-30T07:03:10.040Z",
+                     "user": {
+                               "id": "string",
+                               "username": "string",
+                               "profile_image_url": "string"
+                             },
+                    "like_cnt": 0,
+                    "comment_cnt": 0,
+                    "is_liked": -1
+                  }
+               ],
+      "next_cursor": 0
+    }
+    ```
+
+    - Status: `404 Not Found`   
+        ```json
+        {
+            "error_code": 404,
+            "message": "POST__NOT_FOUND"
+        }
+        ```
+
+**3-3. Get Other User Posts with pagination**
+
+- Endpoint: **`/post/{user_id}`**
+- Request (`GET`)
+    
+    ```
+    {}
+    ```
+    
+- Status: `200 OK`
+    
+    ```
+    {
+       "total": 0,
+       "items": [
+                  {
+                     "content": "string",
+                     "image_url": "string",
+                     "origin_image_url": "string",
+                     "mask_image_url": "string",
+                     "id": "string",
+                     "created_at": "2023-11-30T07:03:10.040Z",
+                     "updated_at": "2023-11-30T07:03:10.040Z",
+                     "user": {
+                               "id": "string",
+                               "username": "string",
+                               "profile_image_url": "string"
+                             },
+                    "like_cnt": 0,
+                    "comment_cnt": 0,
+                    "is_liked": -1
+                  }
+               ],
+      "next_cursor": 0
+    }
+    ```
+
+    - Status: `404 Not Found`   
+        ```json
+        {
+            "error_code": 404,
+            "message": "POST__NOT_FOUND"
+        }
+        ```
+
+**3-4. Create Post**
 
 - Endpoint: **`/post`**
 - Request (`POST`)
     
     ```json
     {
-    	"image": "string"
-    	"content": "string"
+       "post": {
+                 "content": "string"
+               },
+       "image": {
+                 "modified_image": "string",
+                 "origin_image": "string",
+                 "mask_image": "string",
+                 "prompt": "string"
+                }
     }
     ```
     
@@ -916,31 +1017,96 @@ Below is the description for each model.
     
     ```json
     {
-        "post_id" : post.id
+       "content": "string",
+       "image_url": "string",
+       "origin_image_url": "string",
+       "mask_image_url": "string",
+       "id": "string",
+       "created_at": "2023-11-30T07:12:04.091Z",
+       "updated_at": "2023-11-30T07:12:04.091Z",
+       "user": {
+                 "id": "string",
+                 "username": "string",
+                 "profile_image_url": "string"
+               },
+       "like_cnt": 0,
+       "comment_cnt": 0,
+       "is_liked": -1
+    }
+    ```
+
+**3-5. Get Post**
+
+- Endpoint: **`/post/{post_id}`**
+- Request (`GET`)
+    
+    ```json
+    {
     }
     ```
     
+- Response
+    - Status: `200 OK`
+    
+    ```json
+    {
+       "content": "string",
+       "image_url": "string",
+       "origin_image_url": "string",
+       "mask_image_url": "string",
+       "id": "string",
+       "created_at": "2023-11-30T07:12:04.091Z",
+       "updated_at": "2023-11-30T07:12:04.091Z",
+       "user": {
+                 "id": "string",
+                 "username": "string",
+                 "profile_image_url": "string"
+               },
+       "like_cnt": 0,
+       "comment_cnt": 0,
+       "is_liked": -1
+    }
+    ```
 
-**3-3. Modify Post Text**
+**3-6. Update Post Content**
 
 - Endpoint: **`/post/{post_id}`**
-- Request (`PUT`)
+- Request (`PATCH`)
     
     ```json
-    {
-    	"content": <post content: String>
-    }
+       {
+           "content": "string",
+           "image_url": "string",
+           "origin_image_url": "string",
+           "mask_image_url": "string"
+       }
     ```
     
 - Response
     - Status: `200 OK`
     
     ```json
-    {}
+    {
+       "content": "string",
+       "image_url": "string",
+       "origin_image_url": "string",
+       "mask_image_url": "string",
+       "id": "string",
+       "created_at": "2023-11-30T07:12:04.091Z",
+       "updated_at": "2023-11-30T07:12:04.091Z",
+       "user": {
+                 "id": "string",
+                 "username": "string",
+                 "profile_image_url": "string"
+               },
+       "like_cnt": 0,
+       "comment_cnt": 0,
+       "is_liked": -1
+    }
     ```
     
 
-**3-4. Delete Post**
+**3-7. Delete Post**
 
 - Endpoint: **`/post/{post_id}`**
 - Request (`DELETE`)
@@ -966,7 +1132,43 @@ Below is the description for each model.
         }  
         ```  
 
-**3-5. Write comment**
+**3-8. Get Comments with pagination**
+
+- Endpoint: **`/post/{post_id}/comment`**
+- Request (`GET`)
+    
+    ```json
+    {
+    }
+    ```
+    
+- Response
+    - Status: `200 OK`
+        
+        ```json
+        {
+           "total": 0,
+           "items": [
+                      {
+                        "post_id": "string",
+                        "content": "string",
+                        "id": "string",
+                        "created_at": "2023-11-30T07:19:50.995Z",
+                        "updated_at": "2023-11-30T07:19:50.995Z",
+                        "user": {
+                                  "id": "string",
+                                  "username": "string",
+                                  "profile_image_url": "string"
+                                },
+                        "like_cnt": 0,
+                        "is_liked": -1
+                      }
+                    ],
+          "next_cursor": 0
+        }
+        ```
+
+**3-9. Create Post Comment**
 
 - Endpoint: **`/post/{post_id}/comment`**
 - Request (`POST`)
@@ -982,20 +1184,29 @@ Below is the description for each model.
         
         ```json
         {
-            "comment_id" : comment.id
+           "post_id": "string",
+           "content": "string",
+           "id": "string",
+           "created_at": "2023-11-30T07:19:50.995Z",
+           "updated_at": "2023-11-30T07:19:50.995Z",
+           "user": {
+                      "id": "string",
+                      "username": "string",
+                      "profile_image_url": "string"
+                   },
+           "like_cnt": 0,
+           "is_liked": -1
         }
-        ```
+        ```      
 
-        
+**3-10. Update Post Comment**
 
-**3-6.Modify Comment**
-
-- Endpoint: **`/post/{post_id}/comment/{comment_id}`**
-- Request (`PUT`)
+- Endpoint: **`/post/comment/{comment_id}`**
+- Request (`PATCH`)
     
     ```json
     {
-    	"content": <comment content: String>
+       "content": "string"
     }
     ```
     
@@ -1003,62 +1214,26 @@ Below is the description for each model.
     - Status: `200 OK`
         
         ```json
-        {}
-        ```
-        
-    - Status: `400 Bad Request`
-        
-        ```json
         {
-            "errorCode": 400,
-            "errorMessage": "BAD_REQUEST",
-            "detail": "Bad request format"
+           "post_id": "string",
+           "content": "string",
+           "id": "string",
+           "created_at": "2023-11-30T07:19:50.995Z",
+           "updated_at": "2023-11-30T07:19:50.995Z",
+           "user": {
+                      "id": "string",
+                      "username": "string",
+                      "profile_image_url": "string"
+                   },
+           "like_cnt": 0,
+           "is_liked": -1
         }
-        ```
-        
-    - Status: `401 Unauthorized`
-        
-        ```json
-        {
-            "errorCode": 401,
-            "errorMessage": "INVALID_TOKEN",
-            "detail": "Missing or invalid authentication token"
-        }
-        ```
-        
-    - Status: `403 Forbidden`
-        
-        ```json
-        {
-            "errorCode": 403,
-            "errorMessage": "COMMENT_NOT_WRITTEN_BY_USER",
-            "detail": "You did not write this comment"
-        }
-        ```
-        
-    - Status: `404 Not Found`
-        
-        ```json
-        {
-            "errorCode": 404,
-            "errorMessage": "POST_NOT_FOUND",
-            "detail": "Post with id <postId> does not exist"
-        }
-        ```
-        
-        ```json
-        {
-            "errorCode": 404,
-            "errorMessage": "COMMENT_NOT_FOUND",
-            "detail": "Comment with id <commentId> does not exist"
-        }
-        ```
-        
+        ```   
 
-**3-7. Delete Comment**
+**3-11. Delete Post Comment**
 
-- Endpoint: **`/post/{post_id}/comment/{comment_id}`**
-- Request (`DELETE`)
+- Endpoint: **`/post/comment/{comment_id}`**
+- Request(`DELETE`)
     
     ```json
     {}
@@ -1066,35 +1241,16 @@ Below is the description for each model.
     
 - Response
     - Status: `200 OK`
-        
         ```json
         {
-            "message": "Comment {comment_id} deleted successfully"
+              "message": "Comment {comment_id} deleted successfully"
         }
         ```
-        
-    - Status: `403 Forbidden`
-        
-        ```json
-        {
-            "error_code": 403,
-            "message": "COMMENT__NOT_WRITTEN_BY_USER"
-        }
-        ```
-        
-    - Status: `404 Not Found`   
-        ```json
-        {
-            "error_code": 404,
-            "message": "COMMENT__NOT_FOUND"
-        }
-        ```
-        
 
-**3-8. Like Post**
+**3-12. Like Post **
 
 - Endpoint: **`/post/{post_id}/like`**
-- Request(POST)
+- Request(`POST`)
     
     ```json
     {}
@@ -1104,19 +1260,37 @@ Below is the description for each model.
     - Status: `200 OK`
         ```json
         {
-            "message": "User {post_like.user_id} toggled like Post {post_like.post_id} successfully"
+           "is_liked": 1,
+           "user_id": "string",
+           "created_at": "2023-11-30T07:31:44.298952+00:00",
+           "id": "string",
+           "post_id": "string",
+           "updated_at": "2023-11-30T07:31:44.298952+00:00"
         }
-        ```
-        
-    - Status: `404 Not Found`
-        
+        ```   
+
+**3-13. Like Comment **
+
+- Endpoint: **`/post/comment/{comment_id}/like`**
+- Request(`POST`)
+    
+    ```json
+    {}
+    ```
+    
+- Response
+    - Status: `200 OK`
         ```json
         {
-            "error_code" = "404",
-            "message" = "POST__NOT_FOUND"
+           "is_liked": 1,
+           "user_id": "string",
+           "created_at": "2023-11-30T07:31:44.298952+00:00",
+           "id": "string",
+           "comment_id": "string",
+           "updated_at": "2023-11-30T07:31:44.298952+00:00"
         }
-        ```
-        
+        ```  
+
 **4. Search**
 
 **4-1. Search User**
