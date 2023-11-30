@@ -153,6 +153,7 @@ Below is the description for each model.
 |Update Post Comment|Post|PATCH|`/post/comment/{comment_id}`|
 |Delete Post Comment|Post|DELETE|`/post/comment/{comment_id}`|
 |Like Post|Post|POST|`/post/{post_id}/like`|
+|Like Comment|Post|POST|`/post/comment/{comment_id}/like`|
 |Upload Image|Image|POST|`/image/upload`|
 |Image Generation|Image|POST|`/image/generate`|
 |Search User|Search|GET|`/search/user/{search_string}`|
