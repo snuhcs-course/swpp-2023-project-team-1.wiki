@@ -1453,6 +1453,7 @@ debugImplementation 'androidx.compose.ui:ui-test-manifest'
   - Run 'Tests in 'com.project.spire''
 
 - Testing Result
+<img width="600" alt="Screenshot 2023-12-03 at 1 38 20 AM" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/78595247/cc9fb7fa-01a0-4274-baf2-252cff080a77">
 
 
 
