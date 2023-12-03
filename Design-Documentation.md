@@ -90,24 +90,31 @@ Below is the description for each model.
 | SignUpActivity | register() | email: String, password: String, username: String |  | Register with the given email, password, and username |
 | FeedFragment | fetchPosts() | List\<Post\> |  | List the post in the feed |
 | FeedFragment | like() | post: Post |  | Like or unlike the post |
-| PostDetailsFragment | comment() | post: Post, content: String |  | Leaves a comment on current post |
+| PostFragment | comment() | post: Post, content: String |  | Leaves a comment on current post |
+| PostFragment | editPost() | postId: String, content: String |  | Edit post content |
+| PostFragment | deletePost() | postId: String |  | Delete post |
+| PostFragment | deleteComment() | commentId: String |  | Delete comment |
 | ProfileFragment | fetchUserData() | user: UserProfileDetail, userStatus: String |  | Show user profile with three statuses: mine, followee's, other user's |
-| ProfileFragment | sendFollowRequest() | user: UserProfileDetail |  | Send a follow request to other user |
+| ProfileFragment | sendFollowRequest() | userId: String |  | Send a follow request to other user |
+| ProfileFragment | cancelFollowRequest() | userId: String |  | Cancel follow request |
 | ProfileFragment | unfollow() | user: UserProfileDetail |  | Unfollow a user |
-| EditProfileActivity | editBio() | content: String |  | Edit bio with a given content |
-| EditProfileActivity | editUsername() | username: String |  | Edit username as given |
-| EditProfileActivity | changePassword() | password: String |  | Edit password as given |
+| EditProfileActivity | editProfile() | profileImage: Base64, bio: String, username: String |  | Edit profile information |
 | EditProfileActivity | logout() |  |  | Log out from current user |
+| EditProfileActivity | unregister() |  |  | Log out and delete account |
 | SearchFragment | searchUser() | searchQuery: String |  | Search user with a given query |
 | NotificationFragment | fetchNotifications() | List\<Notification\> |  | Show notifications list |
+| NotificationFragment | acceptFollowRequest() | userId: String |  | Accept follow request |
+| NotificationFragment | declineFollowRequest() | userId: String |  | Decline follow request |
 | MainActivity | selectImage() |  |  | Select an image from gallery |
+| MainActivity | generateImage() | prompt: String |  | Generate image (Text to image) |
 | CameraActivity | onTakePhoto() |  |  | Takes photo |
 | CameraActivity | onSwitchCamera() |  |  |  Switches current camera between rear and front |
 | ImageEditActivity | drawMask() |  |  | Draw a mask on an image |
 | ImageEditActivity | inference() | originalImage: Base64, mask: Base64, prompt: String |  | Run AI model to inference and create a modified image |
 | ImageEditActivity | fetchPromptSuggestion() | originalImage |  | Suggest prompts from an image |
 | WriteTextActivity | uploadPost() | editedImage, content: String |  | Upload a post with a modified image |
-| Notification | delete() | id: int |  | Delete the notification |
+| WriteTextActivity | regenerate() |  |  | Regenerate images with same information |
+| WriteTextActivity | download() |  |  | Download image to gallery |
 | Post | comment() | id: int, content: String, user: UserProfile |  | Write a comment |
 | Post | like() | id: int, user: UserProfile |  | Like a post |
 | Post | update() | id: int, content: String, imageUrl: String |  | Update the post with given content and image |
