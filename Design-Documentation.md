@@ -36,6 +36,7 @@
 | Rev 1.5.1 | 2023-11-19 | Updated Password APIs |
 | Rev 1.6 | 2023-11-29 | Updated Backend Testing result |
 | Rev 1.6.1 | 2023-11-29 | Updated Frontend Testing |
+| Rev 1.7 | 2023-12-03 | Updated Frontend Class Diagram |
 
 # 2. System Design
 ## 2.1 System Architecture
@@ -52,7 +53,9 @@ The above diagram is the MVC diagram. Our project follows MVC design pattern and
 ## 2.2. Class Diagrams and Data Models
 ### 2.2.1 Android Class Diagram
 The following class diagram depicts relationships and dependencies of activities, fragments and data classes of Android project. One thing to note is that activities and fragments that are covered with dotted lines imply that there exists an architecture inside each of them, including UI layer and data layer. UserDetail class is a child class of User, which includes more detailed informations of a specific user, whereas User includes only username and small profile image. This separation efficiently relieves the data size when retrieving post or comment data.
-<img width="874" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/7c264fd4-05e5-4651-87df-86b7f00f790d">
+
+<img width="1080" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/621c8269-4d23-41aa-ba2b-41b228f436c8">
+
 
 ### 2.2.2 Backend Class Diagram
 
