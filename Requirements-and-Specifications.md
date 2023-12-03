@@ -25,6 +25,7 @@
 | Rev 1.3 | 2023-11-05 | Modified views and Android workflow |
 | Rev 1.4 | 2023-11-11 | Modified views and updated user stories |
 | Rev 1.5 | 2023-11-19 | Modified views |
+| Rev 1.6 | 2023-12-03 | Modified Android Workflow |
 
 # 2. Project Abstract
  In May 2023, the camera app SNOW introduced an AI-driven profile photo feature and it surpassed 1.5 million users in just a month. Also, the rise of influencers who are uploading AI-generated content highlights the potential of this emerging trend. The method of self-expression has been constantly changing. Now, the digital age has encountered a new era of self-expression, the new trend with the use of AI-generated imagery on social platforms. These images, transcending the confines of reality, allow users to visualize any imagined environment or situation. 
@@ -270,13 +271,11 @@ We will use 5 following user stories and acceptance criteria for UAT:
 # 7. User Interface Requirements
 ## 7.1 Workflow
 
-<img width="1024" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/75de6a62-d9cf-4aa3-b2f8-0a6a663ae917">
+<img width="1080" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/386b4119-98bc-4425-aca8-d5fd0b1960a2">
 
 ## 7.2 Views
 
 <img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/1d94f042-57d3-4dca-b625-60a31e3324fb">
-
-
 
 ### 7.2.1 Initialize
 * Starting page
@@ -295,7 +294,6 @@ We will use 5 following user stories and acceptance criteria for UAT:
 * If the register is completed, the user will log in automatically
 * User can update bio later
 
-
 <img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/8c02a24f-2065-4583-bd1e-662cec168b2e">
 
 ### 7.2.4 Feed
@@ -311,7 +309,7 @@ We will use 5 following user stories and acceptance criteria for UAT:
 * Pops up when the center button is clicked
 * Can choose to take a picture from camera, select image from gallery, or create a new image from scratch using prompt.
 
-<img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/b0a56841-f214-43ad-ab9d-3d6417fcf13d">
+<img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/9d4d7531-4b3e-4164-8ca7-f7e489ed92d9">
 
 ### 7.2.7 Notifications
 * Include recent notifications
@@ -360,7 +358,7 @@ We will use 5 following user stories and acceptance criteria for UAT:
 * Show the number of friends and [edit profile](#7212-edit-profile) menu if the profile is mine
 * Show add friend button if the profile is not mine, this button may be disabled if the user is already a friend
 
-<img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/d1658d33-6278-4d7a-bbaf-daac8f0981b5">
+<img width="720" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/e78ee838-05ae-47a9-beaf-c3689716643e">
 
 ### 7.2.15 Edit Profile
 
