@@ -123,15 +123,6 @@ Given that the user is logged into Spire and is on the Spire search page,<br/>
 When the user selects the "Logout" option,<br/>
 Then the user should be logged out and redirected to the Spire login page.
 
-#### 5.2.1.4 **Password Recovery**
-
-- User Story <br/>
-As a recovering user, I can utilize a user-friendly password recovery option, ensuring that I can regain access to my account even if I forget my login details.
-- User Acceptance Criteria <br/>
-Given that the user is on the Spire login page and has forgotten their password,<br/>
-When the user selects "Forgot Password?" and follows the recovery process,<br/>
-Then the user should be able to reset their password and regain access to their account.
-
 ### 5.2.2 User
 
 #### 5.2.2.1 **Customize Profile**
