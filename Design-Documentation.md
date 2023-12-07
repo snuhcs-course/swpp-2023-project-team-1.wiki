@@ -1229,7 +1229,7 @@ Below is the description for each model.
         }
         ```
 
-**3-12. Like Post **
+**3-12. Like Post**
 
 - Endpoint: **`/post/{post_id}/like`**
 - Request(`POST`)
@@ -1251,7 +1251,7 @@ Below is the description for each model.
         }
         ```   
 
-**3-13. Like Comment **
+**3-13. Like Comment**
 
 - Endpoint: **`/post/comment/{comment_id}/like`**
 - Request(`POST`)
