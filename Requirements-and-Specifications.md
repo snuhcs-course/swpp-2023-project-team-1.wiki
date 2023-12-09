@@ -26,6 +26,7 @@
 | Rev 1.4 | 2023-11-11 | Modified views and updated user stories |
 | Rev 1.5 | 2023-11-19 | Modified views |
 | Rev 1.6 | 2023-12-03 | Modified Android Workflow |
+| Rev 1.7 | 2023-12-09 | Modified Competitive Landscape |
 
 # 2. Project Abstract
  In May 2023, the camera app SNOW introduced an AI-driven profile photo feature and it surpassed 1.5 million users in just a month. Also, the rise of influencers who are uploading AI-generated content highlights the potential of this emerging trend. The method of self-expression has been constantly changing. Now, the digital age has encountered a new era of self-expression, the new trend with the use of AI-generated imagery on social platforms. These images, transcending the confines of reality, allow users to visualize any imagined environment or situation. 
@@ -45,7 +46,8 @@ Those who are looking for an easy AI image generation tool, which helps to recre
 
 
 # 4. Competitive Landscape
-<img width="660" alt="Screenshot 2023-10-05 at 1 36 55 PM" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/78595247/70041958-8cd5-40f5-b779-e60e061b5120"> <br/>
+<img width="946" alt="Screenshot 2023-12-09 at 11 45 53 PM" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/78595247/7ac9b5f5-676b-4b67-93e3-20311dfe1d41"> <br/>
+
 
  Compared to other similar services, Spire will be a unique social platform where users can share their prompt-based AI-recreated images through a user-friendly generation interface.<br/><br/>
 In the competitive landscape, our app, Spire, distinguishes itself both technically and service-wise. While existing services like SNOW AI profile and Tweak are limited by the expensive computational cost of the backward pass and the restrictions in the manifold of generated images, Spire mitigates these issues, optimizing the diffusion model’s performance. Our application of the Langevin MCMC is enhanced, overcoming the limitations faced by apps like Draw Things: AI generation, where image generation is highly dependent on user inputs and text prompts. Spire employs a panoptic segmentation model, making image synthesis more user-friendly and less dependent on the technical expertise of the user. It intuitively creates recommendations, generating text prompt inputs based on user selection and ensuring desired image outputs. Moreover, Spire stands as a unique social platform, fostering a community where users can easily share and explore AI-recreated images, making it not only a tool for image generation but also a hub for social interaction and content discovery.
