@@ -27,11 +27,12 @@
 | Rev 1.5 | 2023-11-19 | Modified views |
 | Rev 1.6 | 2023-12-03 | Modified Android Workflow |
 | Rev 1.7 | 2023-12-09 | Modified Competitive Landscape |
+| Rev 1.8 | 2023-12-10 | Added unregister and auto-masking user stories |
 
 # 2. Project Abstract
  In May 2023, the camera app SNOW introduced an AI-driven profile photo feature and it surpassed 1.5 million users in just a month. Also, the rise of influencers who are uploading AI-generated content highlights the potential of this emerging trend. The method of self-expression has been constantly changing. Now, the digital age has encountered a new era of self-expression, the new trend with the use of AI-generated imagery on social platforms. These images, transcending the confines of reality, allow users to visualize any imagined environment or situation. 
 
- Recognizing this shift in digital self-expression, Spire is designed to be a dedicated hub where users can easily integrate and share AI-generated images. Also, users can effortlessly regenerate their images in any way they desire by using our user-friendly interface, which provides recommendations for prompts and enables image mask drawing. This will lower the threshold of utilizing AI and foster creativity by offering a unique platform where individuals can share their enhanced imaginative expressions, enriched by generative AI.
+ Recognizing this shift in digital self-expression, Spire is designed to be a dedicated hub where users can easily integrate and share AI-generated images. Also, users can effortlessly regenerate their images in any way they desire by using our user-friendly interface, which enables simple prompting and image mask drawing with the aid of auto-generated masks. This will lower the threshold of utilizing AI and foster creativity by offering a unique platform where individuals can share their enhanced imaginative expressions, enriched by generative AI.
 
 
 # 3. Customer
@@ -40,7 +41,7 @@ To be specific, our main customers will be,
 
 Those who are looking for the SNS, where they can express their unique identity and creativity with no physical limits.
 
-Those who are looking for an easy AI image generation tool, which helps to recreate their own images with the desired situation 
+Those who are looking for an easy AI image generation tool, which helps to create their own images with the desired situation 
 
 
 
@@ -50,7 +51,7 @@ Those who are looking for an easy AI image generation tool, which helps to recre
 
 
  Compared to other similar services, Spire will be a unique social platform where users can share their prompt-based AI-recreated images through a user-friendly generation interface.<br/><br/>
-In the competitive landscape, our app, Spire, distinguishes itself both technically and service-wise. While existing services like SNOW AI profile and Tweak are limited by the expensive computational cost of the backward pass and the restrictions in the manifold of generated images, Spire mitigates these issues, optimizing the diffusion model’s performance. Our application of the Langevin MCMC is enhanced, overcoming the limitations faced by apps like Draw Things: AI generation, where image generation is highly dependent on user inputs and text prompts. Spire employs a panoptic segmentation model, making image synthesis more user-friendly and less dependent on the technical expertise of the user. It intuitively creates recommendations, generating text prompt inputs based on user selection and ensuring desired image outputs. Moreover, Spire stands as a unique social platform, fostering a community where users can easily share and explore AI-recreated images, making it not only a tool for image generation but also a hub for social interaction and content discovery.
+In the competitive landscape, our app, Spire, distinguishes itself both technically and service-wise. While existing services like SNOW AI profile and Tweak are limited by the expensive computational cost of the backward pass and the restrictions in the manifold of generated images, Spire mitigates these issues, optimizing the diffusion model’s performance. Our application of the Langevin MCMC is enhanced, overcoming the limitations faced by apps like Draw Things: AI generation, where image generation is highly dependent on user inputs and text prompts. Spire employs a panoptic segmentation model, making image synthesis more user-friendly and less dependent on the technical expertise of the user. It can generate and recommend masks of objects in the image and ensure desired image output by providing various inference results. Moreover, Spire stands as a unique social platform, fostering a community where users can easily share and explore AI-recreated images, making it not only a tool for image generation but also a hub for social interaction and content discovery.
 
 # 5. Functional Requirements
 ## 5.1 Use Cases
@@ -59,13 +60,13 @@ In the competitive landscape, our app, Spire, distinguishes itself both technica
 | Actor | New user or returning user                        |
 | Pre-conditions | User is on the Spire login page          |
 | Main Scenario | 1. New user clicks on the "Sign up" button |
-|               | 2. The user fills in the required information including email and password |
-|               | 3. The user clicks the "Create Account" button |
-|               | 4. A verification email is sent to the user’s email address |
-|               | 5. The user verifies their email address      |
+|               | 2. The user enters the user's email address |
+|               | 3. A verification email is sent to the user’s email address |
+|               | 4. The user inputs verification code |
+|               | 5. The user fills in the required information including password and username|
 |               | 6. The user is now registered and logged in, and is directed to the Spire homepage |
-| Extensions (Failure) | 3a. If the user enters incomplete or invalid information, an error message is displayed prompting them to correct the entries |
-|                       | 5a. If the user's email verification fails, an option to resend the verification email is provided |
+| Extensions (Failure) | 3a. If the user's email verification fails, an option to resend the verification email is provided |
+|                       | 5a. If the user enters incomplete or invalid information, an error message is displayed prompting them to correct the entries |
 | Variations | 1. The returning user enters their email and password and clicks on the "Log In" button |
 
 
@@ -92,7 +93,7 @@ In the competitive landscape, our app, Spire, distinguishes itself both technica
 ||3. User types a text prompt how to modify the image|
 ||4. The user waits to generate an image and types the content for the post|
 ||5. The user gets the generated image and uploads the post|
-|Extensions (Failure)|5a. The user is unsatisfied with the generated image result|
+|Extensions (Failure)|5a. The user is unsatisfied with the generated image result, then the regenerate option is given.|
 |Variations|2. User selects an auto-generated mask given by the segmentation model and further modifies the mask|
 ||3. User selects a recommended prompt|
 
@@ -125,6 +126,15 @@ Given that the user is logged into Spire and is on the Spire search page,<br/>
 When the user selects the "Logout" option,<br/>
 Then the user should be logged out and redirected to the Spire login page.
 
+#### 5.2.1.4 **Unregister**
+
+- User Story <br/>
+As a leaving user, I can delete my Spire account, so that I can ensure all my data on Spire is deleted.
+- User Acceptance Criteria <br/>
+Given that the user is logged into Spire and is on the Edit Profile page,<br/>
+When the user selects the "Delete Account" option,<br/>
+Then the user's account is deleted and all the corresponding interaction data are also deleted.
+
 ### 5.2.2 User
 
 #### 5.2.2.1 **Customize Profile**
@@ -143,7 +153,7 @@ As a social user who wants to make a connection, I can search users by usernames
 - User Acceptance Criteria <br/>
 Given that the user is on the Spire search page,<br/>
 When the user enters a username into the search bar,<br/>
-Then users matching the search query should be displayed and the user can request follow via profile page.
+Then users matching the search query should be displayed (with the following status) and the user can request follow via profile page.
 
 #### 5.2.2.3 **Accept or Reject Follow Requests**
 
@@ -194,7 +204,16 @@ Given that the user is in the image generation section of Spire,<br/>
 When they upload an image from gallery and apply a mask and a creative prompt,<br/>
 Then the image should be recreated according to the selected prompt.
 
-#### 5.2.4.2 **Create New Images Only from Prompts**
+#### 5.2.4.2 **Apply Auto-Generated Masks**
+
+- User Story <br/>
+As a draw-hating user, I can get auto-generated masks of objects in my original image, so that I can easily apply masks without manual drawing.
+- User Acceptance Criteria <br/>
+Given that the user is in the image generation section of Spire,<br/>
+When they request auto-painting with the original image,<br/>
+Then the list of objects in the input image and the corresponding masks are automatically generated.
+
+#### 5.2.4.3 **Create New Images Only from Prompts**
 
 - User Story <br/>
 As an explorative user, I can write some text prompts to generate an image, so that I can create a creative image.
@@ -203,7 +222,7 @@ Given that the user is creating a new image from a text prompt,<br/>
 When they write some text prompt,<br/>
 Then the image should be generated.
 
-#### 5.2.4.3 **Access Image Recreation Instructions**
+#### 5.2.4.4 **Access Image Recreation Instructions**
 
 - User Story <br/>
 As a learning user, I can get aid instructions on image recreation within the app, so that I can generate images easily even if I am a beginner.
@@ -241,7 +260,7 @@ As an alert user, I can receive notifications for post interactions and new conn
 - User Acceptance Criteria <br/>
 Given that the user has new interactions or connections on Spire,<br/>
 When they check their notifications tab,<br/>
-Then all recent interactions and connection requests should be displayed.
+Then all recent interactions and connection requests (post like, new comment, comment like, follow request, follow acceptance etc.) should be displayed.
 
 ## 5.3 User Acceptance Test
 
@@ -257,7 +276,8 @@ We will use 5 following user stories and acceptance criteria for UAT:
 |:---|:---|:---|:---|
 |1|Image Generation Latency|Image Generation|To reduce image generation inference latency, we adopt EulerDiscrete sampling method for diffusion model, a higher order stochastic probability flow ODE solver. The expected generation time is about 15 seconds.|
 |2|Infinite Scroll|Feed & User Profile|The infinite scroll is applied to decrease the latency from loading the whole data at once. It must load additional content seamlessly with a maximum delay of 1 second to ensure a smooth and uninterrupted user experience.|
-|3|Security|Authentication|To enhance security in FastAPI's JWT-based login, prioritize data encryption, separate access and refresh tokens, and ensure HTTPS communication. Hash user passwords, validate JWTs, and use strong secret keys for signing and encrypting. Implement token renewal strategies, set suitable token lifetimes, and protect against CSRF attacks while securing client-side token storage.|
+|3|Security|Authentication|To enhance security in FastAPI's JWT-based login, prioritize data encryption, separate access and refresh tokens, and ensure HTTPS communication. Hash user passwords, validate JWTs, and use strong secret keys for signing and encrypting. Implement token renewal strategies, set suitable token lifetimes, and protect against CSRF attacks while securing client-side token storage. This also enables automated login which enhances usability.|
+|4|Network Handling|Authentication|To enhance security in FastAPI's JWT-based login, prioritize data encryption, separate access and refresh tokens, and ensure HTTPS communication. Hash user passwords, validate JWTs, and use strong secret keys for signing and encrypting. Implement token renewal strategies, set suitable token lifetimes, and protect against CSRF attacks while securing client-side token storage. This also enables automated login which enhances usability.|
 
 
 
