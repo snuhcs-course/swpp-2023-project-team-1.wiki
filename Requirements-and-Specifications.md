@@ -276,7 +276,7 @@ We will use 5 following user stories and acceptance criteria for UAT:
 |1|Image Generation Latency|Image Generation|To reduce image generation inference latency, we adopt EulerDiscrete sampling method for diffusion model, a higher order stochastic probability flow ODE solver. The expected generation time is about 15 seconds.|
 |2|Infinite Scroll|Feed & User Profile|The infinite scroll is applied to decrease the latency from loading the whole data at once. It must load additional content seamlessly with a maximum delay of 1 second to ensure a smooth and uninterrupted user experience.|
 |3|Security|Authentication|To enhance security in FastAPI's JWT-based login, prioritize data encryption, separate access and refresh tokens, and ensure HTTPS communication. Hash user passwords, validate JWTs, and use strong secret keys for signing and encrypting. Implement token renewal strategies, set suitable token lifetimes, and protect against CSRF attacks while securing client-side token storage. This also enables automated login which enhances usability.|
-|4|Network Handling|Authentication|To enhance security in FastAPI's JWT-based login, prioritize data encryption, separate access and refresh tokens, and ensure HTTPS communication. Hash user passwords, validate JWTs, and use strong secret keys for signing and encrypting. Implement token renewal strategies, set suitable token lifetimes, and protect against CSRF attacks while securing client-side token storage. This also enables automated login which enhances usability.|
+|4|Network Handling|Reliability & Usability|To maintain reliability and usability even with unstable network connections, implement robust error handling and retry mechanisms. Additionally, enhance the user experience by displaying loading indicators, such as a loading circle and shimmer effects, during data retrieval. This approach ensures users are informed about the ongoing process, reducing perceived latency and improving overall user satisfaction.|
 
 
 
@@ -299,6 +299,7 @@ We will use 5 following user stories and acceptance criteria for UAT:
 ### 7.2.3.1 Email Verification
 * Sends email with 6 digit verification code
 * Can only proceed to next step when the code is correct
+* User can request email resend
 
 ### 7.2.3.2 Register
 * User can register a new account
