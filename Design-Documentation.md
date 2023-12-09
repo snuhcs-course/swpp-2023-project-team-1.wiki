@@ -43,7 +43,7 @@
 # 2. System Design
 ## 2.1 System Architecture
 ### 2.1.1 High-Level Architecture
-<img width="937" alt="Screenshot 2023-11-05 at 1 01 17 AM" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/78595247/69c01845-0fb4-468a-9ee3-d26ceb2c5ea2">
+<img width="940" alt="Spire - wireframe-poster3" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/78595247/700b5fbf-261d-412c-84ef-582857ea1d74">
 
 Our project consists of a front-end and a back-end, and some functions depend on external services (Stable Diffusion, Notifee, etc.). Page views are implemented in Kotlin with Retrofit for HTTP communication with the API server. The backend server is deployed on AWS EC2 instances mainly using FastAPI and PostgreSQL (Docker image). AWS S3 is used for storing images. Inference server is used for generating images using Stable Diffusion, which is served by NVIDIA Triton inference server and Kubernetes.
 * * *
