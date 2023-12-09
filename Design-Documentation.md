@@ -1548,7 +1548,7 @@ pytest --cov-report term-missing --cov
 ```
 - Testing Result
 
-  - Passed 78 tests and achieved 89% coverage
+  - Passed 78 tests and achieved 89% coverage (with 1,800+ lines of testing code)
 
 ```bash
 ---------- coverage: platform darwin, python 3.11.6-final-0 ----------
