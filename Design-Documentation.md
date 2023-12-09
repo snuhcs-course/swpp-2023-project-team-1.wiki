@@ -37,6 +37,7 @@
 | Rev 1.6 | 2023-11-29 | Updated Backend Testing result |
 | Rev 1.6.1 | 2023-11-29 | Updated Frontend Testing |
 | Rev 1.7 | 2023-12-03 | Updated Frontend Class Diagram |
+| Rev 1.8 | 2023-12-10 | Added UAT document |
 
 # 2. System Design
 ## 2.1 System Architecture
@@ -1461,6 +1462,9 @@ debugImplementation 'androidx.compose.ui:ui-test-manifest'
   - Run 'Tests in 'com.project.spire''
 
 - Testing Result
+
+  - Passed 27 tests and tested on Nexus 5X, Galaxy S22 & S23
+
 <img width="600" alt="Screenshot 2023-12-03 at 1 38 20 AM" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/78595247/cc9fb7fa-01a0-4274-baf2-252cff080a77">
 
 
@@ -1575,7 +1579,7 @@ TOTAL                                        2977    328    89%
 ```
 
 ### 3.2 Acceptance Testing
-We will proceed acceptance testing for five key user stories as below.
+We proceeded user acceptance testing for five key user stories as below.
 - Given that the user is on the Spire login page,
 When the user selects "Sign up" and enters a valid email, password, and username,
 Then the user should be registered and logged into Spire with a new account.
@@ -1591,3 +1595,6 @@ Then the image should be recreated according to the selected prompt.
 - Given that the user is creating a new image from a text prompt,
 When they write some text prompt,
 Then the image should be generated.
+
+Detailed steps and corresponding user acceptance criterion user are described on the following document.
+[UAT_Team1](https://docs.google.com/spreadsheets/d/10MsQd-WHWUJwabYaY6LGKmYfNeMvdFQTyemBGpvpchk/edit?usp=drive_link)
