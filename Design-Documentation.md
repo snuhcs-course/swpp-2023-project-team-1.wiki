@@ -43,13 +43,14 @@
 # 2. System Design
 ## 2.1 System Architecture
 ### 2.1.1 High-Level Architecture
-<img width="940" alt="Spire - wireframe-poster3" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/78595247/700b5fbf-261d-412c-84ef-582857ea1d74">
+<img width="940" alt="Screenshot 2023-12-10 at 1 13 55 AM" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/78595247/87fced11-04fe-46bb-8e2f-a8c155365aa6">
 
 Our project consists of a front-end and a back-end, and some functions depend on external services (Stable Diffusion, Notifee, etc.). Page views are implemented in Kotlin with Retrofit for HTTP communication with the API server. The backend server is deployed on AWS EC2 instances mainly using FastAPI and PostgreSQL (Docker image). AWS S3 is used for storing images. Inference server is used for generating images using Stable Diffusion, which is served by NVIDIA Triton inference server and Kubernetes.
 * * *
 ### 2.1.2 MVC Diagram
 <img width="800" alt="MVC" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/78595247/8ad20bec-8a01-47c7-947e-9ce43c3c2ebf"><br/>
 The above diagram is the MVC diagram. Our project follows MVC design pattern and we will request or respond JSON data from Android views to server models via API endpoints.
+
 * * *
 
 ## 2.2. Class Diagrams and Data Models
