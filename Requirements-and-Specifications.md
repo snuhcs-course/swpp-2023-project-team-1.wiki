@@ -95,7 +95,6 @@ In the competitive landscape, our app, Spire, distinguishes itself both technica
 ||5. The user gets the generated image and uploads the post|
 |Extensions (Failure)|5a. The user is unsatisfied with the generated image result, then the regenerate option is given.|
 |Variations|2. User selects an auto-generated mask given by the segmentation model and further modifies the mask|
-||3. User selects a recommended prompt|
 
 ## 5.2 User Stories
 ### 5.2.1 Authentication
