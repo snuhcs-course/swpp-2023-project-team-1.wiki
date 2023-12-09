@@ -39,6 +39,7 @@
 | Rev 1.7 | 2023-12-03 | Updated Frontend Class Diagram |
 | Rev 1.8 | 2023-12-10 | Added UAT document |
 | Rev 1.9 | 2023-12-10 | Updated Notification deletion APIs |
+| Rev 1.10 | 2023-12-10 | Updated System Architecture and Diagrams |
 
 # 2. System Design
 ## 2.1 System Architecture
@@ -48,7 +49,8 @@
 Our project consists of a front-end and a back-end, and some functions depend on external services (Stable Diffusion, Notifee, etc.). Page views are implemented in Kotlin with Retrofit for HTTP communication with the API server. The backend server is deployed on AWS EC2 instances mainly using FastAPI and PostgreSQL (Docker image). AWS S3 is used for storing images. Inference server is used for generating images using Stable Diffusion, which is served by NVIDIA Triton inference server and Kubernetes.
 * * *
 ### 2.1.2 MVC Diagram
-<img width="800" alt="MVC" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/78595247/8ad20bec-8a01-47c7-947e-9ce43c3c2ebf"><br/>
+<img width="800" alt="Spire - mvc" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/78595247/2eb2b3c3-e56f-4b61-9e7d-a164e22c2d18"><br/>
+
 The above diagram is the MVC diagram. Our project follows MVC design pattern and we will request or respond JSON data from Android views to server models via API endpoints.
 
 * * *
@@ -61,15 +63,16 @@ The following class diagram depicts relationships and dependencies of activities
 
 
 ### 2.2.2 Backend Class Diagram
+Overall backend structure is consisted of router, service, repository, schema, models, utils and etc.. The router directs HTTP requests to appropriate handlers, defining endpoints and methods. The service layer contains the business logic of each APIs and repository helps service layer to interact with databases, handling data storage and retrieval. Schema defines the valid request and response format. Model defines the structure of our object-relational database. Lastly, utils include various helper functions for tasks like AWS connection and token generation. Each component plays a distinct role, contributing to a well-organized, maintainable backend system.
 
-<img width="854" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/105447127/3088b442-4d4c-4d25-a8bd-945c5b204119">
+<img width="860" alt="Spire - backend_class diagram" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/78595247/8296499d-d3dd-4910-b29d-bed8132f5930">
 
 
 
 ### 2.2.3 DB Model
 #### E-R Diagram
 The E-R diagram depicts the database model comprising various entities such as users, posts, comments, likes, follows, blocks, notifications, and images. These entities have associated attributes representing user details, post content, like and comment counts, timestamps, and more. Relationships exist between these entities, defining connections like a post belonging to a user, a comment related to a post, a like associated with a post or comment, and follow/block actions involving users. <br/><br/>
-<img src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/78595247/5c6d1fcc-5b83-44a6-8aaa-1518c18b1656" width="600px" title="E-R Diagram" alt="E-R Diagram"></img><br/>
+<img src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/78595247/5c6d1fcc-5b83-44a6-8aaa-1518c18b1656" width="700px" title="E-R Diagram" alt="E-R Diagram"></img><br/>
 
 Below is the description for each model.
 |Model|Description|
@@ -463,6 +466,15 @@ Below is the description for each model.
             "message": "CODE__NOT_FOUND",
         }
         ```
+    - Status: `400 Bad Request`
+        
+        ```json
+        {
+            "error_code": 400,
+            "message": "CODE__EXPIRED",
+        }
+        ```
+
 **1-10. Password Verification**
 
 - Endpoint: **`/auth/verify/password?password={password}`**
