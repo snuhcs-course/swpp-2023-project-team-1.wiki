@@ -38,6 +38,7 @@
 | Rev 1.6.1 | 2023-11-29 | Updated Frontend Testing |
 | Rev 1.7 | 2023-12-03 | Updated Frontend Class Diagram |
 | Rev 1.8 | 2023-12-10 | Added UAT document |
+| Rev 1.9 | 2023-12-10 | Updated Notification deletion APIs |
 
 # 2. System Design
 ## 2.1 System Architecture
@@ -167,6 +168,8 @@ Below is the description for each model.
 |Like Comment|Post|POST|`/post/comment/{comment_id}/like`|
 |Search User|Search|GET|`/search/user/{search_string}`|
 |Get My Notifications|Notification|GET|`/notification/me`|
+|Delete My All Notification|Notification|DELETE|`/notification/me`|
+|Delete My Specific Notification|Notification|DELETE|`/notification/{notification_id}`|
 
 **1. Auth**
 
@@ -1346,6 +1349,42 @@ Below is the description for each model.
                 }
             ],
             "next_cursor": 0
+        }
+        ```
+
+**5-2. Delete My All Notifications**
+
+- Endpoint: **`/notification/me`**
+- Request (DELETE)
+    
+    ```json
+    {}
+    ```
+    
+- Response
+    - Status: `200 OK`
+        
+        ```json
+        {
+            "message": "Deleted all notifications successfully"
+        }
+        ```
+
+**5-3. Delete My Specific Notifications**
+
+- Endpoint: **`/notification/{notification_id}`**
+- Request (DELETE)
+    
+    ```json
+    {}
+    ```
+    
+- Response
+    - Status: `200 OK`
+        
+        ```json
+        {
+            "message": "Deleted notification {notification_id} successfully"
         }
         ```
 
