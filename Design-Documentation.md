@@ -40,6 +40,7 @@
 | Rev 1.8 | 2023-12-10 | Added UAT document |
 | Rev 1.9 | 2023-12-10 | Updated Notification deletion APIs |
 | Rev 1.10 | 2023-12-10 | Updated System Architecture and Diagrams |
+| Rev 1.11 | 2024-3-14 | Updated AI Architecture and Diagrams |
 
 # 2. System Design
 ## 2.1 System Architecture
@@ -1467,13 +1468,15 @@ Below is the description for each model.
         
 <img width="1652" alt="스크린샷 2024-03-14 오전 11 35 23" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/125340163/101cd885-cb4e-4a6a-a000-92a6f19bb873">
 
-Above diagram demonstrates image generation framework used in our project. We utilizes SDXL models for text guidance image generation and image conditional text guidance image inpainting. This two pipeline both uses same 2 UNets with cross attention base model and refiner model. 
+Above diagram demonstrates image generation framework used in our project. We utilized latent diffusion model SDXL with Progressive Adversarial Distillation for text guidance image generation and image conditional text guidance image inpainting.
 
-For text guidance image generation, with VAE in both end of architecture, in latent space, starting with isotropic unit gaussian noise, we iteratively forward pass base model UNet with text conditioned and unconditioned and update the noise with classifier free guidance to obtain output latent. We further refine it by using same schema as before but with refiner model UNet and starting with output latent of base model.
+For text guidance image generation, in latent space, distillation model maps unit gaussian noise distribution to data distribution with text conditioned and obtain output latent. And by forward passing it into Decoder we got final output image.
 
-For image conditional text guidance image inpainting, we apply gaussian noise for masked region of input image and apply same schema as before.
+For image conditional text guidance image inpainting, we pass original image into Encoder to get latent and apply gaussian noise. And apply same schema as before to get output image and replace masked region of input image with output image.
 
 https://huggingface.co/docs/diffusers/using-diffusers/sdxl
+
+https://huggingface.co/ByteDance/SDXL-Lightning
 
 OpenSeeD is a panoptic segmentation model that generates masks for each instance in input image which user can further modify this to specify the desired region to edit.
 
