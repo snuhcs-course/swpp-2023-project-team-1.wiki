@@ -40,7 +40,7 @@
 | Rev 1.8 | 2023-12-10 | Added UAT document |
 | Rev 1.9 | 2023-12-10 | Updated Notification deletion APIs |
 | Rev 1.10 | 2023-12-10 | Updated System Architecture and Diagrams |
-| Rev 1.11 | 2024-3-14 | Updated AI Architecture and Diagrams |
+| Rev 1.11 | 2024-03-14 | Updated AI Architecture and Diagrams |
 
 # 2. System Design
 ## 2.1 System Architecture
