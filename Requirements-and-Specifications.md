@@ -48,7 +48,8 @@ Those who are looking for an easy AI image generation tool, which helps to creat
 
 
 # 4. Competitive Landscape
-<img width="946" alt="Screenshot 2023-12-09 at 11 45 53 PM" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/78595247/7ac9b5f5-676b-4b67-93e3-20311dfe1d41"> <br/>
+![Group 15](https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/125340163/b3b2f2cc-ccff-4acb-ae05-df458b975050)
+ <br/>
 
 
  Compared to other similar services, Spire will be a unique social platform where users can share their prompt-based AI-recreated images through a user-friendly generation interface.<br/><br/>
