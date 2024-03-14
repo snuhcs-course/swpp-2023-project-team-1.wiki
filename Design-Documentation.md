@@ -1423,13 +1423,7 @@ Below is the description for each model.
         "MASK": "string",
         "PROMPT": "string",
         "NEGATIVE_PROMPT": "string",
-        "SAMPLES": "INT32",
-        "BASE_STEPS": "INT32"
-        "REFINER_STEPS": "INT32",
-        "GUIDANCE_SCALE_BASE": "FP32",
-        "GUIDANCE_SCALE_REFINER": "FP32"
-        "STRENGTH_BASE": "FP32",
-        "STRENGTH_REFINER": "FP32"
+        "SAMPLES": "INT32"
     }
     ```
     
@@ -1471,7 +1465,7 @@ Below is the description for each model.
         }
         ```
         
-![pipeline](https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/125340163/9bd5d634-c047-46c4-9f1a-091ccd07fd3d)
+<img width="1652" alt="스크린샷 2024-03-14 오전 11 35 23" src="https://github.com/snuhcs-course/swpp-2023-project-team-1/assets/125340163/101cd885-cb4e-4a6a-a000-92a6f19bb873">
 
 Above diagram demonstrates image generation framework used in our project. We utilizes SDXL models for text guidance image generation and image conditional text guidance image inpainting. This two pipeline both uses same 2 UNets with cross attention base model and refiner model. 
 
